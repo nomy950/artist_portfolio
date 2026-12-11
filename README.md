@@ -63,9 +63,9 @@ The repository the editor saves to is set in `src/template.html` (`const CFG = {
 
 ## Content reference
 
-`site`: `name`, `logo` (monogram; defaults to initials), `theme` (`Light` or `Dark`), `heroImg` (homepage cover photo), `heroLabel` (line above the name; defaults to "Art by"), `tagline`, `workTitle` (defaults to "Selected Work"), `ctaTitle` (defaults to "Let's work together"), `email`, `location`, `note` (homepage small print), `footer` and `social` (one `Label | https://link` per line).
+`site`: `name`, `logo` (monogram; defaults to initials), `theme` (`Light` or `Dark`), `heroImg` (homepage cover photo), `heroLabel` (line above the name; defaults to "Art by"), `tagline` (description for search engines and link previews; not shown on the page), `email`, `location`, `footer` and `social` (one `Label | https://link` per line).
 
-The homepage's Selected Work gallery is filled automatically with up to nine pieces, taken from the art, video, scenic and gallery sections in menu order.
+The homepage is just the full-screen cover: photo, menu, the `heroLabel` line and the name. The work lives on the section pages.
 
 Each entry in `sections` has an `id`, a `type`, `on` (shown or hidden), a `nav` menu label, a `title`, an `intro` and a homepage `card` line.
 

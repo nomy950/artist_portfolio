@@ -35,6 +35,7 @@ button,input,select,textarea{font-family:inherit}
 
 header{position:sticky;top:0;z-index:5;background:var(--hdr);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:background .3s,border-color .3s}
 body.home header{position:fixed;left:0;right:0}
+body.home footer{display:none}
 body.onhero header{background:transparent;border-color:transparent;backdrop-filter:none}
 body.onhero .logo,body.onhero nav a{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}body.onhero nav a:hover,body.onhero nav a[aria-current=page]{border-color:#fff}
 header{padding:0 max(5vw,16px)}header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:8px 0}
@@ -48,22 +49,13 @@ nav a{color:var(--mute);text-decoration:none;font-size:13px;letter-spacing:.1em;
 nav a:hover,nav a[aria-current=page]{color:var(--ink);border-color:var(--red)}
 .banner{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--spot);color:var(--on-spot);text-align:center;padding:10px 16px;font-size:15px}.banner a{color:var(--on-spot);font-weight:600}
 
-.hero{position:relative;height:clamp(520px,100svh,1100px);overflow:hidden;background:#0d0c0c;color:#fff}
+.hero{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden;background:#0d0c0c;color:#fff}
 .hero>img,.hero>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.38) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 50%,rgba(0,0,0,.55) 100%)}
 .htitle{position:absolute;left:calc(max(5vw,16px) + max(0px,(100% - 2 * max(5vw,16px) - 1240px) / 2));right:max(5vw,16px);bottom:clamp(36px,7vh,88px)}
 .kicker{margin:0 0 10px;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
 .htitle h1{font-size:clamp(44px,9.5vw,136px);font-weight:500;line-height:.92;letter-spacing:.03em;text-transform:uppercase;text-shadow:0 2px 24px rgba(0,0,0,.25)}
-.intro{font-size:clamp(22px,2.6vw,32px);line-height:1.35;max-width:34ch;margin:0}
-.sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px}
-.pick{color:var(--ink);text-decoration:none;display:block}.pick .box{border-radius:2px}.pick img,.pick svg{transition:transform .6s}.pick:hover img,.pick:hover svg{transform:scale(1.03)}
-.pick h3{font-size:17px;font-weight:500;margin:14px 0 2px;letter-spacing:0}.pick p{margin:0;color:var(--mute);font-size:14px}
-.more{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:40px}.more a{color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:10px 0;border-bottom:1px solid var(--ink)}
-.aboutt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px);align-items:center}.aboutt.np{grid-template-columns:1fr}.aboutt.np>div{max-width:820px}
-.ctab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-block:clamp(28px,4vw,56px);border-top:1px solid var(--line)}
-@media(max-width:900px){.sel{grid-template-columns:repeat(2,minmax(0,1fr))}.sel>.pick:last-child:nth-child(odd){display:none}}
-@media(max-width:700px){.aboutt{grid-template-columns:1fr}.aboutt>.box{max-width:320px}}
-@media(max-width:520px){.sel{gap:28px 14px}.pick h3{font-size:15px}}
+
 
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -247,34 +239,11 @@ function tile(k,i,inner,t,sub,cls=''){return `<button class="tile" data-lb="${k}
 function secHead(s,extra=''){return `<div class="head"><div><h2>${esc(s.title)}</h2>${s.intro?`<p class="lede">${esc(s.intro)}</p>`:''}</div>${extra}</div>`}
 
 const initials=n=>String(n||'').split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,4).toUpperCase();
-const WORK_TYPES=['art','media','scenic','gallery'];
-/* Selected work for the homepage: a few pieces from each work section, in menu order. */
-function picks(){
-  const secs=vis().filter(s=>WORK_TYPES.includes(s.type));if(!secs.length)return[];
-  const per=Math.max(2,Math.ceil(9/secs.length)),out=[],rest=[];
-  for(const s of secs){let L=[];
-    if(s.type==='art')L=(s.items||[]).map(a=>({h:'#'+s.id,b:r=>artBox(a,r),t:a.t,sub:join(a.med,a.y),has:!!(a.img||a.draw)}));
-    if(s.type==='media')L=(s.videos||[]).map(v=>({h:'#'+s.id,b:r=>vidBox(v,r),t:v.t,sub:join(v.f,v.y),has:!!(v.img||v.draw)}));
-    if(s.type==='scenic')L=(s.shows||[]).map(p=>{const im=showPick(p);return {h:'#show-'+p.id,b:r=>showBox(p,im,r),t:p.t,sub:join(p.v,p.y),has:!!((im&&im.img)||p.draw)}});
-    if(s.type==='gallery')L=(s.items||[]).map(g=>({h:'#'+s.id,b:r=>galBox(g,r),t:g.t,sub:'',has:!!g.img}));
-    L=L.filter(x=>x.has).map(x=>({...x,sec:s}));out.push(...L.slice(0,per));rest.push(...L.slice(per))}
-  out.push(...rest);const n=Math.min(9,out.length);return out.slice(0,n>=6?n-n%3:n);
-}
 function homeHtml(){
-  const S=C.site,about=vis().find(s=>s.type==='about'),contact=vis().find(s=>s.type==='contact'),P=picks(),secs=vis().filter(s=>WORK_TYPES.includes(s.type));
+  const S=C.site,label=S.heroLabel===undefined?'Art by':S.heroLabel;
   const cover=S.heroImg&&blob(S.heroImg)?`<img src="${esc(blob(S.heroImg))}" alt="">`:SV('0 0 400 260',scene(S.heroDraw||{},'stage'),'');
-  const label=S.heroLabel===undefined?'Art by':S.heroLabel,aText=about&&(about.statement||paras(about.bio)[0]),aPic=about&&about.portrait&&blob(about.portrait);
-  return `<section data-view="home">
-  <div class="hero" role="img" aria-label="${esc(S.heroImg?'Cover photograph':'Drawing of a lit stage set')}">${cover}<div class="shade"></div>
-    <div class="htitle">${label?`<p class="kicker">${esc(label)}</p>`:''}<h1>${esc(S.name)}</h1></div></div>
-  ${S.tagline?`<div class="band"><div class="wrap"><p class="intro">${esc(S.tagline)}</p></div></div>`:''}
-  ${P.length?`<div class="band"${S.tagline?' style="padding-top:0"':''}><div class="wrap"><div class="head"><h2>${esc(S.workTitle||'Selected Work')}</h2></div>
-    <div class="sel">${P.map(x=>`<a class="pick" href="${esc(x.h)}">${x.b('4/5')}<h3>${esc(x.t)}</h3><p>${esc(x.sub||x.sec.title)}</p></a>`).join('')}</div>
-    <div class="more">${secs.map(s=>`<a href="#${esc(s.id)}">${esc(s.title)} →</a>`).join('')}</div></div></div>`:''}
-  ${aText?`<div class="band"><div class="wrap aboutt${aPic?'':' np'}">${aPic?box(about.portrait,null,'4/5','Portrait of '+S.name):''}<div><p class="kicker" style="color:var(--mute)">${esc(about.nav||about.title)}</p><p class="statement" style="color:var(--ink)">${esc(aText)}</p><a class="btn ghost" href="#${esc(about.id)}">Read more</a></div></div></div>`:''}
-  ${contact?`<div class="band" style="padding-block:0 clamp(28px,4vw,64px)"><div class="wrap ctab"><h2>${esc(S.ctaTitle||'Let’s work together')}</h2><a class="btn" href="#${esc(contact.id)}">Get in touch</a></div></div>`:''}
-  ${S.note?`<div class="band" style="padding-top:0"><div class="wrap"><p class="note">${esc(S.note)}</p></div></div>`:''}
-  </section>`;
+  return `<section data-view="home"><div class="hero" role="img" aria-label="${esc(S.heroImg?'Cover photograph':'Drawing of a lit stage set')}">${cover}<div class="shade"></div>
+    <div class="htitle">${label?`<p class="kicker">${esc(label)}</p>`:''}<h1>${esc(S.name)}</h1></div></div></section>`;
 }
 function artHtml(s){
   const items=s.items||[],cats=[...new Set(items.map(a=>a.k).filter(Boolean))],f=cats.includes(FILT[s.id])?FILT[s.id]:'All';
@@ -376,7 +345,7 @@ function openLB(list,i){if(!list||!list[i])return;L=list;li=i;showLB();if(!lb.op
 
 /* ---------- editor: what can be edited ---------- */
 const TYPES={art:'2D & 3D art',media:'Video & sound',scenic:'Scenic design',about:'About',contact:'Contact',gallery:'Gallery'};
-const SITE_F=[['name','Artist name'],['logo','Logo text','text','Short monogram at the top left. Leave empty to use your initials.'],['theme','Look','select',['Light','Dark']],['heroLabel','Line above your name on the cover','text','For example “Art by”. Leave empty for none.'],['tagline','Homepage introduction','area'],['workTitle','Homepage gallery heading','text','Leave empty for “Selected Work”.'],['ctaTitle','Homepage invitation to get in touch','text','Leave empty for “Let’s work together”.'],['email','Email for inquiries','text','Contact-form messages are addressed here.'],['location','Location line'],['heroImg','Homepage cover photo','image','Fills the screen at the top of the homepage. A wide, landscape photo works best.'],['note','Homepage small print','area','Clear this once the sample work is replaced.'],['footer','Footer note'],['social','Social links','area','One per line, for example: Instagram | https://instagram.com/yourname']];
+const SITE_F=[['name','Artist name'],['logo','Logo text','text','Short monogram at the top left. Leave empty to use your initials.'],['theme','Look','select',['Light','Dark']],['heroLabel','Line above your name on the cover','text','For example “Art by”. Leave empty for none.'],['tagline','Short description','area','Shown by search engines and when the site link is shared. Not shown on the page.'],['email','Email for inquiries','text','Contact-form messages are addressed here.'],['location','Location line'],['heroImg','Homepage cover photo','image','Fills the screen at the top of the homepage. A wide, landscape photo works best.'],['footer','Footer note'],['social','Social links','area','One per line, for example: Instagram | https://instagram.com/yourname']];
 const COMMON_F=[['nav','Menu label'],['title','Page heading'],['intro','Introduction','area'],['card','Homepage card text','text','Short line under this section\'s card on the homepage.']];
 const LISTS={
  art:{label:'Artworks',one:'artwork',f:[['t','Title'],['k','Category','select',['2D','3D']],['med','Medium'],['size','Dimensions'],['y','Year'],['desc','Description','area'],['img','Image','image']],blank:()=>({id:uid(),t:'',k:'2D',med:'',size:'',y:'',desc:'',img:''})},

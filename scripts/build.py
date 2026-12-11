@@ -6,6 +6,7 @@
 
 Needs only Python 3. GitHub Actions runs this on every push to main.
 """
+import html
 import json
 import re
 import shutil
@@ -59,6 +60,11 @@ def build(content) -> str:
     if template.count(MARK) != 1:
         sys.exit(f"{TEMPLATE.relative_to(ROOT)} must contain {MARK} exactly once")
     data = json.dumps(content, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    site = content["site"]
+    name = html.escape(site.get("name", ""))
+    desc = html.escape(" ".join(str(site.get("tagline") or "").split()) or f"{site.get('name', '')}: artist and scenic designer.")
+    template = re.sub(r"<title>.*?</title>", f"<title>{name}</title>", template, count=1)
+    template = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', template, count=1)
     look = "dark" if str(content["site"].get("theme", "Light")).lower() == "dark" else "light"
     return template.replace(MARK, data).replace('<html lang="en">', f'<html lang="en" data-look="{look}">', 1)
 
