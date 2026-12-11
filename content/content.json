@@ -175,14 +175,14 @@
         },
         {
           "id": "v3",
-          "t": "Paper Weather",
-          "f": "Stop-motion animation",
-          "d": "3:30",
-          "y": "2024",
-          "x": "Hand-cut paper storms built from leftover scene-painting samples.",
-          "img": "",
+          "t": "Thermoplastic Series",
+          "f": "",
+          "d": "",
+          "y": "2026",
+          "x": "TBA",
+          "img": "images/tpseries-uryxq.png",
           "video": "",
-          "link": "",
+          "link": "https://drive.google.com/file/d/1zrFRkj0ld1HH2wfuoinao538Hn65lCMa/view?usp=drive_link",
           "draw": {
             "c": [
               "#1c1f16",
