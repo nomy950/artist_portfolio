@@ -139,14 +139,14 @@
       "videos": [
         {
           "id": "v1",
-          "t": "Undertow",
-          "f": "Single-channel video, colour, sound",
-          "d": "8:42",
+          "t": "Endurance Series",
+          "f": "TBA",
+          "d": "4:27",
           "y": "2026",
-          "x": "A slow tide film shot over one night on Lake Michigan, projected floor to ceiling.",
-          "img": "",
+          "x": "TBA",
+          "img": "images/endurance-jpg-edglh.png",
           "video": "",
-          "link": "",
+          "link": "https://drive.google.com/file/d/16-5tA8RMkxw77ccxnaSjDEjhC9o1Kt7S/view?usp=drive_link",
           "draw": {
             "c": [
               "#0e2230",
