@@ -206,34 +206,18 @@
       "audio": [
         {
           "id": "au1",
-          "t": "Harbour at 4 a.m.",
+          "t": "Sculpture Audio Different Sound Levels",
           "f": "Field recording, stereo",
-          "d": "6:12",
+          "d": ":16",
           "y": "2026",
-          "link": ""
-        },
-        {
-          "id": "au2",
-          "t": "Score for Salt & Iron",
-          "f": "Sound design for opera",
-          "d": "11:05",
-          "y": "2025",
-          "link": ""
-        },
-        {
-          "id": "au3",
-          "t": "Small Rooms",
-          "f": "Installation soundtrack, four-channel",
-          "d": "22:40",
-          "y": "2025",
-          "link": ""
+          "link": "https://drive.google.com/file/d/1Hmy5GPBpBiA7-4MJhgc8ZVRI2GFREs-J/view?usp=drive_link"
         }
       ],
       "installs": [
         {
           "id": "i1",
-          "t": "Rooms That Remember",
-          "w": "Lakeside Arts Center, 2025",
+          "t": "Stills from Instillation",
+          "w": "",
           "draw": {
             "c": [
               "#24161c",
@@ -243,23 +227,15 @@
           },
           "images": [
             {
-              "img": "",
-              "cap": ""
-            },
-            {
-              "img": "",
-              "cap": ""
-            },
-            {
-              "img": "",
+              "img": "images/emma-mcdonnell-stills-from-video-perform-uiclo.jpg",
               "cap": ""
             }
           ]
         },
         {
           "id": "i2",
-          "t": "Undertow",
-          "w": "Gallery 207, 2026",
+          "t": "Stills from Unbound",
+          "w": "TBA",
           "draw": {
             "c": [
               "#0e2230",
@@ -269,15 +245,7 @@
           },
           "images": [
             {
-              "img": "",
-              "cap": ""
-            },
-            {
-              "img": "",
-              "cap": ""
-            },
-            {
-              "img": "",
+              "img": "images/mcdonnell-emma-stills-from-video-perform-6c9oo.jpg",
               "cap": ""
             }
           ]
