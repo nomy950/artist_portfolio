@@ -59,7 +59,8 @@ def build(content) -> str:
     if template.count(MARK) != 1:
         sys.exit(f"{TEMPLATE.relative_to(ROOT)} must contain {MARK} exactly once")
     data = json.dumps(content, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    return template.replace(MARK, data)
+    look = "dark" if str(content["site"].get("theme", "Light")).lower() == "dark" else "light"
+    return template.replace(MARK, data).replace('<html lang="en">', f'<html lang="en" data-look="{look}">', 1)
 
 
 def main() -> None:
