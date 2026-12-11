@@ -27,24 +27,6 @@
       "card": "Paintings, drawings, sculpture",
       "items": [
         {
-          "id": "a8",
-          "t": "Model City",
-          "k": "3D",
-          "med": "Basswood and paint",
-          "size": "24 × 24 in",
-          "y": "2023",
-          "desc": "",
-          "img": "",
-          "draw": {
-            "s": "stack",
-            "c": [
-              "#121416",
-              "#8fb3c9",
-              "#efe9df"
-            ]
-          }
-        },
-        {
           "id": "o6vhwud",
           "t": "Anchor Me",
           "k": "2D",
