@@ -263,13 +263,13 @@
       "shows": [
         {
           "id": "orchard",
-          "t": "The Glass Orchard",
-          "v": "Riverside Repertory Theatre",
+          "t": "Feeding The Moonfish",
+          "v": "",
           "y": "2026",
-          "role": "Scenic designer",
-          "dir": "Hana Ruiz",
-          "light": "Theo Grant",
-          "c": "A family orchard frozen in memory. Fourteen hanging glass panels catch the light like fruit and turn from sunlit green to winter blue as the family loses its land.",
+          "role": "TBA",
+          "dir": "TBA",
+          "light": "TBA",
+          "c": "TBA",
           "draw": {
             "m": "trees",
             "wall": "#16303a",
@@ -279,36 +279,48 @@
           },
           "images": [
             {
-              "img": "",
+              "img": "images/moonfish-model-photoshop-rendering--5ctxu.png",
               "cap": "Early sketch",
               "mode": "sketch"
             },
             {
-              "img": "",
+              "img": "images/moonfish-performance-photo-good-detail-xw1vk.jpg",
               "cap": "1:25 scale model",
               "mode": "model"
             },
             {
-              "img": "",
+              "img": "images/moonfish-performance-photo-pylons-used-55w2f.jpg",
               "cap": "Production photo, act one",
               "mode": "stage"
             },
             {
-              "img": "",
+              "img": "images/moonfish-performance-photo-side-angle-04rsu.jpg",
               "cap": "Production photo, act two",
               "mode": "night"
+            },
+            {
+              "img": "images/moonfish-rendering-vectorworks-4-13-26-ck0ov.jpg",
+              "cap": ""
+            },
+            {
+              "img": "images/moonfish-set-photo-no-lights--bh9vm.jpg",
+              "cap": ""
+            },
+            {
+              "img": "images/peerless-performance-photo-full-set--br4hw.jpg",
+              "cap": ""
             }
           ]
         },
         {
           "id": "salt",
-          "t": "Salt & Iron",
-          "v": "Lakeshore Opera",
-          "y": "2025",
-          "role": "Scenic designer",
-          "dir": "Tomas Weller",
-          "light": "June Alvarez",
-          "c": "A shipyard opera told inside the ribs of an unfinished hull. The steel frame rotates between acts so the chorus can climb, hide and finally launch the ship.",
+          "t": "Peerless",
+          "v": "TBA",
+          "y": "2026",
+          "role": "TBA",
+          "dir": "TBA",
+          "light": "TBA",
+          "c": "TBA",
           "draw": {
             "m": "hull",
             "wall": "#3b2a22",
@@ -318,180 +330,36 @@
           },
           "images": [
             {
-              "img": "",
+              "img": "images/peerless-performance-photo-confrontation-exn7f.jpg",
               "cap": "Early sketch",
               "mode": "sketch"
             },
             {
-              "img": "",
+              "img": "images/peerless-performance-photo-dirty-girll-4a4r9.jpg",
               "cap": "1:25 scale model",
               "mode": "model"
             },
             {
-              "img": "",
+              "img": "images/peerless-performance-photo-explosion-ca84c.jpg",
               "cap": "Production photo, act one",
               "mode": "stage"
             },
             {
-              "img": "",
+              "img": "images/peerless-performance-photo-montage-momen-gpkoo.jpg",
               "cap": "Production photo, act two",
               "mode": "night"
-            }
-          ]
-        },
-        {
-          "id": "winter",
-          "t": "A Room for Winter",
-          "v": "Northlight Studio",
-          "y": "2025",
-          "role": "Scenic designer & model maker",
-          "dir": "Ada Okoye",
-          "light": "Sam Reyes",
-          "c": "One room, one window, forty years. A single tall window tells the seasons through light alone.",
-          "draw": {
-            "m": "window",
-            "wall": "#4a4f5c",
-            "floor": "#2a2a2e",
-            "acc": "#dcd6cc",
-            "light": "#cfe3f5"
-          },
-          "images": [
-            {
-              "img": "",
-              "cap": "Early sketch",
-              "mode": "sketch"
             },
             {
-              "img": "",
-              "cap": "1:25 scale model",
-              "mode": "model"
+              "img": "images/peerless-performance-photo-pre-exploisio-hkgfc.jpg",
+              "cap": ""
             },
             {
-              "img": "",
-              "cap": "Production photo, act one",
-              "mode": "stage"
+              "img": "images/peerless-performance-photo-pre-explosion-dfi6d.jpg",
+              "cap": ""
             },
             {
-              "img": "",
-              "cap": "Production photo, act two",
-              "mode": "night"
-            }
-          ]
-        },
-        {
-          "id": "dream",
-          "t": "A Midsummer Night’s Dream",
-          "v": "Prairie Shakespeare Festival",
-          "y": "2024",
-          "role": "Scenic designer",
-          "dir": "Owen Blake",
-          "light": "Priya Nair",
-          "c": "An outdoor forest under a moon that rises across the evening. Layered cut-out trees create depth on a shallow festival stage.",
-          "draw": {
-            "m": "moon",
-            "wall": "#1b1f3a",
-            "floor": "#1a2a20",
-            "acc": "#2f5a45",
-            "light": "#f4ecd2"
-          },
-          "images": [
-            {
-              "img": "",
-              "cap": "Early sketch",
-              "mode": "sketch"
-            },
-            {
-              "img": "",
-              "cap": "1:25 scale model",
-              "mode": "model"
-            },
-            {
-              "img": "",
-              "cap": "Production photo, act one",
-              "mode": "stage"
-            },
-            {
-              "img": "",
-              "cap": "Production photo, act two",
-              "mode": "night"
-            }
-          ]
-        },
-        {
-          "id": "ferry",
-          "t": "The Last Ferry",
-          "v": "Riverside Repertory Theatre",
-          "y": "2023",
-          "role": "Scenic & properties designer",
-          "dir": "Hana Ruiz",
-          "light": "Theo Grant",
-          "c": "A ferry waiting room for a drama about leaving: hand-aged suitcases, working lanterns and tickets printed for every night of the run.",
-          "draw": {
-            "m": "lamps",
-            "wall": "#22262b",
-            "floor": "#2d241c",
-            "acc": "#7a5a3a",
-            "light": "#ffcf8a"
-          },
-          "images": [
-            {
-              "img": "",
-              "cap": "Early sketch",
-              "mode": "sketch"
-            },
-            {
-              "img": "",
-              "cap": "1:25 scale model",
-              "mode": "model"
-            },
-            {
-              "img": "",
-              "cap": "Production photo, act one",
-              "mode": "stage"
-            },
-            {
-              "img": "",
-              "cap": "Production photo, act two",
-              "mode": "night"
-            }
-          ]
-        },
-        {
-          "id": "nine",
-          "t": "Ninefold",
-          "v": "Meridian Dance Company",
-          "y": "2023",
-          "role": "Scenic designer",
-          "dir": "Ines Moreau",
-          "light": "Kai Lindqvist",
-          "c": "Five receding arches that dancers pass through like years.",
-          "draw": {
-            "m": "arches",
-            "wall": "#2a1e2c",
-            "floor": "#191416",
-            "acc": "#c9a6c9",
-            "light": "#f3d9ee"
-          },
-          "images": [
-            {
-              "img": "",
-              "cap": "Early sketch",
-              "mode": "sketch"
-            },
-            {
-              "img": "",
-              "cap": "1:25 scale model",
-              "mode": "model"
-            },
-            {
-              "img": "",
-              "cap": "Production photo, act one",
-              "mode": "stage"
-            },
-            {
-              "img": "",
-              "cap": "Production photo, act two",
-              "mode": "night"
+              "img": "images/peerless-performance-photo-scene-1-jy7tr.jpg",
+              "cap": ""
             }
           ]
         }
