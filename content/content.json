@@ -27,132 +27,6 @@
       "card": "Paintings, drawings, sculpture",
       "items": [
         {
-          "id": "a1",
-          "t": "Tidewater",
-          "k": "2D",
-          "med": "Acrylic on canvas",
-          "size": "36 × 48 in",
-          "y": "2026",
-          "desc": "",
-          "img": "",
-          "draw": {
-            "s": "field",
-            "c": [
-              "#1d3b4a",
-              "#c9584a",
-              "#e9d8b8"
-            ]
-          }
-        },
-        {
-          "id": "a2",
-          "t": "Night Garden",
-          "k": "2D",
-          "med": "Gouache on paper",
-          "size": "18 × 24 in",
-          "y": "2025",
-          "desc": "",
-          "img": "",
-          "draw": {
-            "s": "orbit",
-            "c": [
-              "#151a2e",
-              "#e7c36a",
-              "#3f7d6a"
-            ]
-          }
-        },
-        {
-          "id": "a3",
-          "t": "Vessel for Rain",
-          "k": "3D",
-          "med": "Stoneware and glaze",
-          "size": "14 in high",
-          "y": "2026",
-          "desc": "",
-          "img": "",
-          "draw": {
-            "s": "vessel",
-            "c": [
-              "#201b1c",
-              "#7fa3a0",
-              "#d9cbb4"
-            ]
-          }
-        },
-        {
-          "id": "a4",
-          "t": "Field Notes",
-          "k": "2D",
-          "med": "Ink and watercolour",
-          "size": "12 × 16 in",
-          "y": "2025",
-          "desc": "",
-          "img": "",
-          "draw": {
-            "s": "lines",
-            "c": [
-              "#efe7da",
-              "#2b2b2b",
-              "#c8402f"
-            ]
-          }
-        },
-        {
-          "id": "a5",
-          "t": "Stacked Weather",
-          "k": "3D",
-          "med": "Painted plywood",
-          "size": "5 ft high",
-          "y": "2024",
-          "desc": "",
-          "img": "",
-          "draw": {
-            "s": "stack",
-            "c": [
-              "#1e1a1b",
-              "#d1663e",
-              "#e6dccb"
-            ]
-          }
-        },
-        {
-          "id": "a6",
-          "t": "Hinge",
-          "k": "3D",
-          "med": "Steel and wax",
-          "size": "30 in wide",
-          "y": "2024",
-          "desc": "",
-          "img": "",
-          "draw": {
-            "s": "loop",
-            "c": [
-              "#191617",
-              "#b7b0a6",
-              "#a03a3a"
-            ]
-          }
-        },
-        {
-          "id": "a7",
-          "t": "Low Sun",
-          "k": "2D",
-          "med": "Oil on panel",
-          "size": "20 × 20 in",
-          "y": "2023",
-          "desc": "",
-          "img": "",
-          "draw": {
-            "s": "field",
-            "c": [
-              "#3a1f25",
-              "#f0a35e",
-              "#f6e7c8"
-            ]
-          }
-        },
-        {
           "id": "a8",
           "t": "Model City",
           "k": "3D",
@@ -169,6 +43,16 @@
               "#efe9df"
             ]
           }
+        },
+        {
+          "id": "o6vhwud",
+          "t": "Anchor Me",
+          "k": "2D",
+          "med": "",
+          "size": "TBD",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-anchor-me2026still-from-p-akfdb.jpg"
         }
       ]
     },
