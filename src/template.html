@@ -100,6 +100,8 @@ dialog{width:min(1100px,94vw);max-height:94vh;padding:0;border:1px solid var(--l
 dialog::backdrop{background:rgba(5,4,4,.85)}
 .lb{padding:clamp(16px,2.5vw,32px);display:grid;gap:14px}
 .lbimg>img,.lbimg>video{width:100%;max-height:70vh;object-fit:contain;display:block;background:#000;border-radius:4px}
+.embed{position:relative;width:min(100%,calc(70vh * 16 / 9));aspect-ratio:16/9;margin:0 auto;background:#000;border-radius:4px;overflow:hidden}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .lbbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:12px}
 .lbbar h3{font-size:clamp(22px,2.6vw,30px)}.lbbar p{margin:2px 0 0;color:var(--mute)}
 .rb{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:16px;padding:0 14px}
@@ -152,6 +154,18 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const https=u=>/^https:\/\/\S+$/i.test(String(u||'').trim())?String(u).trim():'';
 /* A photo or video is a path in the repo (images/…, media/…). Files uploaded in this visit preview from the browser until published. */
 const blob=p=>{p=String(p||'');if(PREV[p])return PREV[p];return /^(images|media)\/[\w\-. \/]+$/.test(p)&&!p.includes('..')?p.split('/').map(encodeURIComponent).join('/'):''};
+/* Turn a Google Drive, YouTube or Vimeo link into an embeddable player address (or '' if it isn't one). */
+function embedUrl(link){
+  const u=https(link);if(!u)return null;let x;try{x=new URL(u)}catch(_){return null}
+  const h=x.hostname.replace(/^www\.|^m\./,''),id=v=>/^[\w-]{6,}$/.test(v||'')?v:'';let m;
+  if(h==='drive.google.com'||h==='docs.google.com'){const d=id((x.pathname.match(/\/file\/d\/([\w-]+)/)||[])[1]||x.searchParams.get('id'));
+    return d?{src:`https://drive.google.com/file/d/${d}/preview`,kind:'Google Drive'}:null}
+  if(h==='youtu.be'||h==='youtube.com'||h==='youtube-nocookie.com'){const y=id(h==='youtu.be'?x.pathname.slice(1):x.searchParams.get('v')||((m=x.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]+)/))&&m[1]));
+    return y?{src:`https://www.youtube-nocookie.com/embed/${y}?rel=0&modestbranding=1&playsinline=1`,kind:'YouTube'}:null}
+  if(h==='vimeo.com'||h==='player.vimeo.com'){m=x.pathname.match(/(?:\/video)?\/(\d+)(?:\/([\da-f]+))?/);if(!m)return null;
+    const hash=m[2]||x.searchParams.get('h')||'';return {src:`https://player.vimeo.com/video/${m[1]}?dnt=1${/^[\da-f]+$/.test(hash)?'&h='+hash:''}`,kind:'Vimeo'}}
+  return null;
+}
 const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
 const paras=s=>String(s||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
 const col=(v,d)=>/^#[0-9a-fA-F]{3,8}$/.test(v||'')?v:d;
@@ -249,7 +263,7 @@ function artHtml(s){
 }
 function mediaHtml(s){
   const V=s.videos||[],A=s.audio||[],I=s.installs||[];let h=secHead(s);
-  if(V.length){const k=lbKey(V.map(v=>({html:()=>v.video&&blob(v.video)?`<video controls playsinline preload="metadata" src="${esc(blob(v.video))}"${v.img&&blob(v.img)?` poster="${esc(blob(v.img))}"`:''}></video>`:vidBox(v),t:v.t,s:join(v.f,v.d,v.y),d:v.x,links:https(v.link)?[['Watch online ↗',https(v.link)]]:[],n:!v.video&&!https(v.link)?'Video coming soon.':''})));
+  if(V.length){const k=lbKey(V.map(v=>({html:()=>v.video&&blob(v.video)?`<video controls playsinline preload="metadata" src="${esc(blob(v.video))}"${v.img&&blob(v.img)?` poster="${esc(blob(v.img))}"`:''}></video>`:embedUrl(v.link)?`<div class="embed"><iframe src="${esc(embedUrl(v.link).src)}" title="${esc(v.t)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`:vidBox(v),t:v.t,s:join(v.f,v.d,v.y),d:v.x,links:https(v.link)&&!embedUrl(v.link)&&!(v.video&&blob(v.video))?[['Watch online ↗',https(v.link)]]:[],n:!(v.video&&blob(v.video))&&!https(v.link)?'Video coming soon.':''})));
     h+=`<h3 class="sub">Video</h3><div class="vgrid">${V.map((v,i)=>tile(k,i,vidBox(v),v.t,join(v.f,v.d,v.y),'play')).join('')}</div>`}
   if(A.length){const k=lbKey(A.map(a=>({html:()=>`<div class="box" style="aspect-ratio:3/1">${SV('0 0 360 36',wave(a.t),'Waveform of '+a.t)}</div>`,t:a.t,s:join(a.f,a.d,a.y),links:https(a.link)?[['Listen ↗',https(a.link)]]:[],n:https(a.link)?'':'Recording coming soon.'})));
     h+=`<h3 class="sub">Sound</h3><div class="tracks">${A.map((a,i)=>`<div class="track"><button data-lb="${k}" data-i="${i}" aria-label="Listen to ${esc(a.t)}"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#121011"/></svg></button><div><b>${esc(a.t)}</b><span>${esc(join(a.f,a.y))}</span></div><div class="wave">${SV('0 0 360 36',wave(a.t),'')}</div><span class="dur">${esc(a.d)}</span></div>`).join('')}</div>`}
@@ -340,7 +354,7 @@ const SITE_F=[['name','Artist name'],['tagline','Homepage introduction','area'],
 const COMMON_F=[['nav','Menu label'],['title','Page heading'],['intro','Introduction','area'],['card','Homepage card text','text','Short line under this section\'s card on the homepage.']];
 const LISTS={
  art:{label:'Artworks',one:'artwork',f:[['t','Title'],['k','Category','select',['2D','3D']],['med','Medium'],['size','Dimensions'],['y','Year'],['desc','Description','area'],['img','Image','image']],blank:()=>({id:uid(),t:'',k:'2D',med:'',size:'',y:'',desc:'',img:''})},
- videos:{label:'Videos',one:'video',f:[['t','Title'],['f','Format'],['d','Duration'],['y','Year'],['x','Description','area'],['img','Poster image','image'],['video','Video file','video','MP4 or WebM, up to 50 MB. Plays right on the site. For longer films, use a Vimeo or YouTube link instead.'],['link','Or a link to watch online','url','For example a Vimeo or YouTube page. Opens in a new tab.']],blank:()=>({id:uid(),t:'',f:'',d:'',y:'',x:'',img:'',video:'',link:''})},
+ videos:{label:'Videos',one:'video',f:[['t','Title'],['f','Format'],['d','Duration'],['y','Year'],['x','Description','area'],['img','Poster image','image'],['video','Video file','video','MP4 or WebM, up to 50 MB. For longer films, use a video link below instead.'],['link','Or a video link: Google Drive, YouTube or Vimeo','url','Plays right on the site. For Google Drive, set the file\'s sharing to "Anyone with the link".']],blank:()=>({id:uid(),t:'',f:'',d:'',y:'',x:'',img:'',video:'',link:''})},
  audio:{label:'Sound works',one:'sound work',f:[['t','Title'],['f','Format'],['d','Duration'],['y','Year'],['link','Link to listen','url','SoundCloud, Bandcamp or another page. Opens in a new tab.']],blank:()=>({id:uid(),t:'',f:'',d:'',y:'',link:''})},
  installs:{label:'Installations',one:'installation',f:[['t','Title'],['w','Venue and year'],['images','Stills','images']],blank:()=>({id:uid(),t:'',w:'',images:[]})},
  shows:{label:'Shows',one:'show',f:[['t','Show title'],['v','Company or venue'],['y','Year'],['role','Your role'],['dir','Director'],['light','Lighting designer'],['c','About the design','area'],['images','Photos','images','Sketches, models and production photos, with a caption for each.']],blank:()=>({id:uid(),t:'',v:'',y:'',role:'Scenic designer',dir:'',light:'',c:'',images:[]})},
@@ -355,11 +369,12 @@ const seg=p=>p.split('.').map(x=>/^\d+$/.test(x)?+x:x);
 const get=p=>seg(p).reduce((o,k)=>o==null?o:o[k],C);
 function set(p,v){const s=seg(p),last=s.pop();const o=s.reduce((o,k)=>o[k],C);o[last]=v}
 
+const urlNote=v=>!v?'':!https(v)?'Links need to start with https://':embedUrl(v)?`✓ ${embedUrl(v).kind} video: plays on the site.`:'Not a Google Drive, YouTube or Vimeo video link, so it opens in a new tab.';
 function fld(base,[k,label,type,extra]){
   const p=base+'.'+k,v=get(p),help=typeof extra==='string'?`<span class="help">${esc(extra)}</span>`:'';
   if(type==='area')return `<label>${esc(label)}<textarea data-p="${p}">${esc(v)}</textarea>${help}</label>`;
   if(type==='select')return `<label>${esc(label)}<select data-p="${p}">${extra.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
-  if(type==='url')return `<label>${esc(label)}<input type="url" inputmode="url" placeholder="https://" data-p="${p}" value="${esc(v)}">${help}${v&&!https(v)?'<span class="help" style="color:#ff9a9a">Links need to start with https://</span>':''}</label>`;
+  if(type==='url')return `<label>${esc(label)}<input type="url" inputmode="url" placeholder="https://" data-p="${p}" value="${esc(v)}">${help}<span class="help urlnote">${urlNote(v)}</span></label>`;
   if(type==='image'||type==='video')return `<div class="fimg"><span style="font-size:14px">${esc(label)}</span><div class="frow">${v?(type==='image'&&blob(v)?`<img src="${esc(blob(v))}" alt="">`:`<div class="noimg">${type==='image'?'Uploaded':'Video added'}</div>`):`<div class="noimg">None</div>`}
     <div class="cta"><button class="btn ghost" data-act="up" data-p="${p}" data-kind="${type}">${v?'Replace':'Upload'}</button>${v?`<button class="btn ghost" data-act="clear" data-p="${p}">Remove</button>`:''}</div></div>${help}</div>`;
   if(type==='images'){const arr=v||[];return `<div><div class="lhead"><span style="font-size:14px">${esc(label)}</span><button class="btn ghost" data-act="up" data-p="${p}" data-kind="images">+ Upload photos</button></div>${help}
@@ -558,7 +573,7 @@ document.body.appendChild(lb);
 $('lbP').onclick=()=>{li=(li-1+L.length)%L.length;showLB()};$('lbX').onclick=()=>{li=(li+1)%L.length;showLB()};$('lbC').onclick=()=>lb.close();
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('lbX').click();if(e.key==='ArrowLeft')$('lbP').click()});
-lb.addEventListener('close',()=>{const v=$('lbImg').querySelector('video');if(v)v.pause()});
+lb.addEventListener('close',()=>{$('lbImg').innerHTML=''});
 
 document.addEventListener('click',e=>{
   const mb=e.target.closest('[data-mode]');if(mb&&mb.closest('#admin')){MODE=mb.dataset.mode;MSG='';renderAdmin();return}
@@ -591,6 +606,7 @@ document.addEventListener('input',e=>{
   set(el.dataset.p,el.type==='checkbox'?el.checked:el.value);
   const sum=el.closest('details')&&/\.(t|title)$/.test(el.dataset.p)&&el.closest('.fields')===el.closest('details').querySelector('.fields')?el.closest('details').querySelector('.sum'):null;
   if(sum)sum.textContent=el.value||'Untitled';
+  if(el.type==='url'){const n=el.parentNode.querySelector('.urlnote');if(n)n.textContent=urlNote(el.value)}
   touch(el.type==='checkbox');
 });
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details[data-open]')){d.open?OPEN.add(d.dataset.open):OPEN.delete(d.dataset.open)}},true);

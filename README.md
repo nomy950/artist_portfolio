@@ -37,7 +37,7 @@ Open `/admin/`, sign in with the password, make changes and press **Publish**. T
 
 Each **Publish** becomes one commit to `main` (content plus any new files), and the site updates about a minute later. Unpublished changes are saved in the browser. If someone else changed the content after the editor was opened, it warns before overwriting.
 
-For long films, use a Vimeo or YouTube link rather than uploading. GitHub isn't built for large video files, and the repository should stay well under 1 GB.
+For anything over 50 MB, paste a **Google Drive, YouTube or Vimeo** link in the video's link field instead of uploading. The video then plays inside the site's own viewer, and the editor confirms when it recognizes a link. For Google Drive, link to the file itself (not a folder) and set its sharing to **Anyone with the link**. GitHub isn't built for large video files, and the repository should stay well under 1 GB.
 
 ## How password sign-in works
 
