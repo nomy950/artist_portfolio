@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emma Rose Mcdonnell</title>
+<meta name="description" content="Emma Rose Mcdonnell: artist and scenic designer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style id="css">
+/* VOICE: a theatre programme by night: quiet, elegant, the work does the talking.
+   IDEA: the site is a house with a stage: arrive at the proscenium, then step into the studio, the screening room, the theatre.
+   PICTURE: a drawn proscenium on arrival; drawings stand in for any work without a photo yet.
+   COLOUR and TYPE: stage black, velvet crimson, follow-spot warm white; one family throughout, Jost 400/500/600.
+   LAYOUT: everything renders from one content block; an owner-only editor at #admin changes it and publishes. */
+:root{color-scheme:dark;--bg:#121011;--panel:#1d191a;--panel2:#262122;--ink:#f2ede7;--mute:#aaa098;--red:#b3202f;--spot:#f6e7c8;--line:#3a3234;--font:Jost,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);overflow-x:clip}
+h1,h2,h3{font-family:var(--font);font-weight:500;letter-spacing:-.01em;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}a{color:var(--spot)}
+button,input,select,textarea{font-family:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;font:500 15px var(--font);text-decoration:none;cursor:pointer;border:1px solid var(--spot);background:var(--spot);color:#1a1414}
+.btn.ghost{background:transparent;color:var(--spot)}.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--spot);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}.lede{color:var(--mute);font-size:17px;max-width:60ch;margin:12px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.box{position:relative;overflow:hidden;border-radius:4px;background:var(--panel)}
+.box>svg,.box>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.empty{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;color:var(--mute);font-size:14px;background:repeating-linear-gradient(135deg,#1d191a 0 12px,#221d1e 12px 24px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{position:sticky;top:0;z-index:5;background:rgba(18,16,17,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:8px max(5vw,16px)}
+.logo{font:600 21px var(--font);color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 20px}
+nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:11px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+.banner{background:var(--spot);color:#1a1414;text-align:center;padding:10px 16px;font-size:15px}.banner a{color:#1a1414;font-weight:600}
+
+.stage{width:100%;aspect-ratio:1200/520;display:block;border-radius:6px}
+.bill{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-top:26px}
+.bill h1{font-size:clamp(40px,6.2vw,80px);font-weight:600;letter-spacing:-.02em}.bill p{margin:0 0 18px;font-size:17px;color:var(--mute);max-width:46ch}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin-top:clamp(36px,5vw,64px)}
+.door{color:var(--ink);text-decoration:none;display:block}.door .box{transition:filter .4s}.door:hover .box{filter:brightness(1.15)}
+.door h3{font-size:24px;margin:12px 0 2px}.door p{margin:0;color:var(--mute)}
+@media(max-width:700px){.bill{grid-template-columns:1fr}}
+
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:28px 22px}
+.tile{all:unset;cursor:pointer;display:block;width:100%}
+.tile .box{transition:filter .5s}.tile:hover .box{filter:brightness(1.12)}
+.tile h3{font-size:20px;margin:12px 0 2px}.tile p{margin:0;color:var(--mute);font-size:14px}
+.tile:focus-visible{outline:2px solid var(--spot);outline-offset:6px}
+.none{color:var(--mute)}
+
+.sub{font-size:clamp(24px,2.8vw,32px);margin:clamp(40px,5vw,64px) 0 20px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px 22px}
+.play::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:rgba(246,231,200,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l9 6-9 6z' fill='%23121011'/%3E%3C/svg%3E") center/26px no-repeat}
+.tracks{display:grid;gap:10px}
+.track{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.2fr) auto;gap:16px;align-items:center;padding:12px 16px;background:var(--panel);border-radius:6px}
+.track button{width:44px;height:44px;border-radius:50%;border:0;background:var(--spot);cursor:pointer;display:grid;place-items:center}
+.track b{display:block;font-weight:500}.track span{color:var(--mute);font-size:14px}
+.track svg{width:100%;height:36px;display:block}.dur{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.inst{margin-top:28px}.inst h3{font-size:20px;margin-bottom:4px}.inst p{margin:0 0 14px;color:var(--mute);font-size:14px}
+@media(max-width:640px){.track{grid-template-columns:44px minmax(0,1fr) auto}.track .wave{display:none}}
+
+.shows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:30px 22px;margin-top:30px}
+.shows a{color:var(--ink);text-decoration:none}.shows .box{transition:filter .4s}.shows a:hover .box{filter:brightness(1.15)}
+.shows h3{font-size:22px;margin:12px 0 2px}.shows p{margin:0;color:var(--mute);font-size:14px}
+.back{color:var(--mute);text-decoration:none;display:inline-block;padding:10px 0}
+.credits{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 24px;margin:22px 0;padding:16px 0;border-block:1px solid var(--line)}
+.credits dt{font-size:13px;color:var(--mute)}.credits dd{margin:0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px;margin-top:26px}
+.gal figure{margin:0}.gal figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.shownav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:36px}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:44px;align-items:start}
+.about p{max-width:62ch}.statement{font:400 clamp(20px,2.2vw,24px)/1.45 var(--font);color:var(--spot);margin:18px 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin:26px 0}
+.facts h3{font-size:18px;margin-bottom:6px}.facts ul{margin:0;padding-left:18px;color:var(--mute)}
+@media(max-width:760px){.about{grid-template-columns:1fr}.about>.box{max-width:360px}}
+
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:44px}
+.contact p{color:var(--mute);max-width:44ch}
+form,.fields{display:grid;gap:14px}label{display:grid;gap:6px;font-size:14px}
+input,select,textarea{font-size:16px;min-height:44px;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);width:100%}
+textarea{min-height:120px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.err{color:#ff9a9a;min-height:1.4em;margin:0}
+.ready{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:12px}.ready h3{font-size:22px}
+@media(max-width:760px){.contact,.two{grid-template-columns:1fr}}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+footer a{color:var(--mute)}
+
+dialog{width:min(1100px,94vw);max-height:94vh;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgba(5,4,4,.85)}
+.lb{padding:clamp(16px,2.5vw,32px);display:grid;gap:14px}
+.lbimg>img,.lbimg>video{width:100%;max-height:70vh;object-fit:contain;display:block;background:#000;border-radius:4px}
+.lbbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:12px}
+.lbbar h3{font-size:clamp(22px,2.6vw,30px)}.lbbar p{margin:2px 0 0;color:var(--mute)}
+.rb{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:16px;padding:0 14px}
+
+/* admin */
+.atop{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px max(4vw,16px);background:rgba(18,16,17,.95);border-bottom:1px solid var(--line)}
+.atop b{font-weight:600;font-size:18px;margin-right:12px}.atop span{color:var(--mute);font-size:14px}
+.amsg{padding:10px max(4vw,16px);background:var(--panel2);color:var(--spot);font-size:15px}
+.agrid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px;max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 80px}
+aside{display:grid;gap:6px;align-content:start}
+.srow{display:flex;gap:4px;align-items:stretch}
+.side{flex:1;text-align:left;min-height:48px;padding:8px 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;font-size:15px}
+.side small{display:block;color:var(--mute);font-size:13px}
+.side.on,.srow.on .side{background:var(--panel2);border-color:var(--line)}
+.ib{min-width:36px;min-height:36px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
+.ib.warn,.warnbtn{border-color:#ff9a9a;color:#ff9a9a}
+.addsec{display:grid;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.apane h2{font-size:32px;margin-bottom:6px}.apane>.fields{max-width:760px}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px}.chk input{width:22px;min-height:22px;height:22px}
+.help{color:var(--mute);font-size:13px}
+.lst{margin-top:26px}.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.lhead h3{font-size:22px}
+.item{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:var(--panel)}
+.item summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 8px 14px;cursor:pointer;list-style:none;min-height:52px}
+.item summary::-webkit-details-marker{display:none}.item .ia{display:flex;gap:4px;flex:none}
+.item .fields{padding:4px 14px 16px}
+.fimg .frow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fimg img,.noimg{width:96px;height:72px;object-fit:cover;border-radius:6px;background:var(--panel2);display:grid;place-items:center;color:var(--mute);font-size:12px;text-align:center}
+.ims{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.im{background:var(--panel2);border-radius:8px;padding:8px;display:grid;gap:6px}
+.im .t{aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:var(--bg);display:grid;place-items:center;color:var(--mute);font-size:13px}
+.im .t img{width:100%;height:100%;object-fit:cover}.im .ia{display:flex;gap:4px}
+.danger{margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:820px){.agrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="application/json" id="content">__CONTENT__</script>
+<script id="app">
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const LIVE=JSON.parse($('content').textContent), LIVE_S=JSON.stringify(LIVE);
+let C=clone(LIVE), access='checking', assetsNS=null, artNS=null, dirty=false, MSG='', SEL='site', armed='', armT=0;
+const OPEN=new Set(), FILT={}, KEY='portfolio-draft';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const https=u=>/^https:\/\/\S+$/i.test(String(u||'').trim())?String(u).trim():'';
+const blob=id=>{id=String(id);return /^(images|media)\/[\w\-. \/]+$/.test(id)&&!id.includes('..')?id.split('/').map(encodeURIComponent).join('/'):'/_blob/'+encodeURIComponent(id)};
+const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const paras=s=>String(s||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+const col=(v,d)=>/^#[0-9a-fA-F]{3,8}$/.test(v||'')?v:d;
+const join=(...a)=>a.filter(x=>x!==''&&x!=null).join(' · ');
+let SAVED=null;try{SAVED=localStorage.getItem(KEY);if(SAVED===LIVE_S){localStorage.removeItem(KEY);SAVED=null}}catch(_){}
+
+/* ---------- drawings that stand in for photos ---------- */
+let gid=0;
+const SV=(vb,inner,label)=>`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(label)}">${inner}</svg>`;
+function scene(d,mode){
+  const p={m:d.m,wall:col(d.wall,'#222'),floor:col(d.floor,'#111'),acc:col(d.acc,'#888'),light:col(d.light,'#eee')};
+  const k=++gid,sk=mode==='sketch',wall=sk?'#f1eee8':p.wall,floor=sk?'#e4dfd6':p.floor,A=sk?'none':p.acc,L=sk?'none':p.light,S=sk?'#3d3a38':'none',sw=sk?1.6:0,K=sk?S:p.acc;
+  let m='';
+  if(p.m==='trees')for(let i=0;i<8;i++){const x=40+i*45,y=55+(i%3)*28;m+=`<line x1="${x}" y1="0" x2="${x}" y2="${y}" stroke="${K}" opacity=".7"/><rect x="${x-9}" y="${y}" width="18" height="44" rx="3" fill="${A}" fill-opacity=".55" stroke="${sk?S:p.light}" stroke-width="${sk?1.4:.6}"/>`}
+  if(p.m==='hull'){for(let i=0;i<7;i++){const x=70+i*42;m+=`<path d="M${x} 205Q${x-34} 95 ${x+8} 28" fill="none" stroke="${K}" stroke-width="${sk?2:7}" stroke-linecap="round"/>`}m+=`<path d="M40 205H360" stroke="${K}" stroke-width="${sk?2:5}"/>`}
+  if(p.m==='window')m+=`<rect x="150" y="30" width="100" height="135" fill="${L}" fill-opacity=".85" stroke="${K}" stroke-width="${sk?2:7}"/><path d="M200 30V165M150 98H250" stroke="${K}" stroke-width="${sk?1.5:4}"/><path d="M95 215V160H130V215M95 185H130" fill="none" stroke="${sk?S:'#141214'}" stroke-width="${sk?2:6}"/>`;
+  if(p.m==='moon'){m+=`<circle cx="285" cy="68" r="46" fill="${L}" stroke="${S}" stroke-width="${sw}"/>`;[[40,70],[95,40],[150,85],[330,55],[370,90],[230,110]].forEach(([x,h],i)=>m+=`<path d="M${x-34} 200L${x} ${h}L${x+34} 200Z" fill="${A}" fill-opacity="${.75+i%2*.25}" stroke="${S}" stroke-width="${sw}"/>`)}
+  if(p.m==='lamps'){[90,170,250,320].forEach((x,i)=>{const y=70+i%2*30;m+=`<line x1="${x}" y1="0" x2="${x}" y2="${y}" stroke="${sk?S:'#888'}"/><rect x="${x-9}" y="${y}" width="18" height="26" rx="4" fill="${L}" stroke="${K}" stroke-width="${sk?1.4:2}"/>`});m+=`<rect x="250" y="190" width="80" height="34" rx="4" fill="${A}" stroke="${S}" stroke-width="${sw}"/><rect x="262" y="164" width="58" height="26" rx="4" fill="${A}" fill-opacity=".8" stroke="${S}" stroke-width="${sw}"/><rect x="60" y="196" width="70" height="28" rx="4" fill="${A}" stroke="${S}" stroke-width="${sw}"/>`}
+  if(p.m==='arches')for(let i=0;i<5;i++){const w=300-i*60,h=40+i*10;m+=`<path d="M${200-w/2} 200V${200-h}A${w/2} ${w/2} 0 0 1 ${200+w/2} ${200-h}V200" fill="none" stroke="${K}" stroke-opacity="${sk?1:1-i*.15}" stroke-width="${sk?1.8:11-i*2}"/>`}
+  const lit=mode==='stage'||mode==='night';
+  const beams=lit?`<path d="M110 0L40 260H190Z" fill="${p.light}" opacity=".13"/><path d="M300 0L230 260H380Z" fill="${p.light}" opacity=".1"/><ellipse cx="200" cy="230" rx="150" ry="22" fill="${p.light}" opacity=".12"/>`:'';
+  const night=mode==='night'?`<rect width="400" height="260" fill="#0a1030" opacity=".45"/><path d="M200 0L150 260H250Z" fill="${p.light}" opacity=".16"/><g fill="#0b0909"><circle cx="200" cy="196" r="6"/><rect x="194" y="203" width="12" height="30" rx="4"/></g>`:'';
+  const model=mode==='model'?`<rect width="400" height="260" fill="#d8d0c2" opacity=".22"/><g fill="#151213"><circle cx="338" cy="196" r="5"/><rect x="333" y="202" width="10" height="24" rx="3"/></g><rect x="3" y="3" width="394" height="254" fill="none" stroke="#e8ddc9" stroke-width="6" opacity=".5"/>`:'';
+  const grid=`<path d="M120 175L60 260M200 175V260M280 175L340 260${sk?'M0 175H400':''}" stroke="${sk?'#3d3a38':'#000'}" stroke-width=".8" opacity="${sk?.5:.25}"/>`;
+  return `<defs><radialGradient id="g${k}" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="${sk?'#fff':p.light}" stop-opacity="${sk?0:.28}"/><stop offset="1" stop-color="#000" stop-opacity="${sk?0:.35}"/></radialGradient></defs><rect width="400" height="175" fill="${wall}"/><path d="M0 175H400V260H0Z" fill="${floor}"/>${grid}<rect width="400" height="260" fill="url(#g${k})"/>${m}${beams}${night}${model}`;
+}
+function cube(x,y,s,c1,c2){return `<path d="M${x} ${y}L${x+s} ${y+s/2}L${x} ${y+s}L${x-s} ${y+s/2}Z" fill="${c2}"/><path d="M${x-s} ${y+s/2}L${x} ${y+s}L${x} ${y+2*s}L${x-s} ${y+1.5*s}Z" fill="${c1}"/><path d="M${x} ${y+s}L${x+s} ${y+s/2}L${x+s} ${y+1.5*s}L${x} ${y+2*s}Z" fill="${c1}"/><path d="M${x} ${y+s}L${x+s} ${y+s/2}L${x+s} ${y+1.5*s}L${x} ${y+2*s}Z" fill="#000" opacity=".3"/>`}
+function artInner(d){
+  const c=d.c||[],c0=col(c[0],'#222'),c1=col(c[1],'#888'),c2=col(c[2],'#ddd'),k=++gid;let m='';
+  if(d.s==='field')m=`<rect width="300" height="360" fill="${c0}"/><rect x="30" y="40" width="240" height="150" rx="4" fill="${c1}" opacity=".92"/><rect x="30" y="205" width="240" height="115" rx="4" fill="${c2}" opacity=".85"/>`;
+  if(d.s==='orbit'){m=`<rect width="300" height="360" fill="${c0}"/>`;for(let i=0;i<6;i++)m+=`<circle cx="150" cy="180" r="${135-i*21}" fill="none" stroke="${i%2?c1:c2}" stroke-width="6" opacity="${.9-i*.08}"/>`;m+=`<circle cx="150" cy="180" r="24" fill="${c1}"/>`}
+  if(d.s==='lines'){m=`<rect width="300" height="360" fill="${c0}"/>`;for(let i=0;i<14;i++)m+=`<line x1="30" y1="${36+i*22}" x2="${120+(i*37)%140}" y2="${36+i*22}" stroke="${c1}" stroke-width="3" stroke-linecap="round"/>`;m+=`<rect x="196" y="120" width="54" height="54" fill="${c2}"/>`}
+  if(['vessel','stack','loop'].includes(d.s)){
+    m=`<defs><radialGradient id="sp${k}"><stop offset="0" stop-color="#f6e7c8" stop-opacity=".18"/><stop offset="1" stop-color="#f6e7c8" stop-opacity="0"/></radialGradient></defs><rect width="300" height="360" fill="${c0}"/><ellipse cx="150" cy="120" rx="150" ry="150" fill="url(#sp${k})"/><rect x="90" y="270" width="120" height="90" fill="#2e2829"/><rect x="90" y="270" width="120" height="6" fill="#4a4244"/><ellipse cx="150" cy="272" rx="70" ry="6" fill="#000" opacity=".45"/>`;
+    if(d.s==='vessel')m+=`<path d="M112 120Q88 200 122 270H178Q212 200 188 120Q150 108 112 120Z" fill="${c1}"/><ellipse cx="150" cy="120" rx="38" ry="8" fill="#000" opacity=".45"/><path d="M122 140Q108 200 130 258" stroke="${c2}" stroke-width="5" fill="none" opacity=".5"/>`;
+    if(d.s==='stack')m+=cube(150,180,45,c1,c2)+cube(160,128,32,c2,c1)+cube(146,88,22,c1,c2);
+    if(d.s==='loop')m+=`<ellipse cx="150" cy="200" rx="80" ry="48" fill="none" stroke="${c1}" stroke-width="16"/><ellipse cx="150" cy="165" rx="44" ry="80" fill="none" stroke="${c2}" stroke-width="10"/>`;
+  }
+  return m;
+}
+function vidInner(c,i){const c0=col(c[0],'#222'),c1=col(c[1],'#888'),c2=col(c[2],'#ddd'),k=++gid;return `<defs><linearGradient id="vg${k}" x2="0" y2="1"><stop offset="0" stop-color="${c0}"/><stop offset="1" stop-color="#050404"/></linearGradient></defs><rect width="320" height="180" fill="url(#vg${k})"/><circle cx="${90+i*70}" cy="${70+i*8}" r="${34-i*4}" fill="${c1}" opacity=".85"/><path d="M0 ${120+i*4}Q80 ${100-i*6} 160 122T320 ${112+i*5}V180H0Z" fill="${c2}" opacity=".18"/><path d="M0 136Q90 ${118+i*5} 170 140T320 130V180H0Z" fill="${c1}" opacity=".25"/><g fill="#060505"><circle cx="${240-i*40}" cy="112" r="7"/><rect x="${233-i*40}" y="120" width="14" height="40" rx="5"/></g>`}
+function stillInner(c,i){return `<rect width="320" height="210" fill="#141112"/><path d="M0 150H320V210H0Z" fill="#0b0909"/><svg x="${40+i*12}" y="${26+i*4}" width="${220-i*24}" height="${124-i*14}" viewBox="0 0 320 180" preserveAspectRatio="none">${vidInner(c,i)}</svg><path d="M${40+i*12} 150L10 210H310L${260-i*12} 150Z" fill="${col(c[1],'#888')}" opacity=".08"/>${[0,1].slice(0,i===1?1:2).map(j=>`<g fill="#030202"><circle cx="${70+j*150+i*20}" cy="160" r="8"/><rect x="${62+j*150+i*20}" y="169" width="16" height="41" rx="6"/></g>`).join('')}`}
+function wave(t,h=36,n=90){let s=0;for(const ch of String(t))s=(s*31+ch.charCodeAt(0))%9973;let b='';for(let i=0;i<n;i++){s=(s*73+19)%9973;const a=(.2+.8*Math.abs(Math.sin(i/7+s/999)))*(s%100/100*.6+.4)*h;b+=`<rect x="${i*4}" y="${((h-a)/2).toFixed(1)}" width="2.4" height="${a.toFixed(1)}" rx="1" fill="#f6e7c8" opacity=".75"/>`}return b}
+const portraitInner=`<rect width="400" height="500" fill="#2a2224"/><ellipse cx="200" cy="120" rx="170" ry="120" fill="#f6e7c8" opacity=".12"/><circle cx="200" cy="200" r="70" fill="#4a3c3e"/><path d="M70 500C80 360 140 300 200 300S320 360 330 500Z" fill="#4a3c3e"/>`;
+
+/* ---------- picture boxes: a photo if uploaded, else the drawing ---------- */
+const box=(img,fb,ratio,alt)=>`<div class="box" style="aspect-ratio:${ratio}">${img?`<img src="${esc(blob(img))}" alt="${esc(alt)}" loading="lazy">`:fb?fb():`<div class="empty"><span>${esc(alt||'Image coming soon')}</span></div>`}</div>`;
+const artBox=(a,r='5/6')=>box(a.img,a.draw?()=>SV('0 0 300 360',artInner(a.draw),a.t):null,r,a.t);
+const vidBox=(v,r='16/9')=>box(v.img,v.draw?()=>SV('0 0 320 180',vidInner(v.draw.c||[],0),v.t):null,r,v.t);
+const stillBox=(ins,im,i,r='32/21')=>box(im.img,ins.draw?()=>SV('0 0 320 210',stillInner(ins.draw.c||[],i%3),im.cap||ins.t):null,r,im.cap||ins.t);
+const showPick=s=>(s.images||[]).find(x=>x.img)||(s.images||[]).find(x=>x.mode==='stage')||(s.images||[])[0];
+const showBox=(s,im,r='40/26')=>box(im&&im.img,s.draw?()=>SV('0 0 400 260',scene(s.draw,(im&&im.mode)||'stage'),(im&&im.cap)||s.t):null,r,(im&&im.cap)||s.t);
+const galBox=(g,r='4/3')=>box(g.img,null,r,g.t);
+const full=(img,alt)=>`<img src="${esc(blob(img))}" alt="${esc(alt)}">`;
+
+/* ---------- public site ---------- */
+let LBS={},lbn=0;const lbKey=list=>{const k='k'+(++lbn);LBS[k]=list;return k};
+const vis=()=>C.sections.filter(s=>s.on);
+function tile(k,i,inner,t,sub,cls=''){return `<button class="tile" data-lb="${k}" data-i="${i}">${cls?`<span class="${cls}" style="display:block;position:relative">${inner}</span>`:inner}${t?`<h3>${esc(t)}</h3>`:''}${sub?`<p>${esc(sub)}</p>`:''}</button>`}
+function secHead(s,extra=''){return `<div class="head"><div><h2>${esc(s.title)}</h2>${s.intro?`<p class="lede">${esc(s.intro)}</p>`:''}</div>${extra}</div>`}
+
+function homeHtml(){
+  const S=C.site,first=vis().find(s=>['art','media','scenic','gallery'].includes(s.type));
+  const inner=S.heroImg?`<image href="${esc(blob(S.heroImg))}" width="400" height="260" preserveAspectRatio="xMidYMid slice"/>`:scene(S.heroDraw||{},'stage');
+  const doors=vis().filter(s=>['art','media','scenic','gallery'].includes(s.type)).map(s=>{
+    let b='';
+    if(s.type==='art')b=s.items&&s.items[0]?artBox(s.items[0],'4/3'):box('',null,'4/3',s.title);
+    if(s.type==='media')b=s.videos&&s.videos[0]?vidBox(s.videos[0],'4/3'):box('',null,'4/3',s.title);
+    if(s.type==='scenic')b=s.shows&&s.shows[0]?showBox(s.shows[0],showPick(s.shows[0]),'4/3'):box('',null,'4/3',s.title);
+    if(s.type==='gallery')b=s.items&&s.items[0]?galBox(s.items[0]):box('',null,'4/3',s.title);
+    return `<a class="door" href="#${esc(s.id)}">${b}<h3>${esc(s.title)}</h3>${s.card||s.intro?`<p>${esc(s.card||s.intro)}</p>`:''}</a>`}).join('');
+  const contact=vis().find(s=>s.type==='contact');
+  return `<section class="band" data-view="home"><div class="wrap">
+  <svg class="stage" viewBox="0 0 1200 520" role="img" aria-label="${S.heroImg?'Photograph framed by red velvet theatre curtains':'Drawing of a theatre stage framed by red velvet curtains'}">
+    <defs><linearGradient id="fold" x1="0" x2="64" gradientUnits="userSpaceOnUse" spreadMethod="reflect"><stop offset="0" stop-color="#5a0d17"/><stop offset=".55" stop-color="#a71e2d"/><stop offset="1" stop-color="#c8394a"/></linearGradient>
+    <linearGradient id="apron" x2="0" y2="1"><stop offset="0" stop-color="#3a2a22"/><stop offset="1" stop-color="#140f0d"/></linearGradient></defs>
+    <rect width="1200" height="520" fill="#0b090a"/>
+    <svg x="120" y="40" width="960" height="430" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">${inner}</svg>
+    <path d="M0 0H250C205 150 235 300 160 470H0Z" fill="url(#fold)"/><path d="M1200 0H950C995 150 965 300 1040 470H1200Z" fill="url(#fold)"/>
+    <path d="M0 0H1200V58Q1140 92 1080 58Q1020 92 960 58Q900 92 840 58Q780 92 720 58Q660 92 600 58Q540 92 480 58Q420 92 360 58Q300 92 240 58Q180 92 120 58Q60 92 0 58Z" fill="url(#fold)"/>
+    <rect y="466" width="1200" height="54" fill="url(#apron)"/><rect y="466" width="1200" height="3" fill="#f6e7c8" opacity=".35"/>
+  </svg>
+  <div class="bill"><h1>${esc(S.name)}</h1><div>${S.tagline?`<p>${esc(S.tagline)}</p>`:''}<div class="cta">${first?`<a class="btn" href="#${esc(first.id)}">See the work</a>`:''}${contact?`<a class="btn ghost" href="#${esc(contact.id)}">Get in touch</a>`:''}</div></div></div>
+  <div class="doors">${doors}</div>
+  ${S.note?`<p class="note" style="margin-top:22px">${esc(S.note)}</p>`:''}
+  </div></section>`;
+}
+function artHtml(s){
+  const items=s.items||[],cats=[...new Set(items.map(a=>a.k).filter(Boolean))],f=cats.includes(FILT[s.id])?FILT[s.id]:'All';
+  const list=items.filter(a=>f==='All'||a.k===f);
+  const k=lbKey(list.map(a=>({html:()=>a.img?full(a.img,a.t):artBox(a),t:a.t,s:join(a.med,a.size,a.y),d:a.desc})));
+  const chips=cats.length>1?`<div class="chips" role="group" aria-label="Filter">${['All',...cats].map(c=>`<button data-filt="${esc(s.id)}" data-c="${esc(c)}" aria-pressed="${c===f}">${c==='All'?'All work':esc(c)}</button>`).join('')}</div>`:'';
+  return secHead(s,chips)+(list.length?`<div class="grid">${list.map((a,i)=>tile(k,i,artBox(a),a.t,join(a.med,a.y))).join('')}</div>`:'<p class="none">New work coming soon.</p>');
+}
+function mediaHtml(s){
+  const V=s.videos||[],A=s.audio||[],I=s.installs||[];let h=secHead(s);
+  if(V.length){const k=lbKey(V.map(v=>({html:()=>v.video?`<video controls playsinline preload="metadata" src="${esc(blob(v.video))}"${v.img?` poster="${esc(blob(v.img))}"`:''}></video>`:vidBox(v),t:v.t,s:join(v.f,v.d,v.y),d:v.x,links:https(v.link)?[['Watch online ↗',https(v.link)]]:[],n:!v.video&&!https(v.link)?'Video coming soon.':''})));
+    h+=`<h3 class="sub">Video</h3><div class="vgrid">${V.map((v,i)=>tile(k,i,vidBox(v),v.t,join(v.f,v.d,v.y),'play')).join('')}</div>`}
+  if(A.length){const k=lbKey(A.map(a=>({html:()=>`<div class="box" style="aspect-ratio:3/1">${SV('0 0 360 36',wave(a.t),'Waveform of '+a.t)}</div>`,t:a.t,s:join(a.f,a.d,a.y),links:https(a.link)?[['Listen ↗',https(a.link)]]:[],n:https(a.link)?'':'Recording coming soon.'})));
+    h+=`<h3 class="sub">Sound</h3><div class="tracks">${A.map((a,i)=>`<div class="track"><button data-lb="${k}" data-i="${i}" aria-label="Listen to ${esc(a.t)}"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#121011"/></svg></button><div><b>${esc(a.t)}</b><span>${esc(join(a.f,a.y))}</span></div><div class="wave">${SV('0 0 360 36',wave(a.t),'')}</div><span class="dur">${esc(a.d)}</span></div>`).join('')}</div>`}
+  if(I.length){h+=`<h3 class="sub">Installation stills</h3>`+I.map(ins=>{const ims=ins.images||[];const k=lbKey(ims.map((im,i)=>({html:()=>im.img?full(im.img,im.cap||ins.t):stillBox(ins,im,i),t:ins.t,s:join(im.cap,ins.w)})));
+    return `<div class="inst"><h3>${esc(ins.t)}</h3>${ins.w?`<p>${esc(ins.w)}</p>`:''}<div class="grid">${ims.map((im,i)=>tile(k,i,stillBox(ins,im,i),'',im.cap)).join('')}</div></div>`}).join('')}
+  if(!V.length&&!A.length&&!I.length)h+='<p class="none">New work coming soon.</p>';
+  return h;
+}
+function scenicHtml(s){const S=s.shows||[];return secHead(s)+(S.length?`<div class="shows">${S.map(p=>`<a href="#show-${esc(p.id)}">${showBox(p,showPick(p))}<h3>${esc(p.t)}</h3><p>${esc(join(p.v,p.y))}</p></a>`).join('')}</div>`:'<p class="none">Shows coming soon.</p>')}
+let showSec='';
+function showHtml(id){
+  for(const s of vis().filter(x=>x.type==='scenic')){const S=s.shows||[],i=S.findIndex(p=>p.id===id);if(i<0)continue;
+    showSec=s.id;const p=S[i],nx=S[(i+1)%S.length],pv=S[(i-1+S.length)%S.length],ims=p.images||[];
+    const k=lbKey(ims.map(im=>({html:()=>im.img?full(im.img,im.cap||p.t):showBox(p,im),t:p.t,s:join(im.cap,p.v,p.y)})));
+    const cr=[['Company',p.v],['Year',p.y],['Role',p.role],['Director',p.dir],['Lighting',p.light]].filter(x=>x[1]);
+    return `<div class="wrap"><a class="back" href="#${esc(s.id)}">← All shows</a><h2 style="margin-top:6px">${esc(p.t)}</h2>
+    ${cr.length?`<dl class="credits">${cr.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:''}
+    ${paras(p.c).map(x=>`<p class="lede" style="color:var(--ink)">${esc(x)}</p>`).join('')}
+    <div class="gal">${ims.map((im,j)=>`<figure>${tile(k,j,showBox(p,im),'','')}${im.cap?`<figcaption>${esc(im.cap)}</figcaption>`:''}</figure>`).join('')}</div>
+    ${S.length>1?`<div class="shownav"><a class="btn ghost" href="#show-${esc(pv.id)}">← ${esc(pv.t)}</a><a class="btn ghost" href="#show-${esc(nx.id)}">${esc(nx.t)} →</a></div>`:''}</div>`}
+  return '';
+}
+function aboutHtml(s){
+  const contact=vis().find(x=>x.type==='contact');
+  return `<div class="about">${box(s.portrait,()=>SV('0 0 400 500',portraitInner,'Portrait placeholder'),'4/5','Portrait of '+C.site.name)}<div>
+  <h2>${esc(s.title)}</h2>${s.statement?`<p class="statement">${esc(s.statement)}</p>`:''}${paras(s.bio).map(x=>`<p>${esc(x)}</p>`).join('')}
+  ${(s.facts||[]).length?`<div class="facts">${s.facts.map(f=>`<div>${f.title?`<h3>${esc(f.title)}</h3>`:''}<ul>${lines(f.lines).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}
+  ${contact?`<a class="btn ghost" href="#${esc(contact.id)}">Request full CV</a>`:''}</div></div>`;
+}
+function contactHtml(s){
+  const S=C.site;
+  return `<div class="contact"><div><h2>${esc(s.title)}</h2>${paras(s.intro).map(x=>`<p>${esc(x)}</p>`).join('')}
+  <p>${S.email?`Email: <span style="color:var(--ink)">${esc(S.email)}</span><br>`:''}${esc(S.location)}</p></div>
+  <div><form class="cform" novalidate>
+    <div class="two"><label>Your name<input name="n" autocomplete="name"></label><label>Your email<input name="e" type="email" autocomplete="email"></label></div>
+    <label>Inquiry type<select name="t">${lines(s.types).concat(lines(s.types).length?[]:['General']).map(t=>`<option>${esc(t)}</option>`).join('')}</select></label>
+    <label>Message<textarea name="m"></textarea></label><p class="err" role="alert"></p>
+    <div><button class="btn" type="submit">Write my email</button></div></form>
+  <div class="ready" hidden><h3>Your email is ready</h3><p style="margin:0">Open it in your email app to send, or copy it and paste it into any email to <span style="color:var(--ink)">${esc(S.email)}</span>.</p>
+    <div class="cta"><a class="btn mailto" href="#">Open in email app</a><button class="btn ghost" data-copy type="button">Copy message</button><button class="btn ghost" data-editmsg type="button">Edit</button></div><p class="note copied" role="status" style="margin:0"></p></div></div></div>`;
+}
+function galleryHtml(s){const I=s.items||[];const k=lbKey(I.map(g=>({html:()=>g.img?full(g.img,g.t):galBox(g),t:g.t,s:'',d:g.cap})));
+  return secHead(s)+(I.length?`<div class="grid">${I.map((g,i)=>tile(k,i,galBox(g),g.t,'')).join('')}</div>`:'<p class="none">Coming soon.</p>')}
+const RENDER={art:artHtml,media:mediaHtml,scenic:scenicHtml,about:aboutHtml,contact:contactHtml,gallery:galleryHtml};
+
+function renderSite(){
+  LBS={};lbn=0;const S=C.site;
+  const social=lines(S.social).map(l=>{const [a,b]=l.split('|').map(x=>x.trim());return https(b)?`<a href="${esc(https(b))}" target="_blank" rel="noopener">${esc(a)}</a>`:''}).filter(Boolean).join(' · ');
+  $('site').innerHTML=`<div class="banner" id="banner" hidden>You're previewing unpublished changes. <a href="#admin">Back to the editor</a></div>
+  <header><div class="wrap"><a class="logo" href="#home">${esc(S.name)}</a><nav aria-label="Main">${vis().map(s=>`<a href="#${esc(s.id)}">${esc(s.nav||s.title)}</a>`).join('')}</nav></div></header>
+  <main>${homeHtml()}${vis().map(s=>`<section class="band" data-view="${esc(s.id)}">${s.type==='about'||s.type==='contact'?`<div class="wrap">${RENDER[s.type](s)}</div>`:`<div class="wrap">${(RENDER[s.type]||galleryHtml)(s)}</div>`}</section>`).join('')}
+  <section class="band" data-view="show" id="showView"></section></main>
+  <footer class="band" style="padding-block:28px;border-top:1px solid var(--line)"><div class="wrap note"><span>© ${new Date().getFullYear()} ${esc(S.name)}.${S.footer?' '+esc(S.footer):''}</span><span>${social}${access==='editor'?`${social?' · ':''}<a href="#admin">Edit site</a>`:''}</span></div></footer>`;
+  showView(curHash());
+}
+const curHash=()=>{try{return decodeURIComponent(location.hash.slice(1))||'home'}catch(_){return 'home'}};
+function showView(h){
+  let v=h;
+  if(h.startsWith('show-')){const x=showHtml(h.slice(5));if(x){$('showView').innerHTML=x;v='show'}else v='home'}
+  const views=[...$('site').querySelectorAll('[data-view]')];
+  if(!views.some(s=>s.dataset.view===v))v='home';
+  views.forEach(s=>s.hidden=s.dataset.view!==v);
+  const key=v==='show'?showSec:v;
+  $('site').querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const sec=C.sections.find(s=>s.id===key);
+  document.title=v==='home'?C.site.name:`${v==='show'?$('showView').querySelector('h2').textContent:sec?sec.title:''} · ${C.site.name}`;
+  $('banner').hidden=!(dirty&&access==='editor');
+}
+function route(scroll){
+  const h=curHash();
+  if(h==='admin'){$('site').hidden=true;$('admin').hidden=false;renderAdmin();document.title='Edit site · '+C.site.name}
+  else{$('admin').hidden=true;$('site').hidden=false;showView(h)}
+  if(lb.open)lb.close();if(scroll)window.scrollTo(0,0);
+}
+
+/* ---------- lightbox ---------- */
+const lb=document.createElement('dialog');lb.setAttribute('aria-labelledby','lbT');
+lb.innerHTML=`<div class="lb"><div class="lbimg" id="lbImg"></div><div class="lbbar"><div><h3 id="lbT"></h3><p id="lbS"></p><p id="lbD" style="color:var(--ink);max-width:66ch"></p><p id="lbN" class="note"></p><div class="cta" id="lbL" style="margin-top:8px"></div></div>
+<div style="display:flex;gap:8px"><button class="rb" id="lbP" aria-label="Previous">←</button><button class="rb" id="lbX" aria-label="Next">→</button><button class="rb" id="lbC" aria-label="Close">×</button></div></div></div>`;
+let L=[],li=0;
+function showLB(){const it=L[li];$('lbImg').innerHTML=it.html();$('lbT').textContent=it.t||'';$('lbS').textContent=it.s||'';$('lbD').textContent=it.d||'';$('lbN').textContent=it.n||'';
+  $('lbL').innerHTML=(it.links||[]).map(([a,u])=>`<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join('');$('lbP').hidden=$('lbX').hidden=L.length<2}
+function openLB(list,i){if(!list||!list[i])return;L=list;li=i;showLB();if(!lb.open){lb.showModal?lb.showModal():lb.setAttribute('open','')}}
+
+/* ---------- editor: what can be edited ---------- */
+const TYPES={art:'2D & 3D art',media:'Video & sound',scenic:'Scenic design',about:'About',contact:'Contact',gallery:'Gallery'};
+const SITE_F=[['name','Artist name'],['tagline','Homepage introduction','area'],['email','Email for inquiries','text','Contact-form messages are addressed here.'],['location','Location line'],['heroImg','Homepage stage image','image','Shown inside the stage curtains. Leave empty to keep the drawing.'],['note','Homepage small print','area','Clear this once the sample work is replaced.'],['footer','Footer note'],['social','Social links','area','One per line, for example: Instagram | https://instagram.com/yourname']];
+const COMMON_F=[['nav','Menu label'],['title','Page heading'],['intro','Introduction','area'],['card','Homepage card text','text','Short line under this section\'s card on the homepage.']];
+const LISTS={
+ art:{label:'Artworks',one:'artwork',f:[['t','Title'],['k','Category','select',['2D','3D']],['med','Medium'],['size','Dimensions'],['y','Year'],['desc','Description','area'],['img','Image','image']],blank:()=>({id:uid(),t:'',k:'2D',med:'',size:'',y:'',desc:'',img:''})},
+ videos:{label:'Videos',one:'video',f:[['t','Title'],['f','Format'],['d','Duration'],['y','Year'],['x','Description','area'],['img','Poster image','image'],['video','Video file','video','MP4 or WebM, up to 32 MB. Plays right on the site.'],['link','Or a link to watch online','url','For example a Vimeo or YouTube page. Opens in a new tab.']],blank:()=>({id:uid(),t:'',f:'',d:'',y:'',x:'',img:'',video:'',link:''})},
+ audio:{label:'Sound works',one:'sound work',f:[['t','Title'],['f','Format'],['d','Duration'],['y','Year'],['link','Link to listen','url','SoundCloud, Bandcamp or another page. Opens in a new tab.']],blank:()=>({id:uid(),t:'',f:'',d:'',y:'',link:''})},
+ installs:{label:'Installations',one:'installation',f:[['t','Title'],['w','Venue and year'],['images','Stills','images']],blank:()=>({id:uid(),t:'',w:'',images:[]})},
+ shows:{label:'Shows',one:'show',f:[['t','Show title'],['v','Company or venue'],['y','Year'],['role','Your role'],['dir','Director'],['light','Lighting designer'],['c','About the design','area'],['images','Photos','images','Sketches, models and production photos, with a caption for each.']],blank:()=>({id:uid(),t:'',v:'',y:'',role:'Scenic designer',dir:'',light:'',c:'',images:[]})},
+ facts:{label:'Lists',one:'list',f:[['title','Heading'],['lines','Items','area','One per line.']],blank:()=>({id:uid(),title:'',lines:''})},
+ gallery:{label:'Items',one:'item',f:[['t','Title'],['cap','Caption','area'],['img','Image','image']],blank:()=>({id:uid(),t:'',cap:'',img:''})}
+};
+const SEC_LISTS={art:[['items','art']],media:[['videos','videos'],['audio','audio'],['installs','installs']],scenic:[['shows','shows']],about:[['facts','facts']],gallery:[['items','gallery']]};
+const SEC_F={about:[['statement','Statement','area'],['bio','Bio','area','Leave a blank line between paragraphs.'],['portrait','Portrait','image']],contact:[['types','Inquiry types','area','One per line. Visitors choose one in the form.']]};
+function newSection(t){const s={id:'s'+uid(),type:t,on:true,nav:TYPES[t],title:TYPES[t],intro:'',card:''};(SEC_LISTS[t]||[]).forEach(([k])=>s[k]=[]);if(t==='about')Object.assign(s,{statement:'',bio:'',portrait:''});if(t==='contact')s.types='General inquiry';return s}
+
+const seg=p=>p.split('.').map(x=>/^\d+$/.test(x)?+x:x);
+const get=p=>seg(p).reduce((o,k)=>o==null?o:o[k],C);
+function set(p,v){const s=seg(p),last=s.pop();const o=s.reduce((o,k)=>o[k],C);o[last]=v}
+
+function fld(base,[k,label,type,extra]){
+  const p=base+'.'+k,v=get(p),help=typeof extra==='string'?`<span class="help">${esc(extra)}</span>`:'';
+  if(type==='area')return `<label>${esc(label)}<textarea data-p="${p}">${esc(v)}</textarea>${help}</label>`;
+  if(type==='select')return `<label>${esc(label)}<select data-p="${p}">${extra.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+  if(type==='url')return `<label>${esc(label)}<input type="url" inputmode="url" placeholder="https://" data-p="${p}" value="${esc(v)}">${help}${v&&!https(v)?'<span class="help" style="color:#ff9a9a">Links need to start with https://</span>':''}</label>`;
+  if(type==='image'||type==='video')return `<div class="fimg"><span style="font-size:14px">${esc(label)}</span><div class="frow">${v?(type==='image'?`<img src="${esc(blob(v))}" alt="">`:'<div class="noimg">Video uploaded</div>'):`<div class="noimg">None</div>`}
+    <div class="cta"><button class="btn ghost" data-act="up" data-p="${p}" data-kind="${type}">${v?'Replace':'Upload'}</button>${v?`<button class="btn ghost" data-act="clear" data-p="${p}">Remove</button>`:''}</div></div>${help}</div>`;
+  if(type==='images'){const arr=v||[];return `<div><div class="lhead"><span style="font-size:14px">${esc(label)}</span><button class="btn ghost" data-act="up" data-p="${p}" data-kind="images">+ Upload photos</button></div>${help}
+    <div class="ims" style="margin-top:8px">${arr.map((im,j)=>`<div class="im"><div class="t">${im.img?`<img src="${esc(blob(im.img))}" alt="">`:'<span>Drawing (no photo yet)</span>'}</div>
+    <input aria-label="Caption" placeholder="Caption" data-p="${p}.${j}.cap" value="${esc(im.cap)}">
+    <div class="ia"><button class="ib" data-act="move" data-p="${p}" data-j="${j}" data-d="-1" aria-label="Move earlier">←</button><button class="ib" data-act="move" data-p="${p}" data-j="${j}" data-d="1" aria-label="Move later">→</button>${im.img?'':`<button class="ib" data-act="up" data-p="${p}.${j}.img" data-kind="image" aria-label="Add photo">Add photo</button>`}${delBtn(p,j)}</div></div>`).join('')}</div>${arr.length?'':'<p class="help">No photos yet.</p>'}</div>`}
+  return `<label>${esc(label)}<input data-p="${p}" value="${esc(v)}">${help}</label>`;
+}
+const delBtn=(p,j)=>{const a=armed===p+'.'+j;return `<button class="ib${a?' warn':''}" data-act="del" data-p="${p}" data-j="${j}" aria-label="Remove">${a?'Remove?':'×'}</button>`};
+function listEd(base,[key,spec]){
+  const p=base+'.'+key,arr=get(p)||[],S=LISTS[spec];
+  return `<div class="lst"><div class="lhead"><h3>${S.label} <span class="help">(${arr.length})</span></h3><button class="btn ghost" data-act="add" data-p="${p}" data-spec="${spec}">+ Add ${S.one}</button></div>
+  ${arr.map((it,j)=>`<details class="item" data-open="${p}.${it.id||j}"${OPEN.has(p+'.'+(it.id||j))?' open':''}><summary><span class="sum">${esc(it.t||it.title||'Untitled '+S.one)}</span><span class="ia"><button class="ib" data-act="move" data-p="${p}" data-j="${j}" data-d="-1" aria-label="Move up">↑</button><button class="ib" data-act="move" data-p="${p}" data-j="${j}" data-d="1" aria-label="Move down">↓</button>${delBtn(p,j)}</span></summary>
+  <div class="fields">${S.f.map(f=>fld(p+'.'+j,f)).join('')}</div></details>`).join('')||`<p class="help">No ${S.label.toLowerCase()} yet.</p>`}</div>`;
+}
+function renderAdmin(){
+  const A=$('admin');
+  if(access!=='editor'){A.innerHTML=`<div class="band"><div class="wrap" style="max-width:640px"><h2>Site editor</h2><p class="lede">${access==='checking'?'Checking your access…':'Only the site\'s owner can edit this site. Open it in Claude while signed in as the owner.'}</p><p style="margin-top:20px"><a class="btn ghost" href="#home">Back to the site</a></p></div></div>`;return}
+  const st=window.scrollY;
+  let pane='';
+  if(SEL==='site')pane=`<h2>Site settings</h2><p class="help" style="margin-bottom:18px">Your name, homepage text and contact details.</p><div class="fields">${SITE_F.map(f=>fld('site',f)).join('')}</div>`;
+  else{const i=SEL,s=C.sections[i],b='sections.'+i,ar=armed==='sec'+i;
+    pane=`<h2>${esc(s.title||'Untitled section')}</h2><p class="help" style="margin-bottom:18px">${TYPES[s.type]} section${s.on?'':' · hidden from the site'}</p>
+    <div class="fields"><label class="chk"><input type="checkbox" data-p="${b}.on"${s.on?' checked':''}> Show this section on the site</label>${COMMON_F.filter(f=>f[0]!=='card'||['art','media','scenic','gallery'].includes(s.type)).map(f=>fld(b,f)).join('')}${(SEC_F[s.type]||[]).map(f=>fld(b,f)).join('')}</div>
+    ${(SEC_LISTS[s.type]||[]).map(l=>listEd(b,l)).join('')}
+    <div class="danger"><button class="btn ghost${ar?' warnbtn':''}" data-act="delsec" data-i="${i}">${ar?'Click again to remove this section and everything in it':'Remove this section'}</button></div>`}
+  A.innerHTML=`<div class="atop"><div><b>Site editor</b><span id="aStatus">${dirty?'Unpublished changes':'Everything is published'}</span></div>
+   <div class="cta"><a class="btn ghost" href="#home">Preview site</a><button class="btn ghost" data-act="discard"${dirty?'':' disabled'}>Discard changes</button><button class="btn" data-act="publish"${dirty?'':' disabled'}>Publish</button></div></div>
+   ${MSG?`<div class="amsg" role="status">${esc(MSG)}</div>`:''}
+   ${SAVED&&!dirty?`<div class="amsg">You have unpublished changes from an earlier visit. <button class="btn ghost" data-act="restore" style="margin-left:8px">Restore them</button></div>`:''}
+   <div class="agrid"><aside aria-label="Sections"><button class="side${SEL==='site'?' on':''}" data-act="sel" data-v="site">Site settings<small>Name, homepage, contact details</small></button>
+   ${C.sections.map((s,i)=>`<div class="srow${SEL===i?' on':''}"><button class="side" data-act="sel" data-v="${i}">${esc(s.nav||s.title||'Untitled')}<small>${TYPES[s.type]||s.type}${s.on?'':' · hidden'}</small></button><button class="ib" data-act="smove" data-i="${i}" data-d="-1" aria-label="Move section up">↑</button><button class="ib" data-act="smove" data-i="${i}" data-d="1" aria-label="Move section down">↓</button></div>`).join('')}
+   <div class="addsec"><label>Add a section<select id="newType">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}"${k==='gallery'?' selected':''}>${v}</option>`).join('')}</select></label><button class="btn ghost" data-act="addsec">Add section</button></div>
+   <p class="help">The order here is the order of the menu.</p></aside>
+   <div class="apane">${pane}</div></div>`;
+  window.scrollTo(0,st);
+}
+function touch(rerender){
+  dirty=JSON.stringify(C)!==LIVE_S;
+  try{if(dirty)localStorage.setItem(KEY,JSON.stringify(C));else localStorage.removeItem(KEY);SAVED=null}catch(_){}
+  const s=$('aStatus');if(s)s.textContent=dirty?'Unpublished changes':'Everything is published';
+  $('admin').querySelectorAll('[data-act=publish],[data-act=discard]').forEach(b=>b.disabled=!dirty);
+  if(rerender)renderAdmin();
+  clearTimeout(touch.t);touch.t=setTimeout(renderSite,250);
+}
+function arm(key){armed=key;clearTimeout(armT);armT=setTimeout(()=>{armed='';if(curHash()==='admin')renderAdmin()},5000);renderAdmin()}
+
+function upload(p,kind){
+  if(!assetsNS){MSG='Uploading isn\'t available in this view.';renderAdmin();return}
+  const inp=document.createElement('input');inp.type='file';inp.accept=kind==='video'?'video/mp4,video/webm':'image/*';inp.multiple=kind==='images';
+  inp.onchange=async()=>{const files=[...inp.files];if(!files.length)return;
+    for(let n=0;n<files.length;n++){MSG=`Uploading ${files.length>1?`${n+1} of ${files.length}`:files[n].name}…`;renderAdmin();
+      try{const r=await assetsNS.upload(files[n]);
+        if(kind==='images'){const arr=get(p)||[];arr.push({img:r.id,cap:''});set(p,arr)}else set(p,r.id);
+      }catch(e){MSG=(e&&e.message)||'That upload didn\'t work. Try again.';touch(true);return}}
+    MSG=files.length>1?`${files.length} files uploaded.`:'Uploaded.';touch(true)};
+  inp.click();
+}
+async function publish(){
+  if(!artNS){MSG='Publishing isn\'t available in this view.';renderAdmin();return}
+  MSG='Publishing…';renderAdmin();
+  try{await artNS.publish(buildDoc());MSG='Published. The site is reloading with your changes.';renderAdmin()}
+  catch(e){const c=e&&e.code;
+    MSG=c==='conflict'?'The site was changed somewhere else and is reloading. Your changes are saved in this browser: choose Restore them after it reloads.'
+      :['not_writer','not_granted','consent_required','capability_disabled','capability_removed','not_declared'].includes(c)?'This view can\'t publish. Open the site in Claude as its owner.'
+      :c==='too_large'?'The site is too large to publish. Try removing something.':c==='rate_limited'?'Publishing too often. Wait a minute, then try again.':'Publishing didn\'t work. Try again in a moment.';
+    renderAdmin()}
+}
+function buildDoc(){
+  const css=$('css').textContent,app=$('app').textContent,json=JSON.stringify(C).replace(/</g,'\\u003c');
+  const desc=C.site.name+(C.site.tagline?': '+C.site.tagline:'');
+  return `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${esc(C.site.name)}</title>\n<meta name="description" content="${esc(desc)}">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">\n<style id="css">${css}</style>\n</head>\n<body>\n<div id="root"></div>\n<script type="application/json" id="content">${json}<\/script>\n<script id="app">${app}<\/script>\n</body>\n</html>\n`;
+}
+
+/* ---------- events ---------- */
+$('root').innerHTML='<div id="site"></div><div id="admin" hidden></div>';
+document.body.appendChild(lb);
+$('lbP').onclick=()=>{li=(li-1+L.length)%L.length;showLB()};$('lbX').onclick=()=>{li=(li+1)%L.length;showLB()};$('lbC').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('lbX').click();if(e.key==='ArrowLeft')$('lbP').click()});
+lb.addEventListener('close',()=>{const v=$('lbImg').querySelector('video');if(v)v.pause()});
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-lb],[data-filt],[data-act],[data-copy],[data-editmsg]');if(!t)return;
+  if(t.dataset.lb){openLB(LBS[t.dataset.lb],+t.dataset.i);return}
+  if(t.dataset.filt){FILT[t.dataset.filt]=t.dataset.c;renderSite();return}
+  if(t.hasAttribute('data-copy')){const r=t.closest('.ready');navigator.clipboard.writeText(r.dataset.body).then(()=>r.querySelector('.copied').textContent='Copied. Paste it into a new email.',()=>r.querySelector('.copied').textContent='Copy was blocked. Please copy this: '+r.dataset.body);return}
+  if(t.hasAttribute('data-editmsg')){const r=t.closest('.ready');r.hidden=true;r.parentNode.querySelector('form').hidden=false;return}
+  if(!t.closest('#admin')||access!=='editor')return;
+  e.preventDefault();
+  const a=t.dataset.act,p=t.dataset.p,j=+t.dataset.j,d=+t.dataset.d;
+  if(a==='sel'){SEL=t.dataset.v==='site'?'site':+t.dataset.v;MSG='';armed='';renderAdmin();window.scrollTo(0,0)}
+  else if(a==='smove'){const i=+t.dataset.i,n=i+d;if(n<0||n>=C.sections.length)return;const S=C.sections;[S[i],S[n]]=[S[n],S[i]];if(SEL===i)SEL=n;else if(SEL===n)SEL=i;touch(true)}
+  else if(a==='addsec'){const s=newSection($('newType').value);C.sections.push(s);SEL=C.sections.length-1;MSG=`Added a ${TYPES[s.type]} section. Give it a name and add some work.`;touch(true)}
+  else if(a==='delsec'){const i=+t.dataset.i;if(armed!=='sec'+i){arm('sec'+i);return}C.sections.splice(i,1);SEL='site';armed='';MSG='Section removed. It stays on the live site until you publish.';touch(true)}
+  else if(a==='add'){const arr=get(p)||[],it=LISTS[t.dataset.spec].blank();arr.push(it);set(p,arr);OPEN.add(p+'.'+it.id);touch(true)}
+  else if(a==='move'){const arr=get(p),n=j+d;if(!arr||n<0||n>=arr.length)return;[arr[j],arr[n]]=[arr[n],arr[j]];touch(true)}
+  else if(a==='del'){if(armed!==p+'.'+j){arm(p+'.'+j);return}get(p).splice(j,1);armed='';touch(true)}
+  else if(a==='up')upload(p,t.dataset.kind);
+  else if(a==='clear'){set(p,'');touch(true)}
+  else if(a==='publish')publish();
+  else if(a==='discard'){C=clone(LIVE);SEL=typeof SEL==='number'&&SEL>=C.sections.length?'site':SEL;MSG='Changes discarded.';touch(true)}
+  else if(a==='restore'){try{C=JSON.parse(SAVED)}catch(_){}SAVED=null;MSG='Your earlier changes are back. Publish when ready.';touch(true)}
+});
+document.addEventListener('input',e=>{
+  const el=e.target;if(!el.dataset||!el.dataset.p||!el.closest('#admin')||access!=='editor')return;
+  set(el.dataset.p,el.type==='checkbox'?el.checked:el.value);
+  const sum=el.closest('details')&&/\.(t|title)$/.test(el.dataset.p)&&el.closest('.fields')===el.closest('details').querySelector('.fields')?el.closest('details').querySelector('.sum'):null;
+  if(sum)sum.textContent=el.value||'Untitled';
+  touch(el.type==='checkbox');
+});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details[data-open]')){d.open?OPEN.add(d.dataset.open):OPEN.delete(d.dataset.open)}},true);
+document.addEventListener('submit',e=>{
+  const f=e.target;if(!f.classList.contains('cform'))return;e.preventDefault();
+  const n=f.n.value.trim(),em=f.e.value.trim(),ty=f.t.value,msg=f.m.value.trim();
+  if(!n||!/^\S+@\S+\.\S+$/.test(em)||!msg){f.querySelector('.err').textContent='Please add your name, a valid email and a message.';return}
+  f.querySelector('.err').textContent='';const to=C.site.email,subj=`${ty} inquiry from ${n}`,body=`${msg}\n\n${n}\n${em}`;
+  const r=f.parentNode.querySelector('.ready');r.querySelector('.mailto').href=`mailto:${encodeURIComponent(to).replace(/%40/g,'@')}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  r.dataset.body=`To: ${to}\nSubject: ${subj}\n\n${body}`;f.hidden=true;r.hidden=false;r.querySelector('.copied').textContent='';
+});
+addEventListener('hashchange',()=>route(true));
+
+renderSite();route(false);
+(async()=>{
+  const t=setTimeout(()=>{if(access==='checking'){access='viewer';renderSite();route(false)}},15000);
+  try{if(typeof claude!=='undefined'&&claude&&typeof claude.use==='function'){[assetsNS,artNS]=await Promise.all([claude.use('assets').catch(()=>null),claude.use('artifact').catch(()=>null)])}}catch(_){}
+  clearTimeout(t);access=assetsNS&&artNS?'editor':'viewer';renderSite();route(false);
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,603 @@
+{
+  "site": {
+    "name": "Emma Rose Mcdonnell",
+    "tagline": "Artist and scenic designer. I make paintings, objects, films and sound, and I design the worlds that plays live in on stage.",
+    "email": "hello@emmarosemcdonnell.com",
+    "location": "Based in Chicago, working nationally.",
+    "heroImg": "",
+    "heroDraw": {
+      "m": "moon",
+      "wall": "#1b1f3a",
+      "floor": "#1a2a20",
+      "acc": "#2f5a45",
+      "light": "#f4ecd2"
+    },
+    "note": "Sample portfolio: the works, shows and venues are invented placeholders, and every image is a drawing standing in for your photos.",
+    "footer": "All images by the artist unless noted.",
+    "social": ""
+  },
+  "sections": [
+    {
+      "id": "art",
+      "type": "art",
+      "on": true,
+      "nav": "2D&3D",
+      "title": "2D & 3D Art",
+      "intro": "Paintings, works on paper and sculpture made in the studio between productions.",
+      "card": "Paintings, drawings, sculpture",
+      "items": [
+        {
+          "id": "a1",
+          "t": "Tidewater",
+          "k": "2D",
+          "med": "Acrylic on canvas",
+          "size": "36 × 48 in",
+          "y": "2026",
+          "desc": "",
+          "img": "",
+          "draw": {
+            "s": "field",
+            "c": [
+              "#1d3b4a",
+              "#c9584a",
+              "#e9d8b8"
+            ]
+          }
+        },
+        {
+          "id": "a2",
+          "t": "Night Garden",
+          "k": "2D",
+          "med": "Gouache on paper",
+          "size": "18 × 24 in",
+          "y": "2025",
+          "desc": "",
+          "img": "",
+          "draw": {
+            "s": "orbit",
+            "c": [
+              "#151a2e",
+              "#e7c36a",
+              "#3f7d6a"
+            ]
+          }
+        },
+        {
+          "id": "a3",
+          "t": "Vessel for Rain",
+          "k": "3D",
+          "med": "Stoneware and glaze",
+          "size": "14 in high",
+          "y": "2026",
+          "desc": "",
+          "img": "",
+          "draw": {
+            "s": "vessel",
+            "c": [
+              "#201b1c",
+              "#7fa3a0",
+              "#d9cbb4"
+            ]
+          }
+        },
+        {
+          "id": "a4",
+          "t": "Field Notes",
+          "k": "2D",
+          "med": "Ink and watercolour",
+          "size": "12 × 16 in",
+          "y": "2025",
+          "desc": "",
+          "img": "",
+          "draw": {
+            "s": "lines",
+            "c": [
+              "#efe7da",
+              "#2b2b2b",
+              "#c8402f"
+            ]
+          }
+        },
+        {
+          "id": "a5",
+          "t": "Stacked Weather",
+          "k": "3D",
+          "med": "Painted plywood",
+          "size": "5 ft high",
+          "y": "2024",
+          "desc": "",
+          "img": "",
+          "draw": {
+            "s": "stack",
+            "c": [
+              "#1e1a1b",
+              "#d1663e",
+              "#e6dccb"
+            ]
+          }
+        },
+        {
+          "id": "a6",
+          "t": "Hinge",
+          "k": "3D",
+          "med": "Steel and wax",
+          "size": "30 in wide",
+          "y": "2024",
+          "desc": "",
+          "img": "",
+          "draw": {
+            "s": "loop",
+            "c": [
+              "#191617",
+              "#b7b0a6",
+              "#a03a3a"
+            ]
+          }
+        },
+        {
+          "id": "a7",
+          "t": "Low Sun",
+          "k": "2D",
+          "med": "Oil on panel",
+          "size": "20 × 20 in",
+          "y": "2023",
+          "desc": "",
+          "img": "",
+          "draw": {
+            "s": "field",
+            "c": [
+              "#3a1f25",
+              "#f0a35e",
+              "#f6e7c8"
+            ]
+          }
+        },
+        {
+          "id": "a8",
+          "t": "Model City",
+          "k": "3D",
+          "med": "Basswood and paint",
+          "size": "24 × 24 in",
+          "y": "2023",
+          "desc": "",
+          "img": "",
+          "draw": {
+            "s": "stack",
+            "c": [
+              "#121416",
+              "#8fb3c9",
+              "#efe9df"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "type": "media",
+      "on": true,
+      "nav": "Video&Sound",
+      "title": "Video & Sound",
+      "intro": "Films, sound works and the installations they live in.",
+      "card": "Films, sound works, installations",
+      "videos": [
+        {
+          "id": "v1",
+          "t": "Undertow",
+          "f": "Single-channel video, colour, sound",
+          "d": "8:42",
+          "y": "2026",
+          "x": "A slow tide film shot over one night on Lake Michigan, projected floor to ceiling.",
+          "img": "",
+          "video": "",
+          "link": "",
+          "draw": {
+            "c": [
+              "#0e2230",
+              "#3fa7b5",
+              "#f2e6c9"
+            ]
+          }
+        },
+        {
+          "id": "v2",
+          "t": "Rooms That Remember",
+          "f": "Three-channel projection",
+          "d": "14:10",
+          "y": "2025",
+          "x": "Empty theatre rooms filmed after closing night, with the sound of their last performance.",
+          "img": "",
+          "video": "",
+          "link": "",
+          "draw": {
+            "c": [
+              "#24161c",
+              "#c2563f",
+              "#f6e7c8"
+            ]
+          }
+        },
+        {
+          "id": "v3",
+          "t": "Paper Weather",
+          "f": "Stop-motion animation",
+          "d": "3:30",
+          "y": "2024",
+          "x": "Hand-cut paper storms built from leftover scene-painting samples.",
+          "img": "",
+          "video": "",
+          "link": "",
+          "draw": {
+            "c": [
+              "#1c1f16",
+              "#a9b85a",
+              "#efe9da"
+            ]
+          }
+        }
+      ],
+      "audio": [
+        {
+          "id": "au1",
+          "t": "Harbour at 4 a.m.",
+          "f": "Field recording, stereo",
+          "d": "6:12",
+          "y": "2026",
+          "link": ""
+        },
+        {
+          "id": "au2",
+          "t": "Score for Salt & Iron",
+          "f": "Sound design for opera",
+          "d": "11:05",
+          "y": "2025",
+          "link": ""
+        },
+        {
+          "id": "au3",
+          "t": "Small Rooms",
+          "f": "Installation soundtrack, four-channel",
+          "d": "22:40",
+          "y": "2025",
+          "link": ""
+        }
+      ],
+      "installs": [
+        {
+          "id": "i1",
+          "t": "Rooms That Remember",
+          "w": "Lakeside Arts Center, 2025",
+          "draw": {
+            "c": [
+              "#24161c",
+              "#c2563f",
+              "#f6e7c8"
+            ]
+          },
+          "images": [
+            {
+              "img": "",
+              "cap": ""
+            },
+            {
+              "img": "",
+              "cap": ""
+            },
+            {
+              "img": "",
+              "cap": ""
+            }
+          ]
+        },
+        {
+          "id": "i2",
+          "t": "Undertow",
+          "w": "Gallery 207, 2026",
+          "draw": {
+            "c": [
+              "#0e2230",
+              "#3fa7b5",
+              "#f2e6c9"
+            ]
+          },
+          "images": [
+            {
+              "img": "",
+              "cap": ""
+            },
+            {
+              "img": "",
+              "cap": ""
+            },
+            {
+              "img": "",
+              "cap": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scenic",
+      "type": "scenic",
+      "on": true,
+      "nav": "Scenic Design",
+      "title": "Scenic Design",
+      "intro": "Sets for theatre, opera and dance. Choose a show to see its sketches, model and production photos.",
+      "card": "Sets for theatre, opera, dance",
+      "shows": [
+        {
+          "id": "orchard",
+          "t": "The Glass Orchard",
+          "v": "Riverside Repertory Theatre",
+          "y": "2026",
+          "role": "Scenic designer",
+          "dir": "Hana Ruiz",
+          "light": "Theo Grant",
+          "c": "A family orchard frozen in memory. Fourteen hanging glass panels catch the light like fruit and turn from sunlit green to winter blue as the family loses its land.",
+          "draw": {
+            "m": "trees",
+            "wall": "#16303a",
+            "floor": "#2c2420",
+            "acc": "#8fd3d1",
+            "light": "#e9f6f2"
+          },
+          "images": [
+            {
+              "img": "",
+              "cap": "Early sketch",
+              "mode": "sketch"
+            },
+            {
+              "img": "",
+              "cap": "1:25 scale model",
+              "mode": "model"
+            },
+            {
+              "img": "",
+              "cap": "Production photo, act one",
+              "mode": "stage"
+            },
+            {
+              "img": "",
+              "cap": "Production photo, act two",
+              "mode": "night"
+            }
+          ]
+        },
+        {
+          "id": "salt",
+          "t": "Salt & Iron",
+          "v": "Lakeshore Opera",
+          "y": "2025",
+          "role": "Scenic designer",
+          "dir": "Tomas Weller",
+          "light": "June Alvarez",
+          "c": "A shipyard opera told inside the ribs of an unfinished hull. The steel frame rotates between acts so the chorus can climb, hide and finally launch the ship.",
+          "draw": {
+            "m": "hull",
+            "wall": "#3b2a22",
+            "floor": "#1f1714",
+            "acc": "#c9875a",
+            "light": "#f6d7a8"
+          },
+          "images": [
+            {
+              "img": "",
+              "cap": "Early sketch",
+              "mode": "sketch"
+            },
+            {
+              "img": "",
+              "cap": "1:25 scale model",
+              "mode": "model"
+            },
+            {
+              "img": "",
+              "cap": "Production photo, act one",
+              "mode": "stage"
+            },
+            {
+              "img": "",
+              "cap": "Production photo, act two",
+              "mode": "night"
+            }
+          ]
+        },
+        {
+          "id": "winter",
+          "t": "A Room for Winter",
+          "v": "Northlight Studio",
+          "y": "2025",
+          "role": "Scenic designer & model maker",
+          "dir": "Ada Okoye",
+          "light": "Sam Reyes",
+          "c": "One room, one window, forty years. A single tall window tells the seasons through light alone.",
+          "draw": {
+            "m": "window",
+            "wall": "#4a4f5c",
+            "floor": "#2a2a2e",
+            "acc": "#dcd6cc",
+            "light": "#cfe3f5"
+          },
+          "images": [
+            {
+              "img": "",
+              "cap": "Early sketch",
+              "mode": "sketch"
+            },
+            {
+              "img": "",
+              "cap": "1:25 scale model",
+              "mode": "model"
+            },
+            {
+              "img": "",
+              "cap": "Production photo, act one",
+              "mode": "stage"
+            },
+            {
+              "img": "",
+              "cap": "Production photo, act two",
+              "mode": "night"
+            }
+          ]
+        },
+        {
+          "id": "dream",
+          "t": "A Midsummer Night’s Dream",
+          "v": "Prairie Shakespeare Festival",
+          "y": "2024",
+          "role": "Scenic designer",
+          "dir": "Owen Blake",
+          "light": "Priya Nair",
+          "c": "An outdoor forest under a moon that rises across the evening. Layered cut-out trees create depth on a shallow festival stage.",
+          "draw": {
+            "m": "moon",
+            "wall": "#1b1f3a",
+            "floor": "#1a2a20",
+            "acc": "#2f5a45",
+            "light": "#f4ecd2"
+          },
+          "images": [
+            {
+              "img": "",
+              "cap": "Early sketch",
+              "mode": "sketch"
+            },
+            {
+              "img": "",
+              "cap": "1:25 scale model",
+              "mode": "model"
+            },
+            {
+              "img": "",
+              "cap": "Production photo, act one",
+              "mode": "stage"
+            },
+            {
+              "img": "",
+              "cap": "Production photo, act two",
+              "mode": "night"
+            }
+          ]
+        },
+        {
+          "id": "ferry",
+          "t": "The Last Ferry",
+          "v": "Riverside Repertory Theatre",
+          "y": "2023",
+          "role": "Scenic & properties designer",
+          "dir": "Hana Ruiz",
+          "light": "Theo Grant",
+          "c": "A ferry waiting room for a drama about leaving: hand-aged suitcases, working lanterns and tickets printed for every night of the run.",
+          "draw": {
+            "m": "lamps",
+            "wall": "#22262b",
+            "floor": "#2d241c",
+            "acc": "#7a5a3a",
+            "light": "#ffcf8a"
+          },
+          "images": [
+            {
+              "img": "",
+              "cap": "Early sketch",
+              "mode": "sketch"
+            },
+            {
+              "img": "",
+              "cap": "1:25 scale model",
+              "mode": "model"
+            },
+            {
+              "img": "",
+              "cap": "Production photo, act one",
+              "mode": "stage"
+            },
+            {
+              "img": "",
+              "cap": "Production photo, act two",
+              "mode": "night"
+            }
+          ]
+        },
+        {
+          "id": "nine",
+          "t": "Ninefold",
+          "v": "Meridian Dance Company",
+          "y": "2023",
+          "role": "Scenic designer",
+          "dir": "Ines Moreau",
+          "light": "Kai Lindqvist",
+          "c": "Five receding arches that dancers pass through like years.",
+          "draw": {
+            "m": "arches",
+            "wall": "#2a1e2c",
+            "floor": "#191416",
+            "acc": "#c9a6c9",
+            "light": "#f3d9ee"
+          },
+          "images": [
+            {
+              "img": "",
+              "cap": "Early sketch",
+              "mode": "sketch"
+            },
+            {
+              "img": "",
+              "cap": "1:25 scale model",
+              "mode": "model"
+            },
+            {
+              "img": "",
+              "cap": "Production photo, act one",
+              "mode": "stage"
+            },
+            {
+              "img": "",
+              "cap": "Production photo, act two",
+              "mode": "night"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "type": "about",
+      "on": true,
+      "nav": "About",
+      "title": "Artist bio",
+      "intro": "",
+      "statement": "I’m interested in rooms that hold memory: the stage, the gallery, the screen.",
+      "bio": "Emma Rose Mcdonnell is a Chicago-based artist and scenic designer. Her studio practice moves between painting, sculpture, video and sound, and feeds directly into her designs for theatre, opera and dance.\n\nBefore designing she spent six years as a scenic charge artist, so she knows how every surface will be built, painted and lit.",
+      "portrait": "",
+      "facts": [
+        {
+          "id": "f1",
+          "title": "Education",
+          "lines": "MFA, Scenic Design\nBA, Studio Art"
+        },
+        {
+          "id": "f2",
+          "title": "Exhibitions",
+          "lines": "Gallery 207, solo, 2026\nLakeside Arts Center, 2025"
+        },
+        {
+          "id": "f3",
+          "title": "Collaborators",
+          "lines": "Riverside Repertory\nLakeshore Opera\nMeridian Dance Company"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "type": "contact",
+      "on": true,
+      "nav": "Contact",
+      "title": "Contact",
+      "intro": "For commissions, design work, exhibitions or press, send a note and I’ll reply within two working days. Now booking the 2027–28 season.",
+      "types": "Scenic design\nArt commission\nVideo or sound work\nExhibition\nPress\nOther"
+    }
+  ]
+}
