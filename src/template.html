@@ -448,7 +448,11 @@ async function connect(tok,remember){
 }
 /* Password sign-in: the GitHub token is stored in the repo only in encrypted form
    (AES-GCM, key from the password via PBKDF2-SHA256). The password unlocks it in the browser. */
-const ACCESS_PATH='content/editor-access.json';let ACCESS,MODE='password',VIA_PW=false;
+const ACCESS_PATH='content/editor-access.json';
+/* The password lock uses the browser's built-in encryption, which browsers only allow on https:// pages. */
+const SECURE=!!(window.isSecureContext&&window.crypto&&crypto.subtle);
+const secureUrl=()=>'https://'+location.host+location.pathname+'#admin';
+const errDetail=e=>{const d=e&&(e.status?`GitHub answered ${e.status}${e.message?': '+e.message:''}`:(e&&(e.message||e.name))||String(e));return d?` (Details: ${d})`:''};let ACCESS,MODE='password',VIA_PW=false;
 const u8b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
 const b64u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function pwKey(pw,salt,iter){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
@@ -471,8 +475,12 @@ let ACCESS_ALL=[];
 async function fetchAccess(){ACCESS_ALL=await fetchAccessAll();return ACCESS_ALL[0]||null}
 const setWhen=a=>{const d=a&&a.set&&new Date(a.set);return d&&!isNaN(d)?d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):''};
 /* Read the saved file back (signed in, so no cache) and make sure the new password opens it. */
-async function verifySaved(obj,pw){const j=await gh(`/contents/${ACCESS_PATH}?ref=${CFG.branch}&t=${Date.now()}`);const a=JSON.parse(b64dec(j.content));
-  if(a.data!==obj.data)throw new Error('mismatch');await unlockToken(a,pw);ACCESS=a;ACCESS_ALL=[a]}
+async function verifySaved(obj,pw){
+  for(let n=0;;n++){let a=null;
+    try{const j=await gh(`/contents/${ACCESS_PATH}?ref=${CFG.branch}&t=${Date.now()}`);a=JSON.parse(b64dec(j.content))}catch(e){if(e.status!==404||n>=5)throw e}
+    if(a&&a.data===obj.data){await unlockToken(a,pw);ACCESS=a;ACCESS_ALL=[a];return}
+    if(n>=5)throw new Error('GitHub still shows the old password file after saving');
+    await new Promise(r=>setTimeout(r,1500))}}
 async function saveAccess(obj){let sha;try{sha=(await gh(`/contents/${ACCESS_PATH}?ref=${CFG.branch}`)).sha}catch(e){if(e.status!==404)throw e}
   const body=u8b64(new TextEncoder().encode(JSON.stringify(obj,null,2)+'\n'));
   await post(`/contents/${ACCESS_PATH}`,{message:'Update editor password',content:body,branch:CFG.branch,...(sha?{sha}:{})},'PUT');ACCESS=obj}
@@ -493,7 +501,7 @@ async function setupAccess(tok,pw,remember){
   try{MSG='Saving your password…';renderAdmin();const obj=await lockToken(TOKEN,pw);await saveAccess(obj);await verifySaved(obj,pw);
     MSG=`Password saved${obj.set?' ('+setWhen(obj)+')':''}. Next time, sign in with just this password.`;renderAdmin();}
   catch(e){const why=e.status===403||e.status===404?'this token can\'t save to the repository. When you create it, give it Contents: Read and write permission for '+CFG.repo+'.'
-      :e.status===401?'GitHub didn\'t accept the token.':'saving to GitHub didn\'t work. Check your connection and try again.';
+      :e.status===401?'GitHub didn\'t accept the token.':'saving to GitHub didn\'t work.'+errDetail(e);
     ACCESS=before;TOKEN='';access='viewer';MODE='setup';try{localStorage.removeItem(TKEY);sessionStorage.removeItem(TKEY)}catch(_){}
     MSG=`Your new password was NOT saved: ${why}${before?' The previous password still works.':''}`;renderSite();route(false)}
 }
@@ -501,7 +509,7 @@ async function changePassword(pw){
   const bad=pwProblem(pw);if(bad){MSG=bad;renderAdmin();return}
   const before=ACCESS;
   try{MSG='Saving your new password…';renderAdmin();const obj=await lockToken(TOKEN,pw);await saveAccess(obj);await verifySaved(obj,pw);MSG=`Password changed (${setWhen(obj)}). Use the new one next time you sign in.`}
-  catch(e){ACCESS=before;MSG='Your new password was NOT saved, so the old one still works. '+(e.status===401?'Your sign-in has expired: sign out, then sign in again.':e.status===403||e.status===404?'This token can\'t save to the repository. It needs Contents: Read and write permission.':'Try again in a moment.')}
+  catch(e){ACCESS=before;MSG='Your new password was NOT saved, so the old one still works. '+(e.status===401?'Your sign-in has expired: sign out, then sign in again.':e.status===403||e.status===404?'This token can\'t save to the repository. It needs Contents: Read and write permission.':'Try again in a moment.'+errDetail(e))}
   renderAdmin();
 }
 const pwBox=(name,label,ac)=>`<label>${label}<span style="display:flex;gap:8px"><input type="password" name="${name}" autocomplete="${ac}" autocapitalize="none" autocorrect="off" spellcheck="false" style="flex:1"><button type="button" class="btn ghost" data-show>Show</button></span></label>`;
@@ -517,6 +525,10 @@ const TOKEN_STEPS=`<details class="item" style="margin-top:6px"><summary><span>H
   <p class="help" style="margin:0">A collaborator who doesn't own the repository needs a classic token with the <b>repo</b> scope instead.</p></div></details>`;
 function signInHtml(){
   const wrap=x=>`<div class="band"><div class="wrap" style="max-width:640px">${x}</div></div>`;
+  if(!SECURE)return wrap(`<h2>Open the secure editor</h2>
+    <p class="lede">The editor's password only works on a secure address, one that starts with <b>https://</b>. This page opened as <b>${esc(location.protocol.replace(':',''))}://${esc(location.host)}</b>.</p>
+    <div class="cta" style="margin-top:22px"><a class="btn" href="${esc(secureUrl())}">Open the secure editor</a><a class="btn ghost" href="#home">Back to the site</a></div>
+    <p class="help" style="margin-top:24px">If the secure address shows a security warning, GitHub hasn't finished setting up HTTPS for your domain yet. In the repository, open <b>Settings → Pages</b>. When the domain shows a green check, tick <b>Enforce HTTPS</b>; this can take up to a day after the DNS change. Once it's ticked, every visit opens securely.</p>`);
   const msg=MSG?`<div class="amsg" role="alert" style="margin-top:18px;border-radius:8px">${esc(MSG)}</div>`:'';
   if(access==='checking')return wrap(`<h2>Site editor</h2><p class="lede">Signing in…</p>`);
   if(ACCESS===undefined){if(!signInHtml.busy){signInHtml.busy=1;fetchAccess().then(a=>{signInHtml.busy=0;ACCESS=a;if(!a)MODE='setup';if(curHash()==='admin')renderAdmin()})}return wrap(`<h2>Site editor</h2><p class="lede">Loading…</p>`)}
@@ -573,7 +585,7 @@ async function publish(force){
     MSG=e.status===401?'Your sign-in has expired. Sign out, then sign in with a new token.'
       :e.status===403||e.status===404?'This token can read the site but can\'t save to it. Give it Contents: Read and write permission.'
       :e.status===409||e.status===422?'The site changed at the same moment you published. Press Publish again.'
-      :'Publishing didn\'t work. Check your connection and try again.';
+      :'Publishing didn\'t work. Check your connection and try again.'+errDetail(e);
     renderAdmin()}
 }
 function watchDeploy(sha){
