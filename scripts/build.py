@@ -1,62 +1,84 @@
 #!/usr/bin/env python3
-"""Build index.html from src/template.html and src/content.json.
+"""Build the site into _site/ from src/template.html and content/content.json.
 
-    python3 scripts/build.py          # write index.html
-    python3 scripts/build.py --check  # exit 1 if index.html is out of date
+    python3 scripts/build.py           # build _site/ (what GitHub Pages serves)
+    python3 scripts/build.py --check   # validate content only, build nothing
 
-Pull the site's latest content back from a published page (for example one
-saved from the Claude-hosted editor) into src/content.json:
-
-    python3 scripts/build.py --extract path/to/page.html
+Needs only Python 3. GitHub Actions runs this on every push to main.
 """
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "src" / "template.html"
-CONTENT = ROOT / "src" / "content.json"
-OUT = ROOT / "index.html"
+CONTENT = ROOT / "content" / "content.json"
+OUT = ROOT / "_site"
+COPY = ["images", "media", "admin"]
 MARK = "__CONTENT__"
-BLOCK = re.compile(r'<script type="application/json" id="content">(.*?)</script>', re.S)
+MEDIA_PATH = re.compile(r"^(images|media)/[\w\-. /]+$")
+MEDIA_KEYS = {"img", "video", "heroImg", "portrait"}
 
 
-def build() -> str:
-    template = TEMPLATE.read_text(encoding="utf-8")
-    if template.count(MARK) != 1:
-        sys.exit(f"{TEMPLATE} must contain {MARK} exactly once")
-    content = json.loads(CONTENT.read_text(encoding="utf-8"))
+def media_refs(node):
+    """Yield every photo/video path the content points at."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key in MEDIA_KEYS and isinstance(value, str) and value:
+                yield value
+            else:
+                yield from media_refs(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from media_refs(value)
+
+
+def load_content():
+    try:
+        content = json.loads(CONTENT.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as err:
+        sys.exit(f"{CONTENT.relative_to(ROOT)} is not valid JSON: {err}")
     for key in ("site", "sections"):
         if key not in content:
-            sys.exit(f"{CONTENT} is missing '{key}'")
+            sys.exit(f"{CONTENT.relative_to(ROOT)} is missing '{key}'")
+    problems = []
+    for ref in media_refs(content):
+        if not MEDIA_PATH.match(ref) or ".." in ref:
+            problems.append(f"not an images/ or media/ path: {ref}")
+        elif not (ROOT / ref).is_file():
+            problems.append(f"file not found: {ref}")
+    for p in problems:
+        print(f"warning: {p}", file=sys.stderr)
+    return content
+
+
+def build(content) -> str:
+    template = TEMPLATE.read_text(encoding="utf-8")
+    if template.count(MARK) != 1:
+        sys.exit(f"{TEMPLATE.relative_to(ROOT)} must contain {MARK} exactly once")
     data = json.dumps(content, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return template.replace(MARK, data)
 
 
-def extract(page: Path) -> None:
-    match = BLOCK.search(page.read_text(encoding="utf-8"))
-    if not match:
-        sys.exit(f"No content block found in {page}")
-    content = json.loads(match.group(1))
-    CONTENT.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Updated {CONTENT.relative_to(ROOT)} from {page}")
-
-
 def main() -> None:
-    args = sys.argv[1:]
-    if args[:1] == ["--extract"] and len(args) == 2:
-        extract(Path(args[1]))
+    content = load_content()
+    html = build(content)
+    if sys.argv[1:] == ["--check"]:
+        print("content is valid")
         return
-    html = build()
-    if args == ["--check"]:
-        current = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
-        if current != html:
-            sys.exit("index.html is out of date: run python3 scripts/build.py")
-        print("index.html is up to date")
-        return
-    OUT.write_text(html, encoding="utf-8")
-    print(f"Wrote {OUT.relative_to(ROOT)} ({len(html):,} bytes)")
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    (OUT / "index.html").write_text(html, encoding="utf-8")
+    (OUT / "404.html").write_text(html, encoding="utf-8")
+    (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    for name in COPY:
+        src = ROOT / name
+        if src.is_dir():
+            shutil.copytree(src, OUT / name, ignore=shutil.ignore_patterns(".gitkeep", ".DS_Store"))
+    print(f"Built {OUT.relative_to(ROOT)}/ ({len(html):,} bytes of HTML)")
 
 
 if __name__ == "__main__":

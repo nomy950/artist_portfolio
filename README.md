@@ -1,57 +1,62 @@
 # Emma Rose Mcdonnell: artist portfolio
 
-Portfolio site for an artist and scenic designer, with sections for 2D & 3D art, video & sound (including installation stills), scenic design by show, an artist bio and a contact page.
+Portfolio site for an artist and scenic designer, with sections for 2D & 3D art, video & sound (including installation stills), scenic design by show, an artist bio and a contact page. GitHub Pages hosts it, and its built-in editor saves straight to this repository, so no other service is needed.
 
-The whole site is a single self-contained page, `index.html`, with no build tools or frameworks. Everything on it (text, sections, works, shows, photos) comes from one content file, so changing the site means changing that file.
+- **Site:** https://nomy950.github.io/artist_portfolio/
+- **Editor:** https://nomy950.github.io/artist_portfolio/admin/
 
-## Repository layout
-
-| Path | What it is |
-| --- | --- |
-| `index.html` | The built site. This is the file that gets hosted. Don't edit it by hand. |
-| `src/template.html` | Page design, styles and code. The content is filled in where `__CONTENT__` appears. |
-| `src/content.json` | All site content: name, homepage text, email, sections and every work. |
-| `scripts/build.py` | Builds `index.html` from the template and the content file. |
-| `images/`, `media/` | Photos and video files for the site when it's hosted from this repo. |
-
-## Editing content
-
-1. Edit `src/content.json`.
-2. Run `python3 scripts/build.py` (Python 3, nothing to install).
-3. Open `index.html` in a browser to check it, then commit both files.
-
-To use a photo from this repository, put it in `images/` and use its path as the image value, for example `"img": "images/tidewater.jpg"`. Videos go in `media/` (MP4 or WebM), for example `"video": "media/undertow.mp4"`. Any work without an image keeps its drawn placeholder.
-
-`python3 scripts/build.py --check` reports whether `index.html` matches the template and content; it's useful in CI.
-
-## The built-in editor (Claude-hosted version)
-
-The page has an owner-only editor at `#admin`, linked as **Edit site** in the footer. It adds, removes and reorders sections and works, uploads photos and videos, and publishes changes. It only works where the page is hosted as a Claude artifact, because uploading and publishing use that platform. Anywhere else, visitors never see the link and the page opens as a normal site.
-
-Photos uploaded through that editor are stored on the Claude platform and referenced by an upload ID. They don't load on other hosts, so for a site hosted from this repository, put photos in `images/` instead.
-
-To bring editor changes back into the repo, save the published page's HTML, then run:
+## How it works
 
 ```
-python3 scripts/build.py --extract path/to/saved-page.html
-python3 scripts/build.py
+content/content.json ──┐
+src/template.html ─────┼─ scripts/build.py ─▶ _site/ ─▶ GitHub Pages
+images/, media/ ───────┘        (runs in GitHub Actions on every push to main)
 ```
 
-## Hosting
+- `content/content.json` holds everything on the site: name, homepage text, email, sections and every work.
+- `src/template.html` holds the design, styles and code, plus the editor. The content is filled in where `__CONTENT__` appears.
+- `images/` and `media/` hold the photos and videos the content points to.
+- `.github/workflows/deploy.yml` builds and publishes the site whenever `main` changes.
 
-`index.html` is a static file, so any static host works (GitHub Pages, Netlify, Cloudflare Pages, Vercel).
+## One-time setup
 
-For **GitHub Pages**, open the repository's **Settings → Pages**, set the source to **Deploy from a branch**, then choose `main` and `/ (root)`. The site is published at `https://<username>.github.io/artist_portfolio/`, and you can set a custom domain on the same page.
+1. **Turn on Pages.** In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. The next push, or a manual run of *Build and deploy site* under **Actions**, publishes the site.
+2. **Create an editor token** for the site owner. The editor's sign-in page walks through this. In short: create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) with access to only this repository, **Contents: Read and write**, and optionally **Actions: Read-only** so the editor can report when changes are live.
+3. **Optional: add a custom domain** under **Settings → Pages**.
 
-## Contact form
+## Editing the site (site owner)
 
-The form doesn't need a server. It writes the visitor's message as an email addressed to the email in `site.email`, then opens it in their email app, with a copy button as a fallback. To have messages delivered straight to an inbox instead, connect the form to a form service such as Formspree or Netlify Forms.
+Open `/admin/`, sign in with the token, make changes and press **Publish**. The editor can:
+
+- edit the name, homepage text, contact email, location, footer and social links
+- add, remove, hide, rename and reorder sections (the editor's order is the menu's order)
+- add, edit, reorder and remove artworks, videos, sound works, installations and shows
+- upload photos (JPEG, PNG, WebP or GIF, up to 20 MB) and videos (MP4 or WebM, up to 50 MB)
+- preview unpublished changes on the real pages before publishing
+
+Each **Publish** becomes one commit to `main` (content plus any new files), and the site updates about a minute later. Unpublished changes are saved in the browser. If someone else changed the content after the editor was opened, it warns before overwriting.
+
+For long films, use a Vimeo or YouTube link rather than uploading. GitHub isn't built for large video files, and the repository should stay well under 1 GB.
+
+## Developing
+
+```
+python3 scripts/build.py              # build into _site/
+python3 -m http.server -d _site 8000  # preview at http://localhost:8000
+python3 scripts/build.py --check      # validate content only
+```
+
+Only Python 3 is needed. The build warns about any photo or video path in the content that doesn't exist in the repository.
+
+The editor and the developer both commit to `main`, so pull before working (`git pull --rebase`) to pick up the owner's latest edits to `content/content.json`. Changes to code (`src/`, `scripts/`, workflow) and to content rarely conflict.
+
+The repository the editor saves to is set in `src/template.html` (`const CFG = {owner, repo, branch, path}`). Update it if the repository is renamed or moved.
 
 ## Content reference
 
 `site`: `name`, `tagline`, `email`, `location`, `heroImg`, `note` (homepage small print), `footer` and `social` (one `Label | https://link` per line).
 
-Each entry in `sections` has an `id`, a `type`, `on` (shown or hidden), a `nav` menu label, a `title`, an `intro` and a homepage `card` line. The menu follows the order of `sections`.
+Each entry in `sections` has an `id`, a `type`, `on` (shown or hidden), a `nav` menu label, a `title`, an `intro` and a homepage `card` line.
 
 | `type` | Content |
 | --- | --- |
@@ -62,4 +67,8 @@ Each entry in `sections` has an `id`, a `type`, `on` (shown or hidden), a `nav` 
 | `contact` | `intro`, `types` (one inquiry type per line) |
 | `gallery` | `items`: `t`, `cap`, `img` |
 
-Links must start with `https://`. A `draw` field on a work describes its placeholder drawing and can be removed once a real photo is in place.
+Photo and video values are repository paths such as `images/tidewater.jpg` or `media/undertow.mp4`. Links must start with `https://`. A `draw` field describes a work's placeholder drawing, which shows until a real photo is added.
+
+## Contact form
+
+The form needs no server. It writes the visitor's message as an email to `site.email`, then opens it in their email app, with a copy button as a fallback. To have messages delivered straight to an inbox instead, connect the form to a form service such as Formspree.
