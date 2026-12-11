@@ -3,7 +3,7 @@
     "name": "Emma Rose McDonnell",
     "tagline": "Artist and scenic designer. I make paintings, objects, films and sound, and I design the worlds that plays live in on stage.",
     "email": "hello@emmarosemcdonnell.com",
-    "location": "Based in Chicago, working nationally.",
+    "location": "Based in NC, working nationally.",
     "heroImg": "images/peerless-performance-photo-explosion-7sqpb.jpg",
     "heroDraw": {
       "m": "moon",
@@ -12,7 +12,7 @@
       "acc": "#2f5a45",
       "light": "#f4ecd2"
     },
-    "note": "Sample portfolio: the works, shows and venues are invented placeholders, and every image is a drawing standing in for your photos.",
+    "note": "",
     "footer": "All images by the artist unless noted.",
     "social": ""
   },
