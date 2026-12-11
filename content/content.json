@@ -4,7 +4,7 @@
     "tagline": "Artist and scenic designer. I make paintings, objects, films and sound, and I design the worlds that plays live in on stage.",
     "email": "hello@emmarosemcdonnell.com",
     "location": "Based in NC, working nationally.",
-    "heroImg": "images/peerless-performance-photo-explosion-7sqpb.jpg",
+    "heroImg": "images/moonfish-performance-photo-side-angle-jm70y.jpg",
     "heroDraw": {
       "m": "moon",
       "wall": "#1b1f3a",
@@ -14,7 +14,10 @@
     },
     "note": "",
     "footer": "All images by the artist unless noted.",
-    "social": ""
+    "social": "",
+    "theme": "Dark",
+    "logo": "",
+    "heroLabel": ""
   },
   "sections": [
     {
