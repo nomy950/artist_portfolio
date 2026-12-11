@@ -380,7 +380,11 @@ function renderAdmin(){
   if(access!=='editor'){A.innerHTML=signInHtml();return}
   const st=window.scrollY;
   let pane='';
-  if(SEL==='site')pane=`<h2>Site settings</h2><p class="help" style="margin-bottom:18px">Your name, homepage text and contact details.</p><div class="fields">${SITE_F.map(f=>fld('site',f)).join('')}</div>`;
+  if(SEL==='pw')pane=`<h2>Password &amp; sign-in</h2><p class="help" style="margin-bottom:18px">Change the password used to open this editor. You'll need the new one next time you sign in on any device.</p>
+    <form id="pwchange" class="fields" style="max-width:520px"><label>New password<input type="password" name="pw" autocomplete="new-password"></label><label>New password again<input type="password" name="pw2" autocomplete="new-password"></label>
+    <span class="help">At least 12 characters. Longer is safer: a few random words work well.</span><div><button class="btn" type="submit">Change password</button></div></form>
+    <p class="help" style="margin-top:28px">If the GitHub token behind the password expires, sign out and choose "Set a new password with a GitHub token".</p>`;
+  else if(SEL==='site')pane=`<h2>Site settings</h2><p class="help" style="margin-bottom:18px">Your name, homepage text and contact details.</p><div class="fields">${SITE_F.map(f=>fld('site',f)).join('')}</div>`;
   else{const i=SEL,s=C.sections[i],b='sections.'+i,ar=armed==='sec'+i;
     pane=`<h2>${esc(s.title||'Untitled section')}</h2><p class="help" style="margin-bottom:18px">${TYPES[s.type]} section${s.on?'':' · hidden from the site'}</p>
     <div class="fields"><label class="chk"><input type="checkbox" data-p="${b}.on"${s.on?' checked':''}> Show this section on the site</label>${COMMON_F.filter(f=>f[0]!=='card'||['art','media','scenic','gallery'].includes(s.type)).map(f=>fld(b,f)).join('')}${(SEC_F[s.type]||[]).map(f=>fld(b,f)).join('')}</div>
@@ -393,7 +397,8 @@ function renderAdmin(){
    <div class="agrid"><aside aria-label="Sections"><button class="side${SEL==='site'?' on':''}" data-act="sel" data-v="site">Site settings<small>Name, homepage, contact details</small></button>
    ${C.sections.map((s,i)=>`<div class="srow${SEL===i?' on':''}"><button class="side" data-act="sel" data-v="${i}">${esc(s.nav||s.title||'Untitled')}<small>${TYPES[s.type]||s.type}${s.on?'':' · hidden'}</small></button><button class="ib" data-act="smove" data-i="${i}" data-d="-1" aria-label="Move section up">↑</button><button class="ib" data-act="smove" data-i="${i}" data-d="1" aria-label="Move section down">↓</button></div>`).join('')}
    <div class="addsec"><label>Add a section<select id="newType">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}"${k==='gallery'?' selected':''}>${v}</option>`).join('')}</select></label><button class="btn ghost" data-act="addsec">Add section</button></div>
-   <p class="help">The order here is the order of the menu.</p></aside>
+   <p class="help">The order here is the order of the menu.</p>
+   <button class="side${SEL==='pw'?' on':''}" data-act="sel" data-v="pw" style="margin-top:10px">Password &amp; sign-in<small>Change the editor password</small></button></aside>
    <div class="apane">${pane}</div></div>`;
   window.scrollTo(0,st);
 }
@@ -429,26 +434,74 @@ async function connect(tok,remember){
   try{const r=await loadRemote();setLive(r);if(!dirty)C=clone(LIVE);access='editor';MSG='';
     if(remember!==undefined)try{(remember?localStorage:sessionStorage).setItem(TKEY,TOKEN);(remember?sessionStorage:localStorage).removeItem(TKEY)}catch(_){}
     draftCheck();
-  }catch(e){access='viewer';MSG=authMsg(e);if(e.status===401||e.status===403||e.status===404){TOKEN='';try{localStorage.removeItem(TKEY);sessionStorage.removeItem(TKEY)}catch(_){}}}
+  }catch(e){access='viewer';MSG=VIA_PW&&e.status===401?'The password is right, but the GitHub token saved with it has expired or been revoked. Choose "Set a new password with a GitHub token" below.':authMsg(e);VIA_PW=false;if(e.status===401||e.status===403||e.status===404){TOKEN='';try{localStorage.removeItem(TKEY);sessionStorage.removeItem(TKEY)}catch(_){}}}
   renderSite();route(false);
 }
-function signInHtml(){
-  if(access==='checking')return `<div class="band"><div class="wrap" style="max-width:640px"><h2>Site editor</h2><p class="lede">Connecting to GitHub…</p></div></div>`;
-  return `<div class="band"><div class="wrap" style="max-width:640px"><h2>Sign in to edit</h2>
-  <p class="lede">The editor saves your changes to the site's GitHub repository, ${esc(CFG.owner)}/${esc(CFG.repo)}. Sign in with a GitHub access token that's allowed to change it.</p>
-  ${MSG?`<div class="amsg" role="alert" style="margin-top:18px;border-radius:8px">${esc(MSG)}</div>`:''}
-  <form id="signin" class="fields" style="margin-top:22px"><label>GitHub access token<input type="password" name="tok" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
-  <label class="chk"><input type="checkbox" name="rem" checked> Keep me signed in on this device</label>
-  <div class="cta"><button class="btn" type="submit">Sign in</button><a class="btn ghost" href="#home">Back to the site</a></div></form>
-  <details class="item" style="margin-top:28px"${TOKEN?'':' open'}><summary><span>How to get a token (once, about two minutes)</span></summary><div class="fields"><ol style="margin:0;padding-left:20px;display:grid;gap:8px;color:var(--mute)">
+/* Password sign-in: the GitHub token is stored in the repo only in encrypted form
+   (AES-GCM, key from the password via PBKDF2-SHA256). The password unlocks it in the browser. */
+const ACCESS_PATH='content/editor-access.json';let ACCESS,MODE='password',VIA_PW=false;
+const u8b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const b64u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function pwKey(pw,salt,iter){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function lockToken(tok,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=600000;
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await pwKey(pw,salt,iter),new TextEncoder().encode(tok)));
+  return {v:1,kdf:'PBKDF2-SHA256',iter,cipher:'AES-GCM',salt:u8b64(salt),iv:u8b64(iv),data:u8b64(ct)}}
+async function unlockToken(a,pw){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u8(a.iv)},await pwKey(pw,b64u8(a.salt),a.iter),b64u8(a.data));return new TextDecoder().decode(pt)}
+async function fetchAccess(){
+  try{const r=await fetch(`https://api.github.com/repos/${CFG.owner}/${CFG.repo}/contents/${ACCESS_PATH}?ref=${CFG.branch}`,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+    if(r.ok)return JSON.parse(b64dec((await r.json()).content));}catch(_){}
+  try{const r=await fetch('editor-access.json',{cache:'no-store'});if(r.ok)return await r.json()}catch(_){}
+  return null;
+}
+async function saveAccess(obj){let sha;try{sha=(await gh(`/contents/${ACCESS_PATH}?ref=${CFG.branch}`)).sha}catch(e){if(e.status!==404)throw e}
+  const body=u8b64(new TextEncoder().encode(JSON.stringify(obj,null,2)+'\n'));
+  await post(`/contents/${ACCESS_PATH}`,{message:'Update editor password',content:body,branch:CFG.branch,...(sha?{sha}:{})},'PUT');ACCESS=obj}
+const pwProblem=(a,b)=>a.length<12?'Use at least 12 characters. A few random words together work well.':a!==b?'The two passwords don\'t match.':'';
+async function pwSignIn(pw,remember){
+  if(!ACCESS)return;access='checking';MSG='';renderAdmin();let tok;
+  try{tok=await unlockToken(ACCESS,pw)}catch(_){access='viewer';MSG='That password isn\'t right.';renderAdmin();return}
+  VIA_PW=true;await connect(tok,remember);
+}
+async function setupAccess(tok,pw,pw2,remember){
+  const bad=pwProblem(pw,pw2);if(bad){MSG=bad;renderAdmin();return}
+  VIA_PW=false;await connect(tok,remember);if(access!=='editor')return;
+  try{MSG='Saving your password…';renderAdmin();await saveAccess(await lockToken(TOKEN,pw));MSG='Password sign-in is set up. Next time, sign in with just your password.'}
+  catch(e){MSG=e.status===403||e.status===404?'Signed in, but this token can\'t save the password. Give it Contents: Read and write permission.':'Signed in, but the password didn\'t save. Try again from Password & sign-in.'}
+  renderAdmin();
+}
+async function changePassword(pw,pw2){
+  const bad=pwProblem(pw,pw2);if(bad){MSG=bad;renderAdmin();return}
+  try{MSG='Saving your new password…';renderAdmin();await saveAccess(await lockToken(TOKEN,pw));MSG='Password changed. Use the new one next time you sign in.'}
+  catch(e){MSG=e.status===401?'Your sign-in has expired. Sign out, then sign in again.':e.status===403||e.status===404?'This token can\'t save the password. Give it Contents: Read and write permission.':'The new password didn\'t save. Try again.'}
+  renderAdmin();
+}
+const TOKEN_STEPS=`<details class="item" style="margin-top:6px"><summary><span>How to get a token (about two minutes)</span></summary><div class="fields"><ol style="margin:0;padding-left:20px;display:grid;gap:8px;color:var(--mute)">
   <li>Signed in to GitHub as the repository's owner, open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">New fine-grained token</a>.</li>
-  <li>Name it “Portfolio editor” and choose an expiration date. When it expires, make a new one the same way.</li>
+  <li>Name it “Portfolio editor” and choose an expiration date. When it expires, come back here and set the password again with a new token.</li>
   <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>${esc(CFG.repo)}</b>.</li>
   <li>Under <b>Permissions</b>, set <b>Contents</b> to <b>Read and write</b>. Also set <b>Actions</b> to <b>Read-only</b> if you'd like the editor to tell you when changes are live.</li>
   <li>Click <b>Generate token</b>, copy it and paste it above.</li></ol>
-  <p class="help" style="margin:0">Anyone with this token can change the site, so keep it private, and untick “Keep me signed in” on shared computers. A collaborator who doesn't own the repository needs a classic token with the <b>repo</b> scope instead.</p></div></details></div></div>`;
+  <p class="help" style="margin:0">A collaborator who doesn't own the repository needs a classic token with the <b>repo</b> scope instead.</p></div></details>`;
+function signInHtml(){
+  const wrap=x=>`<div class="band"><div class="wrap" style="max-width:640px">${x}</div></div>`;
+  const msg=MSG?`<div class="amsg" role="alert" style="margin-top:18px;border-radius:8px">${esc(MSG)}</div>`:'';
+  if(access==='checking')return wrap(`<h2>Site editor</h2><p class="lede">Signing in…</p>`);
+  if(ACCESS===undefined){fetchAccess().then(a=>{ACCESS=a;if(!a)MODE='setup';if(curHash()==='admin')renderAdmin()});return wrap(`<h2>Site editor</h2><p class="lede">Loading…</p>`)}
+  if(ACCESS&&MODE==='password')return wrap(`<h2>Sign in to edit</h2>${msg}
+    <form id="signin" class="fields" style="margin-top:22px"><label>Password<input type="password" name="pw" autocomplete="current-password" autofocus></label>
+    <label class="chk"><input type="checkbox" name="rem"> Keep me signed in on this device</label>
+    <div class="cta"><button class="btn" type="submit">Sign in</button><a class="btn ghost" href="#home">Back to the site</a></div></form>
+    <p class="help" style="margin-top:28px">Forgot the password, or did the editor say your GitHub token expired? <button class="btn ghost" data-mode="setup" type="button" style="margin-left:6px">Set a new password with a GitHub token</button></p>`);
+  return wrap(`<h2>${ACCESS?'Set a new password':'Set up password sign-in'}</h2>
+    <p class="lede">The editor saves your changes to the site's GitHub repository, ${esc(CFG.owner)}/${esc(CFG.repo)}. Paste a GitHub access token once and choose a password. After that, you only need the password. The token is stored in the repository locked with your password, and nobody can use it without the password.</p>${msg}
+    <form id="setup" class="fields" style="margin-top:22px"><label>GitHub access token<input type="password" name="tok" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>${TOKEN_STEPS}
+    <label>New password<input type="password" name="pw" autocomplete="new-password"></label><label>New password again<input type="password" name="pw2" autocomplete="new-password"></label>
+    <span class="help">At least 12 characters. Longer is safer: a few random words work well. Anyone can try to guess it, so don't reuse a password from elsewhere.</span>
+    <label class="chk"><input type="checkbox" name="rem"> Keep me signed in on this device</label>
+    <div class="cta"><button class="btn" type="submit">Save and sign in</button>${ACCESS?'<button class="btn ghost" data-mode="password" type="button">Back to password sign-in</button>':''}<a class="btn ghost" href="#home">Back to the site</a></div></form>`);
 }
-function signOut(){TOKEN='';access='viewer';MSG='Signed out.';try{localStorage.removeItem(TKEY);sessionStorage.removeItem(TKEY)}catch(_){}renderSite();route(false)}
+function signOut(){TOKEN='';access='viewer';MSG='Signed out.';MODE='password';try{localStorage.removeItem(TKEY);sessionStorage.removeItem(TKEY)}catch(_){}renderSite();route(false)}
 
 const slug=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/[\s_]+/g,'-').replace(/-+/g,'-').slice(0,40)||'file';
 const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4','video/webm':'webm'};
@@ -508,6 +561,7 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('lbX').click();if(e.
 lb.addEventListener('close',()=>{const v=$('lbImg').querySelector('video');if(v)v.pause()});
 
 document.addEventListener('click',e=>{
+  const mb=e.target.closest('[data-mode]');if(mb&&mb.closest('#admin')){MODE=mb.dataset.mode;MSG='';renderAdmin();return}
   const t=e.target.closest('[data-lb],[data-filt],[data-act],[data-copy],[data-editmsg]');if(!t)return;
   if(t.dataset.lb){openLB(LBS[t.dataset.lb],+t.dataset.i);return}
   if(t.dataset.filt){FILT[t.dataset.filt]=t.dataset.c;renderSite();return}
@@ -516,7 +570,7 @@ document.addEventListener('click',e=>{
   if(!t.closest('#admin')||access!=='editor')return;
   e.preventDefault();if(busy&&t.dataset.act!=='signout')return;
   const a=t.dataset.act,p=t.dataset.p,j=+t.dataset.j,d=+t.dataset.d;
-  if(a==='sel'){SEL=t.dataset.v==='site'?'site':+t.dataset.v;MSG='';armed='';renderAdmin();window.scrollTo(0,0)}
+  if(a==='sel'){SEL=t.dataset.v==='site'||t.dataset.v==='pw'?t.dataset.v:+t.dataset.v;MSG='';armed='';renderAdmin();window.scrollTo(0,0)}
   else if(a==='smove'){const i=+t.dataset.i,n=i+d;if(n<0||n>=C.sections.length)return;const S=C.sections;[S[i],S[n]]=[S[n],S[i]];if(SEL===i)SEL=n;else if(SEL===n)SEL=i;touch(true)}
   else if(a==='addsec'){const s=newSection($('newType').value);C.sections.push(s);SEL=C.sections.length-1;MSG=`Added a ${TYPES[s.type]} section. Give it a name and add some work.`;touch(true)}
   else if(a==='delsec'){const i=+t.dataset.i;if(armed!=='sec'+i){arm('sec'+i);return}C.sections.splice(i,1);SEL='site';armed='';MSG='Section removed. It stays on the live site until you publish.';touch(true)}
@@ -541,7 +595,10 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details[data-open]')){d.open?OPEN.add(d.dataset.open):OPEN.delete(d.dataset.open)}},true);
 document.addEventListener('submit',e=>{
-  if(e.target.id==='signin'){e.preventDefault();connect(e.target.tok.value,e.target.rem.checked);return}
+  const F=e.target;
+  if(F.id==='signin'){e.preventDefault();pwSignIn(F.pw.value,F.rem.checked);return}
+  if(F.id==='setup'){e.preventDefault();setupAccess(F.tok.value,F.pw.value,F.pw2.value,F.rem.checked);return}
+  if(F.id==='pwchange'){e.preventDefault();if(access==='editor')changePassword(F.pw.value,F.pw2.value);return}
   const f=e.target;if(!f.classList.contains('cform'))return;e.preventDefault();
   const n=f.n.value.trim(),em=f.e.value.trim(),ty=f.t.value,msg=f.m.value.trim();
   if(!n||!/^\S+@\S+\.\S+$/.test(em)||!msg){f.querySelector('.err').textContent='Please add your name, a valid email and a message.';return}

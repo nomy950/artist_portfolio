@@ -74,6 +74,9 @@ def main() -> None:
     (OUT / "index.html").write_text(html, encoding="utf-8")
     (OUT / "404.html").write_text(html, encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    access = ROOT / "content" / "editor-access.json"
+    if access.is_file():
+        shutil.copyfile(access, OUT / "editor-access.json")
     for name in COPY:
         src = ROOT / name
         if src.is_dir():

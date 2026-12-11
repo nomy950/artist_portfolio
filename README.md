@@ -21,22 +21,31 @@ images/, media/ ───────┘        (runs in GitHub Actions on every
 ## One-time setup
 
 1. **Turn on Pages.** In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. The next push, or a manual run of *Build and deploy site* under **Actions**, publishes the site.
-2. **Create an editor token** for the site owner. The editor's sign-in page walks through this. In short: create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) with access to only this repository, **Contents: Read and write**, and optionally **Actions: Read-only** so the editor can report when changes are live.
+2. **Set up the editor password.** Open `/admin/`. On the first visit it asks for a GitHub access token and a new password; the page walks through creating the token. In short: create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) with access to only this repository, **Contents: Read and write**, and optionally **Actions: Read-only** so the editor can report when changes are live. After that, signing in takes only the password.
 3. **Optional: add a custom domain** under **Settings → Pages**.
 
 ## Editing the site (site owner)
 
-Open `/admin/`, sign in with the token, make changes and press **Publish**. The editor can:
+Open `/admin/`, sign in with the password, make changes and press **Publish**. The editor can:
 
 - edit the name, homepage text, contact email, location, footer and social links
 - add, remove, hide, rename and reorder sections (the editor's order is the menu's order)
 - add, edit, reorder and remove artworks, videos, sound works, installations and shows
 - upload photos (JPEG, PNG, WebP or GIF, up to 20 MB) and videos (MP4 or WebM, up to 50 MB)
 - preview unpublished changes on the real pages before publishing
+- change its own password (**Password & sign-in**)
 
 Each **Publish** becomes one commit to `main` (content plus any new files), and the site updates about a minute later. Unpublished changes are saved in the browser. If someone else changed the content after the editor was opened, it warns before overwriting.
 
 For long films, use a Vimeo or YouTube link rather than uploading. GitHub isn't built for large video files, and the repository should stay well under 1 GB.
+
+## How password sign-in works
+
+GitHub Pages has no server to check a password, so the password works by locking the GitHub token. When the password is set, the browser encrypts the token (AES-GCM, with a key derived from the password using PBKDF2-SHA256 at 600,000 iterations) and saves only the encrypted result to `content/editor-access.json`. Signing in decrypts it in the browser. Neither the token nor the password is ever stored in readable form.
+
+Because the encrypted file is public, the password is the only protection, so use a long one (the editor requires at least 12 characters). To change the password, use **Password & sign-in** in the editor.
+
+When the token expires, the editor reports it after the password is entered. Choose **Set a new password with a GitHub token** on the sign-in page and paste a new token. The same option resets a forgotten password. To revoke editor access immediately, delete the token on GitHub; the password then stops working.
 
 ## Developing
 
