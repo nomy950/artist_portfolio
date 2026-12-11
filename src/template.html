@@ -456,34 +456,52 @@ async function pwKey(pw,salt,iter){const base=await crypto.subtle.importKey('raw
   return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function lockToken(tok,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iter=600000;
   const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await pwKey(pw,salt,iter),new TextEncoder().encode(tok)));
-  return {v:1,kdf:'PBKDF2-SHA256',iter,cipher:'AES-GCM',salt:u8b64(salt),iv:u8b64(iv),data:u8b64(ct)}}
+  return {v:1,kdf:'PBKDF2-SHA256',iter,cipher:'AES-GCM',salt:u8b64(salt),iv:u8b64(iv),data:u8b64(ct),set:new Date().toISOString()}}
 async function unlockToken(a,pw){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u8(a.iv)},await pwKey(pw,b64u8(a.salt),a.iter),b64u8(a.data));return new TextDecoder().decode(pt)}
-async function fetchAccess(){
-  try{const r=await fetch(`https://api.github.com/repos/${CFG.owner}/${CFG.repo}/contents/${ACCESS_PATH}?ref=${CFG.branch}`,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
-    if(r.ok)return JSON.parse(b64dec((await r.json()).content));}catch(_){}
-  try{const r=await fetch('editor-access.json',{cache:'no-store'});if(r.ok)return await r.json()}catch(_){}
-  return null;
+/* GitHub caches public API answers for up to a minute, so fetch fresh and keep every distinct copy to try. */
+async function fetchAccessAll(){
+  const out=[],add=a=>{if(a&&a.data&&!out.some(x=>x.data===a.data))out.push(a)},t=Date.now();
+  try{const r=await fetch(`https://api.github.com/repos/${CFG.owner}/${CFG.repo}/contents/${ACCESS_PATH}?ref=${CFG.branch}&t=${t}`,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+    if(r.ok)add(JSON.parse(b64dec((await r.json()).content)))}catch(_){}
+  try{const r=await fetch(`https://raw.githubusercontent.com/${CFG.owner}/${CFG.repo}/${CFG.branch}/${ACCESS_PATH}?t=${t}`,{cache:'no-store'});if(r.ok)add(await r.json())}catch(_){}
+  try{const r=await fetch('editor-access.json?t='+t,{cache:'no-store'});if(r.ok)add(await r.json())}catch(_){}
+  out.sort((x,y)=>String(y.set||'').localeCompare(String(x.set||'')));
+  return out;
 }
+let ACCESS_ALL=[];
+async function fetchAccess(){ACCESS_ALL=await fetchAccessAll();return ACCESS_ALL[0]||null}
+const setWhen=a=>{const d=a&&a.set&&new Date(a.set);return d&&!isNaN(d)?d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):''};
+/* Read the saved file back (signed in, so no cache) and make sure the new password opens it. */
+async function verifySaved(obj,pw){const j=await gh(`/contents/${ACCESS_PATH}?ref=${CFG.branch}&t=${Date.now()}`);const a=JSON.parse(b64dec(j.content));
+  if(a.data!==obj.data)throw new Error('mismatch');await unlockToken(a,pw);ACCESS=a;ACCESS_ALL=[a]}
 async function saveAccess(obj){let sha;try{sha=(await gh(`/contents/${ACCESS_PATH}?ref=${CFG.branch}`)).sha}catch(e){if(e.status!==404)throw e}
   const body=u8b64(new TextEncoder().encode(JSON.stringify(obj,null,2)+'\n'));
   await post(`/contents/${ACCESS_PATH}`,{message:'Update editor password',content:body,branch:CFG.branch,...(sha?{sha}:{})},'PUT');ACCESS=obj}
 const pwProblem=(a,b)=>a.length<12?'Use at least 12 characters. A few random words together work well.':a!==b?'The two passwords don\'t match.':'';
 async function pwSignIn(pw,remember){
   if(!ACCESS)return;access='checking';MSG='';renderAdmin();let tok;
-  try{tok=await unlockToken(ACCESS,pw)}catch(_){access='viewer';MSG='That password isn\'t right.';renderAdmin();return}
+  const tryAll=async list=>{for(const a of list){try{const t=await unlockToken(a,pw);ACCESS=a;return t}catch(_){}}return null};
+  tok=await tryAll([ACCESS,...ACCESS_ALL.filter(a=>a!==ACCESS)]);
+  if(!tok){const fresh=await fetchAccessAll();if(fresh.length){ACCESS_ALL=fresh;ACCESS=fresh[0]}tok=await tryAll(fresh)}
+  if(!tok){access='viewer';MSG='That password isn\'t right. Passwords are case-sensitive.';renderAdmin();return}
   VIA_PW=true;await connect(tok,remember);
 }
 async function setupAccess(tok,pw,pw2,remember){
   const bad=pwProblem(pw,pw2);if(bad){MSG=bad;renderAdmin();return}
   VIA_PW=false;await connect(tok,remember);if(access!=='editor')return;
-  try{MSG='Saving your password…';renderAdmin();await saveAccess(await lockToken(TOKEN,pw));MSG='Password sign-in is set up. Next time, sign in with just your password.'}
-  catch(e){MSG=e.status===403||e.status===404?'Signed in, but this token can\'t save the password. Give it Contents: Read and write permission.':'Signed in, but the password didn\'t save. Try again from Password & sign-in.'}
-  renderAdmin();
+  const before=ACCESS;
+  try{MSG='Saving your password…';renderAdmin();const obj=await lockToken(TOKEN,pw);await saveAccess(obj);await verifySaved(obj,pw);
+    MSG=`Password saved${obj.set?' ('+setWhen(obj)+')':''}. Next time, sign in with just this password.`;renderAdmin();}
+  catch(e){const why=e.status===403||e.status===404?'this token can\'t save to the repository. When you create it, give it Contents: Read and write permission for '+CFG.repo+'.'
+      :e.status===401?'GitHub didn\'t accept the token.':'saving to GitHub didn\'t work. Check your connection and try again.';
+    ACCESS=before;TOKEN='';access='viewer';MODE='setup';try{localStorage.removeItem(TKEY);sessionStorage.removeItem(TKEY)}catch(_){}
+    MSG=`Your new password was NOT saved: ${why}${before?' The previous password still works.':''}`;renderSite();route(false)}
 }
 async function changePassword(pw,pw2){
   const bad=pwProblem(pw,pw2);if(bad){MSG=bad;renderAdmin();return}
-  try{MSG='Saving your new password…';renderAdmin();await saveAccess(await lockToken(TOKEN,pw));MSG='Password changed. Use the new one next time you sign in.'}
-  catch(e){MSG=e.status===401?'Your sign-in has expired. Sign out, then sign in again.':e.status===403||e.status===404?'This token can\'t save the password. Give it Contents: Read and write permission.':'The new password didn\'t save. Try again.'}
+  const before=ACCESS;
+  try{MSG='Saving your new password…';renderAdmin();const obj=await lockToken(TOKEN,pw);await saveAccess(obj);await verifySaved(obj,pw);MSG=`Password changed (${setWhen(obj)}). Use the new one next time you sign in.`}
+  catch(e){ACCESS=before;MSG='Your new password was NOT saved, so the old one still works. '+(e.status===401?'Your sign-in has expired: sign out, then sign in again.':e.status===403||e.status===404?'This token can\'t save to the repository. It needs Contents: Read and write permission.':'Try again in a moment.')}
   renderAdmin();
 }
 const TOKEN_STEPS=`<details class="item" style="margin-top:6px"><summary><span>How to get a token (about two minutes)</span></summary><div class="fields"><ol style="margin:0;padding-left:20px;display:grid;gap:8px;color:var(--mute)">
@@ -497,8 +515,8 @@ function signInHtml(){
   const wrap=x=>`<div class="band"><div class="wrap" style="max-width:640px">${x}</div></div>`;
   const msg=MSG?`<div class="amsg" role="alert" style="margin-top:18px;border-radius:8px">${esc(MSG)}</div>`:'';
   if(access==='checking')return wrap(`<h2>Site editor</h2><p class="lede">Signing in…</p>`);
-  if(ACCESS===undefined){fetchAccess().then(a=>{ACCESS=a;if(!a)MODE='setup';if(curHash()==='admin')renderAdmin()});return wrap(`<h2>Site editor</h2><p class="lede">Loading…</p>`)}
-  if(ACCESS&&MODE==='password')return wrap(`<h2>Sign in to edit</h2>${msg}
+  if(ACCESS===undefined){if(!signInHtml.busy){signInHtml.busy=1;fetchAccess().then(a=>{signInHtml.busy=0;ACCESS=a;if(!a)MODE='setup';if(curHash()==='admin')renderAdmin()})}return wrap(`<h2>Site editor</h2><p class="lede">Loading…</p>`)}
+  if(ACCESS&&MODE==='password')return wrap(`<h2>Sign in to edit</h2>${setWhen(ACCESS)?`<p class="help" style="margin-top:8px">Password last set ${esc(setWhen(ACCESS))}.</p>`:''}${msg}
     <form id="signin" class="fields" style="margin-top:22px"><label>Password<input type="password" name="pw" autocomplete="current-password" autofocus></label>
     <label class="chk"><input type="checkbox" name="rem"> Keep me signed in on this device</label>
     <div class="cta"><button class="btn" type="submit">Sign in</button><a class="btn ghost" href="#home">Back to the site</a></div></form>
