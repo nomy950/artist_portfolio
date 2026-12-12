@@ -314,7 +314,7 @@ function contactHtml(s){
     <div><button class="btn" type="submit">Send message</button></div></form>
   <div class="ready sent" hidden role="status"><h3>Thank you, your message is on its way</h3><p style="margin:0">I'll reply to the email address you gave.</p><div><button class="btn ghost" data-editmsg type="button">Send another</button></div></div>
   <div class="ready" hidden><h3>Your message couldn't be sent automatically</h3><p style="margin:0">Please send it by email instead: open it in your email app, or copy it and paste it into an email to <span style="color:var(--ink)">${esc(formTo())}</span>.</p>
-    <div class="cta"><a class="btn mailto" href="#">Open in email app</a><button class="btn ghost" data-copy type="button">Copy message</button><button class="btn ghost" data-editmsg type="button">Edit</button></div><p class="note copied" role="status" style="margin:0"></p></div></div></div>`;
+    <div class="cta"><a class="btn mailto" href="#">Open in email app</a><button class="btn ghost" data-copy type="button">Copy message</button><button class="btn ghost" data-editmsg type="button">Edit</button></div><p class="note copied" role="status" style="margin:0"></p><p class="note why" style="margin:0"></p></div></div></div>`;
 }
 function galleryHtml(s){const I=s.items||[];const k=lbKey(I.map(g=>({html:()=>g.img&&blob(g.img)?full(g.img,g.t):galBox(g),pics:picsOf(g,()=>galBox(g,'1/1')),t:g.t,s:'',d:g.cap})));
   return secHead(s)+(I.length?`<div class="grid">${I.map((g,i)=>tile(k,i,galBox(g),g.t,'','',moreBadge(g))).join('')}</div>`:'<p class="none">Coming soon.</p>')}
@@ -719,15 +719,16 @@ document.addEventListener('submit',e=>{
   if(!n||!/^\S+@\S+\.\S+$/.test(em)||!msg){f.querySelector('.err').textContent='Please add your name, a valid email and a message.';return}
   f.querySelector('.err').textContent='';const to=formTo(),subj=`${ty} inquiry from ${n} (website)`,body=`${msg}\n\n${n}\n${em}`;
   const sent=f.parentNode.querySelector('.sent'),r=f.parentNode.querySelector('.ready:not(.sent)'),btn=f.querySelector('[type=submit]');
-  const fallback=()=>{const addr=/@/.test(to)?to:C.site.email||'';r.querySelector('.mailto').href=`mailto:${encodeURIComponent(addr).replace(/%40/g,'@')}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  const fallback=why=>{const d=r.querySelector('.why');if(d)d.textContent=why?'Reason: '+String(why).slice(0,200):'';const addr=/@/.test(to)?to:C.site.email||'';r.querySelector('.mailto').href=`mailto:${encodeURIComponent(addr).replace(/%40/g,'@')}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
     r.dataset.body=`To: ${addr}\nSubject: ${subj}\n\n${body}`;f.hidden=true;r.hidden=false;r.querySelector('.copied').textContent=''};
   if(f._honey.value){f.hidden=true;sent.hidden=false;return}
   if(!to){fallback();return}
   btn.disabled=true;btn.textContent='Sending…';
   fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
     body:JSON.stringify({name:n,email:em,'Inquiry type':ty,message:msg,_subject:subj,_replyto:em,_template:'table',_honey:''})})
-    .then(r=>r.json().catch(()=>({}))).then(j=>{if(j&&(j.success===true||j.success==='true')){f.hidden=true;sent.hidden=false}else fallback()})
-    .catch(fallback).finally(()=>{btn.disabled=false;btn.textContent='Send message'});
+    .then(x=>x.json().catch(()=>({message:'FormSubmit answered '+x.status}))).then(j=>{if(j&&(j.success===true||j.success==='true')){f.hidden=true;sent.hidden=false}
+      else fallback(/activat/i.test(j&&j.message||'')?'this contact form is waiting to be activated by the site owner.':(j&&j.message)||'unknown')})
+    .catch(e=>fallback('couldn\'t reach the sending service ('+(e&&e.message||e)+').')).finally(()=>{btn.disabled=false;btn.textContent='Send message'});
 });
 addEventListener('hashchange',()=>route(true));
 
