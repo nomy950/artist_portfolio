@@ -30,24 +30,24 @@
       "card": "drawings, sculpture",
       "items": [
         {
-          "id": "o6vhwud",
-          "t": "Anchor Me",
-          "k": "3D",
-          "med": "Steel, resistance bands",
-          "size": "23x7x20cm",
-          "y": "2026",
-          "desc": "",
-          "img": "images/emma-mcdonnell-anchor-me2026still-from-p-akfdb.jpg"
-        },
-        {
           "id": "w9r6mp4",
-          "t": "Resting Series I--IV",
+          "t": "Resting Series ",
           "k": "2D",
           "med": "Yupo paper, violet ochre powder",
           "size": "four sheets, each 35.56 × 27.94 cm",
           "y": "2026",
           "desc": "",
           "img": "images/emma-mcdonnell-resting-series-2026-yupo--nkzsq.jpg"
+        },
+        {
+          "id": "ds8umoj",
+          "t": "Endurance Series ",
+          "k": "2D",
+          "med": "Yupo paper, violet ochre powder",
+          "size": " two sheets, each 35.56 × 27.94 cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/mcdonnell-emma-endurance-series-2026-yup-szq6f.png"
         },
         {
           "id": "3hh7eu6",
@@ -60,44 +60,14 @@
           "img": "images/emma-mcdonnell-strain-2026nails-pins-res-hoafu.png"
         },
         {
-          "id": "5bo27vf",
-          "t": "Untitled Study I and II",
-          "k": "2D",
-          "med": "Yupo paper, violet ochre power",
-          "size": "6.35 x 6.35cm",
-          "y": "2026",
-          "desc": "",
-          "img": "images/emma-mcdonnell-untitled-study-i-and-ii-2-rssj7.jpg"
-        },
-        {
-          "id": "u6jwaax",
-          "t": "Untitled ",
+          "id": "9hofmoj",
+          "t": "Sole Unraveled ",
           "k": "3D",
-          "med": "Rug, bronze shreds, wood",
-          "size": "24 x 6.35 x 3cm",
+          "med": "Compression sock, thermoplastic, charcoal",
+          "size": "365.8 × 7.6 cm",
           "y": "2026",
           "desc": "",
-          "img": "images/emma-mcdonnell-untitled-2026rug-bronze-s-e19cq.jpg"
-        },
-        {
-          "id": "dksevvn",
-          "t": "Coiled",
-          "k": "3D",
-          "med": "Steel coil, resistance band",
-          "size": "2 x 3 cm",
-          "y": "2026",
-          "desc": "",
-          "img": "images/emma-mcdonnell-untitled-2026steel-coil-e-1yj2i.jpg"
-        },
-        {
-          "id": "ifbuxu3",
-          "t": "Untitled ",
-          "k": "3D",
-          "med": "Tea, pins, compression sock, sweatshirt",
-          "size": "10 x 2 cm",
-          "y": "2026",
-          "desc": "",
-          "img": "images/emma-mcdonnell-untitled-2026teapins-comp-c0zju.jpg"
+          "img": "images/mcdonnell-emmasole-unraveled-2026-compre-g21uz.png"
         },
         {
           "id": "gy0i2sc",
@@ -110,16 +80,6 @@
           "img": "images/emma-mcdonnellparch-2026yupo-paperviolet-dxpxp.jpg"
         },
         {
-          "id": "xb8eshu",
-          "t": "Pins and Needles",
-          "k": "2D",
-          "med": "Yupo paper, walnut ink",
-          "size": "27.9 × 35.5 cm",
-          "y": "2026",
-          "desc": "",
-          "img": "images/emma-mcdonnellpins-and-needles2026yupo-p-4pjm1.jpg"
-        },
-        {
           "id": "wake8fs",
           "t": "Pooling",
           "k": "2D",
@@ -128,16 +88,6 @@
           "y": "2026",
           "desc": "",
           "img": "images/pooling-2026-yupo-paper-compression-sock-ppgu4.jpg"
-        },
-        {
-          "id": "l1iojms",
-          "t": "Untitled ",
-          "k": "2D",
-          "med": "Yupo paper, violet ochre powder",
-          "size": "35.56 x 27.94 cm",
-          "y": "2026",
-          "desc": "",
-          "img": "images/mcdonnell-emmatension-release-i-2026-yup-xtw7h.jpg"
         },
         {
           "id": "2888xvk",
@@ -168,6 +118,146 @@
           "y": "2026",
           "desc": "",
           "img": "images/mcdonnell-emma-clench-2026yupo-paper-the-z75ue.jpg"
+        },
+        {
+          "id": "l1iojms",
+          "t": "Untitled ",
+          "k": "2D",
+          "med": "Yupo paper, violet ochre powder",
+          "size": "35.56 x 27.94 cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/mcdonnell-emmatension-release-i-2026-yup-xtw7h.jpg"
+        },
+        {
+          "id": "xb8eshu",
+          "t": "Pins and Needles",
+          "k": "2D",
+          "med": "Yupo paper, walnut ink",
+          "size": "27.9 × 35.5 cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnellpins-and-needles2026yupo-p-4pjm1.jpg"
+        },
+        {
+          "id": "4l8gi1b",
+          "t": "Dragged",
+          "k": "2D",
+          "med": " Yupo paper, violet ochre powder",
+          "size": "27.94 × 35.56 cm ",
+          "y": "2026",
+          "desc": "",
+          "img": "images/mcdonnell-emma-dragged2026-yupo-paper-vi-solqj.jpg"
+        },
+        {
+          "id": "stojhug",
+          "t": "Circling",
+          "k": "2D",
+          "med": "Yupo paper, violet ochre powder",
+          "size": "27.94 × 35.56 cm ",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnellcircling2026yupo-paperviol-7gfol.jpg"
+        },
+        {
+          "id": "ui0i1bf",
+          "t": "We Pooled",
+          "k": "2D",
+          "med": "Yupo paper, violet ochre powder",
+          "size": "27.94 × 35.56 cm ",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnellwe-pooled2026-yupo-papervi-ndt6c.jpg"
+        },
+        {
+          "id": "fnr84vv",
+          "t": "Untitled",
+          "k": "3D",
+          "med": "Yupo paper, violet ochre powder, walnut ink, aluminium ",
+          "size": "6.2 x 12.6 cm ",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-untitled-2026-yupo-paper--8z0kc.png"
+        },
+        {
+          "id": "5bo27vf",
+          "t": "Untitled Study I and II",
+          "k": "2D",
+          "med": "Yupo paper, violet ochre power",
+          "size": "6.35 x 6.35cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-untitled-study-i-and-ii-2-rssj7.jpg"
+        },
+        {
+          "id": "o6vhwud",
+          "t": "Anchor Me",
+          "k": "3D",
+          "med": "Steel, resistance bands",
+          "size": "23x7x20cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-anchor-me2026still-from-p-akfdb.jpg"
+        },
+        {
+          "id": "xk6ta20",
+          "t": "Tethered ",
+          "k": "3D",
+          "med": "Steel, exercise mat, compression socks, weighted beads",
+          "size": "23 x 7 x 20cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-tethered2026-still-from-p-7h0qu.jpg"
+        },
+        {
+          "id": "ifbuxu3",
+          "t": "Untitled ",
+          "k": "3D",
+          "med": "Tea, pins, compression sock, sweatshirt",
+          "size": "10 x 2 cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-untitled-2026teapins-comp-c0zju.jpg"
+        },
+        {
+          "id": "fffgqtl",
+          "t": "Coiled II",
+          "k": "3D",
+          "med": "Resistance bands, steel coil, pins, bronze shavings ",
+          "size": "7.5cm x 5.5cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-untitled-2026resistance-b-ggunb.jpg"
+        },
+        {
+          "id": "dksevvn",
+          "t": "Coiled",
+          "k": "3D",
+          "med": "Steel coil, resistance band",
+          "size": "2 x 3 cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-untitled-2026steel-coil-e-1yj2i.jpg"
+        },
+        {
+          "id": "4rxz3s2",
+          "t": "Untitled",
+          "k": "2D",
+          "med": "resistance band, spray paint ",
+          "size": "28 x 6.35cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-untitled-2026exercise-ban-sjvji.jpg"
+        },
+        {
+          "id": "ii5wdu3",
+          "t": "Untitled",
+          "k": "3D",
+          "med": "Nails, rubber band, compression sock, sweatshirt, exercise mat, treadmill ",
+          "size": "12 x 3cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-untitled-2026nails-rubber-v892h.jpg"
         }
       ]
     },
