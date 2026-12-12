@@ -50,16 +50,6 @@
           "img": "images/emma-mcdonnell-resting-series-2026-yupo--nkzsq.jpg"
         },
         {
-          "id": "ddn0gao",
-          "t": "Tethered",
-          "k": "3D",
-          "med": "",
-          "size": "TBD",
-          "y": "2026",
-          "desc": "",
-          "img": "images/emma-mcdonnell-tethered-2026-still-from--cayku.jpg"
-        },
-        {
           "id": "3hh7eu6",
           "t": "Strain",
           "k": "3D",
@@ -128,6 +118,26 @@
           "y": "2026",
           "desc": "",
           "img": "images/emma-mcdonnellpins-and-needles2026yupo-p-4pjm1.jpg"
+        },
+        {
+          "id": "sq7wkr7",
+          "t": "Compressed",
+          "k": "2D",
+          "med": "",
+          "size": "",
+          "y": "",
+          "desc": "",
+          "img": "images/mcdonnell-emma-compressed-2026-compressi-hf8ph.jpg"
+        },
+        {
+          "id": "wake8fs",
+          "t": "Pooling",
+          "k": "2D",
+          "med": "Yupo paper, compression sock, violet ochre powder",
+          "size": "14.2 x 10.16 cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/pooling-2026-yupo-paper-compression-sock-ppgu4.jpg"
         }
       ]
     },
