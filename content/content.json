@@ -638,6 +638,14 @@
               "mode": "night"
             },
             {
+              "img": "images/378a3948-u5toj.jpg",
+              "cap": "Production Photo, Photo Credit: Kian Sarkar "
+            },
+            {
+              "img": "images/378a3937-np5gx.jpg",
+              "cap": "Production Photo, Photo Credit: Kian Sarkar "
+            },
+            {
               "img": "images/moonfish-set-photo-no-lights--bh9vm.jpg",
               "cap": "Scenic Design Photo "
             },
@@ -649,6 +657,10 @@
             {
               "img": "images/moonfish-rendering-vectorworks-4-13-26-ck0ov.jpg",
               "cap": "Vectorworks Rendering "
+            },
+            {
+              "img": "images/img-9995-6yt7e.jpg",
+              "cap": "Scenic Painting: Barnacle Surface Treatment"
             }
           ]
         }
