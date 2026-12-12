@@ -261,18 +261,18 @@
       "on": true,
       "nav": "Scenic Design",
       "title": "Scenic Design",
-      "intro": "Sets for theatre, opera and dance. Choose a show to see its sketches, model and production photos.",
-      "card": "Sets for theatre, opera, dance",
+      "intro": "Choose a show to see its sketches, model and production photos.",
+      "card": "Scenic Design, Scenic Models and Scenic Sketches",
       "shows": [
         {
           "id": "orchard",
           "t": "Feeding The Moonfish",
-          "v": "",
+          "v": "Davidson College Theatre Department, The Barber Theatre ",
           "y": "2026",
-          "role": "TBA",
-          "dir": "TBA",
-          "light": "TBA",
-          "c": "TBA",
+          "role": "Scenic Designer, Scenic Painter ",
+          "dir": "Abdul Rafae Kamran ",
+          "light": "Gordon Olson ",
+          "c": "\"Feeding The Moonfish\", a play by Barbara Wiechmann, performed at Davidson College's annual Spring One Act Performances. ",
           "draw": {
             "m": "trees",
             "wall": "#16303a",
@@ -282,36 +282,36 @@
           },
           "images": [
             {
-              "img": "images/moonfish-model-photoshop-rendering--5ctxu.png",
-              "cap": "Early sketch",
-              "mode": "sketch"
+              "img": "images/peerless-performance-photo-full-set--br4hw.jpg",
+              "cap": "Scenic Design Photo "
             },
             {
               "img": "images/moonfish-performance-photo-good-detail-xw1vk.jpg",
-              "cap": "1:25 scale model",
+              "cap": "Production Photo ",
               "mode": "model"
             },
             {
               "img": "images/moonfish-performance-photo-pylons-used-55w2f.jpg",
-              "cap": "Production photo, act one",
+              "cap": "Production Photo",
               "mode": "stage"
             },
             {
               "img": "images/moonfish-performance-photo-side-angle-04rsu.jpg",
-              "cap": "Production photo, act two",
+              "cap": "Production Photo",
               "mode": "night"
             },
             {
-              "img": "images/moonfish-rendering-vectorworks-4-13-26-ck0ov.jpg",
-              "cap": ""
-            },
-            {
               "img": "images/moonfish-set-photo-no-lights--bh9vm.jpg",
-              "cap": ""
+              "cap": "Scenic Design Photo "
             },
             {
-              "img": "images/peerless-performance-photo-full-set--br4hw.jpg",
-              "cap": ""
+              "img": "images/moonfish-model-photoshop-rendering--5ctxu.png",
+              "cap": "1/4 Model Photoshop Rendering ",
+              "mode": "sketch"
+            },
+            {
+              "img": "images/moonfish-rendering-vectorworks-4-13-26-ck0ov.jpg",
+              "cap": "Vectorworks Rendering "
             }
           ]
         },
