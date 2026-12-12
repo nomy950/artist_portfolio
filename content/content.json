@@ -373,26 +373,16 @@
       "type": "about",
       "on": true,
       "nav": "About",
-      "title": "Artist bio",
+      "title": "Artist Bio",
       "intro": "",
-      "statement": "I’m interested in rooms that hold memory: the stage, the gallery, the screen.",
-      "bio": "Emma Rose Mcdonnell is a Chicago-based artist and scenic designer. Her studio practice moves between painting, sculpture, video and sound, and feeds directly into her designs for theatre, opera and dance.\n\nBefore designing she spent six years as a scenic charge artist, so she knows how every surface will be built, painted and lit.",
-      "portrait": "",
+      "statement": "",
+      "bio": "Emma Rose McDonnell is a North Carolina artist and scenic designer. Her studio practice moves between painting, sculpture, video and sound, and feeds directly into her designs for theatre.",
+      "portrait": "images/screenshot-2026-09-30-at-11948-am-2-zco83.png",
       "facts": [
         {
           "id": "f1",
           "title": "Education",
-          "lines": "MFA, Scenic Design\nBA, Studio Art"
-        },
-        {
-          "id": "f2",
-          "title": "Exhibitions",
-          "lines": "Gallery 207, solo, 2026\nLakeside Arts Center, 2025"
-        },
-        {
-          "id": "f3",
-          "title": "Collaborators",
-          "lines": "Riverside Repertory\nLakeshore Opera\nMeridian Dance Company"
+          "lines": "BA in Studio Art from Davidson College "
         }
       ]
     },
