@@ -70,6 +70,16 @@
           "img": "images/mcdonnell-emmasole-unraveled-2026-compre-g21uz.png"
         },
         {
+          "id": "qobk87b",
+          "t": "Lifelines",
+          "k": "3D",
+          "med": "Thermoplastic, charcoal",
+          "size": "18.6 × 12.7 cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/mcdonnell-emmalifelines-2026-thermoplast-rifg6.png"
+        },
+        {
           "id": "bykh7im",
           "t": "Clasp",
           "k": "3D",
@@ -78,6 +88,16 @@
           "y": "2026",
           "desc": "",
           "img": "images/mcdonnell-emma-clasp2026pins-thermoplast-rtd89.png"
+        },
+        {
+          "id": "ipfjhy4",
+          "t": "Wingspan",
+          "k": "3D",
+          "med": "Aluminium, thermoplastic, resistance band",
+          "size": "25.4 x 126 cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/mcdonnell-emma-wingspan-2026-aluminium-t-ocipj.png"
         },
         {
           "id": "gy0i2sc",
