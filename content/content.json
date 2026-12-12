@@ -318,12 +318,12 @@
         {
           "id": "salt",
           "t": "Peerless",
-          "v": "TBA",
+          "v": "Davidson College Theatre Department, The Barber Theatre ",
           "y": "2026",
-          "role": "TBA",
-          "dir": "TBA",
-          "light": "TBA",
-          "c": "TBA",
+          "role": "Scenic Designer, Scenic Charge ",
+          "dir": "Abdul Rafae Kamran ",
+          "light": "Evan Kinsley",
+          "c": "\"Peerless\" a play by Jiehae Park, performed as part of Davidson College's 2026-2027 season.  ",
           "draw": {
             "m": "hull",
             "wall": "#3b2a22",
@@ -333,36 +333,36 @@
           },
           "images": [
             {
-              "img": "images/peerless-performance-photo-confrontation-exn7f.jpg",
-              "cap": "Early sketch",
-              "mode": "sketch"
-            },
-            {
-              "img": "images/peerless-performance-photo-dirty-girll-4a4r9.jpg",
-              "cap": "1:25 scale model",
-              "mode": "model"
-            },
-            {
               "img": "images/peerless-performance-photo-explosion-ca84c.jpg",
-              "cap": "Production photo, act one",
+              "cap": "Production Photo, Photo Credit: Anita Tripathi ",
               "mode": "stage"
             },
             {
+              "img": "images/peerless-performance-photo-confrontation-exn7f.jpg",
+              "cap": "Production Photo, Photo Credit: John Gomez ",
+              "mode": "sketch"
+            },
+            {
               "img": "images/peerless-performance-photo-montage-momen-gpkoo.jpg",
-              "cap": "Production photo, act two",
+              "cap": "Production Photo, Photo Credit: John Gomez ",
               "mode": "night"
             },
             {
+              "img": "images/peerless-performance-photo-scene-1-jy7tr.jpg",
+              "cap": "Production Photo,Photo Credit: John Gomez "
+            },
+            {
+              "img": "images/peerless-performance-photo-dirty-girll-4a4r9.jpg",
+              "cap": "Production Photo, Photo Credit:John Gomez ",
+              "mode": "model"
+            },
+            {
               "img": "images/peerless-performance-photo-pre-exploisio-hkgfc.jpg",
-              "cap": ""
+              "cap": "Production Photo"
             },
             {
               "img": "images/peerless-performance-photo-pre-explosion-dfi6d.jpg",
-              "cap": ""
-            },
-            {
-              "img": "images/peerless-performance-photo-scene-1-jy7tr.jpg",
-              "cap": ""
+              "cap": "Production Photo"
             }
           ]
         }
