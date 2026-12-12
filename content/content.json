@@ -70,6 +70,16 @@
           "img": "images/mcdonnell-emmasole-unraveled-2026-compre-g21uz.png"
         },
         {
+          "id": "bykh7im",
+          "t": "Clasp",
+          "k": "3D",
+          "med": "Pins, thermoplastic, charcoal, resistance band",
+          "size": "126 x 23.3cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/mcdonnell-emma-clasp2026pins-thermoplast-rtd89.png"
+        },
+        {
           "id": "gy0i2sc",
           "t": "Parch",
           "k": "3D",
@@ -88,6 +98,16 @@
           "y": "2026",
           "desc": "",
           "img": "images/pooling-2026-yupo-paper-compression-sock-ppgu4.jpg"
+        },
+        {
+          "id": "ln0fotc",
+          "t": "Soak",
+          "k": "2D",
+          "med": "Yupo paper, violet ochre powder, epsom salt",
+          "size": "35.56 x 27.94 cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/mcdonnell-emma-soak2026-yupo-paper-viole-w2883.jpg"
         },
         {
           "id": "2888xvk",
@@ -110,6 +130,16 @@
           "img": "images/emma-mcdonnellheat-compression-2026yupo--6wsd8.png"
         },
         {
+          "id": "9xp3640",
+          "t": "Pinched",
+          "k": "2D",
+          "med": "Yupo paper resistance band, violet ochre powder",
+          "size": "14.7 × 10.16cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/mcdonnell-emma-pinched-2026resistance-ba-8kp5s.png"
+        },
+        {
           "id": "a5bcxla",
           "t": "Clench",
           "k": "3D",
@@ -118,6 +148,16 @@
           "y": "2026",
           "desc": "",
           "img": "images/mcdonnell-emma-clench-2026yupo-paper-the-z75ue.jpg"
+        },
+        {
+          "id": "2r2u7px",
+          "t": "Splinted",
+          "k": "3D",
+          "med": "Yupo paper, violet ochre powder, aluminium",
+          "size": "12.7 x16.6 cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/mcdonnell-emma-splinted-2026yupo-paper-a-o0716.png"
         },
         {
           "id": "l1iojms",
@@ -258,6 +298,26 @@
           "y": "2026",
           "desc": "",
           "img": "images/emma-mcdonnell-untitled-2026nails-rubber-v892h.jpg"
+        },
+        {
+          "id": "w3rdmpd",
+          "t": "Untitled ",
+          "k": "3D",
+          "med": "Resistance bands, spray paint, wood, pins",
+          "size": "35 x 10cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-untitled-2026resistance-b-h2wb1.jpg"
+        },
+        {
+          "id": "gba8z2j",
+          "t": "Untitled ",
+          "k": "3D",
+          "med": "Steel, compression sock",
+          "size": "30 x 6cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnelluntitled-2026-steel-compre-xen9u.jpg"
         }
       ]
     },
