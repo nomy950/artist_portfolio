@@ -137,8 +137,8 @@
       "on": true,
       "nav": "Video&Sound",
       "title": "Video & Sound",
-      "intro": "Films, sound works and the installations they live in.",
-      "card": "Films, sound works, installations",
+      "intro": "",
+      "card": "Filmed Preformance, sound works, installations",
       "videos": [
         {
           "id": "v2",
@@ -209,7 +209,7 @@
       "audio": [
         {
           "id": "au1",
-          "t": "Sculpture Audio Different Sound Levels",
+          "t": "Joint Friction",
           "f": "Field recording, stereo",
           "d": ":16",
           "y": "2026",
