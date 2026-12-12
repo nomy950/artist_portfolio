@@ -452,7 +452,7 @@
           "f": "",
           "d": "",
           "y": "2026",
-          "x": "TBA",
+          "x": "",
           "img": "images/tpseries-uryxq.png",
           "video": "",
           "link": "https://drive.google.com/file/d/1zrFRkj0ld1HH2wfuoinao538Hn65lCMa/view?usp=drive_link",
@@ -490,7 +490,7 @@
         {
           "id": "i1",
           "t": "Stills from Instillation",
-          "w": "",
+          "w": "Fall Arts Symposium, Davidson College, 2026",
           "draw": {
             "c": [
               "#24161c",
@@ -508,7 +508,7 @@
         {
           "id": "i2",
           "t": "Stills from Unbound",
-          "w": "TBA",
+          "w": "",
           "draw": {
             "c": [
               "#0e2230",
