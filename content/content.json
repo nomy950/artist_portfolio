@@ -702,6 +702,14 @@
               "cap": "Scenic Design Photo "
             },
             {
+              "img": "images/img-9995-6yt7e.jpg",
+              "cap": "Scenic Painting: Barnacle Surface Treatment"
+            },
+            {
+              "img": "images/img-0048-b7ngb.png",
+              "cap": "Scenif Painting: Wood Texture Surface Treatment, Process Image "
+            },
+            {
               "img": "images/moonfish-model-photoshop-rendering--5ctxu.png",
               "cap": "1/4 Model Photoshop Rendering ",
               "mode": "sketch"
@@ -709,14 +717,6 @@
             {
               "img": "images/moonfish-rendering-vectorworks-4-13-26-ck0ov.jpg",
               "cap": "Vectorworks Rendering "
-            },
-            {
-              "img": "images/img-9995-6yt7e.jpg",
-              "cap": "Scenic Painting: Barnacle Surface Treatment"
-            },
-            {
-              "img": "images/img-0048-b7ngb.png",
-              "cap": "Scenif Painting: Wood Texture Surface Treatment, Process Image "
             }
           ]
         }
