@@ -411,24 +411,6 @@
       "card": "Filmed Performance, Sound Works, Installations",
       "videos": [
         {
-          "id": "v2",
-          "t": "Performance of Pieces",
-          "f": "",
-          "d": "14:10",
-          "y": "2026",
-          "x": "TBA",
-          "img": "images/pop-rpn33.png",
-          "video": "",
-          "link": "https://drive.google.com/file/d/1yq0jHA-mKF6gTVDlGuta3D01s2VUm1Kk/view?usp=drive_link",
-          "draw": {
-            "c": [
-              "#24161c",
-              "#c2563f",
-              "#f6e7c8"
-            ]
-          }
-        },
-        {
           "id": "v1",
           "t": "Endurance Series",
           "f": "Single-channel video",
@@ -465,8 +447,26 @@
           }
         },
         {
+          "id": "v2",
+          "t": "Unbound Series ",
+          "f": "",
+          "d": "14:10",
+          "y": "2026",
+          "x": "",
+          "img": "images/pop-rpn33.png",
+          "video": "",
+          "link": "https://drive.google.com/file/d/1yq0jHA-mKF6gTVDlGuta3D01s2VUm1Kk/view?usp=drive_link",
+          "draw": {
+            "c": [
+              "#24161c",
+              "#c2563f",
+              "#f6e7c8"
+            ]
+          }
+        },
+        {
           "id": "8n4ydou",
-          "t": "Sole.unravled+thermoplastic unfinished cycle",
+          "t": "Sole Unravling + Grip–Scars of the Circle Game",
           "f": "",
           "d": "",
           "y": "2026",
@@ -476,15 +476,15 @@
           "link": "https://drive.google.com/file/d/1r_RPTMe9ANixs5d6l10InbVH6I48pGO3/view?usp=drive_link"
         },
         {
-          "id": "3hiu6qg",
-          "t": "Grip–Scars of the Circle Game",
-          "f": "Single-channel video",
-          "d": "17 sec.",
+          "id": "knjtgxo",
+          "t": "Resting Series ",
+          "f": "Single-channel",
+          "d": "4min 59sec",
           "y": "2026",
           "x": "",
-          "img": "images/mcdonnell-emmagrip-2026-thermoplastic-vi-gd6wu.png",
-          "video": "media/thermoplastic-uninished-cycle-2u8gs.mp4",
-          "link": ""
+          "img": "",
+          "video": "",
+          "link": "https://drive.google.com/file/d/1wpXRo4uZbG9e7A6slSYrye8MUygKzo9d/view?usp=sharing"
         }
       ],
       "audio": [
