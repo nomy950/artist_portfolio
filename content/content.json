@@ -24,8 +24,8 @@
       "id": "art",
       "type": "art",
       "on": true,
-      "nav": "2D&3D",
-      "title": "2D & 3D Art",
+      "nav": "Art",
+      "title": "Art",
       "intro": "",
       "card": "Drawings, Sculpture",
       "items": [
