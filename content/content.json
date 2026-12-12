@@ -26,7 +26,7 @@
       "on": true,
       "nav": "2D&3D",
       "title": "2D & 3D Art",
-      "intro": "Paintings, works on paper and sculpture made in the ",
+      "intro": "",
       "card": "drawings, sculpture",
       "items": [
         {
@@ -120,16 +120,6 @@
           "img": "images/pooling-2026-yupo-paper-compression-sock-ppgu4.jpg"
         },
         {
-          "id": "ln0fotc",
-          "t": "Soak",
-          "k": "2D",
-          "med": "Yupo paper, violet ochre powder, epsom salt",
-          "size": "35.56 x 27.94 cm",
-          "y": "2026",
-          "desc": "",
-          "img": "images/mcdonnell-emma-soak2026-yupo-paper-viole-w2883.jpg"
-        },
-        {
           "id": "2888xvk",
           "t": "Capped ",
           "k": "3D",
@@ -178,6 +168,16 @@
           "y": "2026",
           "desc": "",
           "img": "images/mcdonnell-emma-splinted-2026yupo-paper-a-o0716.png"
+        },
+        {
+          "id": "ln0fotc",
+          "t": "Soak",
+          "k": "2D",
+          "med": "Yupo paper, violet ochre powder, epsom salt",
+          "size": "35.56 x 27.94 cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/mcdonnell-emma-soak2026-yupo-paper-viole-w2883.jpg"
         },
         {
           "id": "l1iojms",
