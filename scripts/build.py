@@ -20,7 +20,7 @@ OUT = ROOT / "_site"
 COPY = ["images", "media", "admin"]
 MARK = "__CONTENT__"
 MEDIA_PATH = re.compile(r"^(images|media)/[\w\-. /]+$")
-MEDIA_KEYS = {"img", "video", "heroImg", "portrait"}
+MEDIA_KEYS = {"img", "video", "heroImg", "portrait", "file"}
 
 
 def media_refs(node):

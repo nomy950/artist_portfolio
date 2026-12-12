@@ -73,9 +73,17 @@ nav a:hover,nav a[aria-current=page]{color:var(--ink);border-color:var(--red)}
 .play::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:rgba(246,231,200,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l9 6-9 6z' fill='%23121011'/%3E%3C/svg%3E") center/26px no-repeat}
 .tracks{display:grid;gap:10px}
 .track{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.2fr) auto;gap:16px;align-items:center;padding:12px 16px;background:var(--panel);border-radius:6px}
-.track button{width:44px;height:44px;border-radius:50%;border:0;background:var(--spot);cursor:pointer;display:grid;place-items:center}.track button path{fill:var(--on-spot)}.wave,.lbimg .box{color:var(--ink)}
+.track button{width:44px;height:44px;border-radius:50%;border:0;background:var(--spot);cursor:pointer;display:grid;place-items:center}.track button path,.track button rect{fill:var(--on-spot)}.wave,.lbimg .box{color:var(--ink)}
 .track b{display:block;font-weight:500}.track span{color:var(--mute);font-size:14px}
 .track svg{width:100%;height:36px;display:block}.dur{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.trackw{background:var(--panel);border-radius:6px}.trackw .track{background:none}
+.track button:disabled{opacity:.35;cursor:default}
+.tplayer{padding:0 16px 14px}.tplayer audio{width:100%;display:block}.tplayer iframe{width:100%;border:0;border-radius:6px;display:block;background:#000}
+.badge{position:absolute;right:8px;bottom:8px;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:13px;font-weight:500}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.thumbs button{flex:none;width:72px;height:72px;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;cursor:pointer;background:var(--panel2);position:relative}
+.thumbs button[aria-current]{border-color:var(--spot)}.thumbs img,.thumbs svg{width:100%;height:100%;object-fit:cover;display:block}
+.fmtbar{display:inline-flex;gap:4px;margin-left:10px;vertical-align:middle}.fmtbar button{min-width:32px;min-height:30px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:14px}
 .inst{margin-top:28px}.inst h3{font-size:20px;margin-bottom:4px}.inst p{margin:0 0 14px;color:var(--mute);font-size:14px}
 @media(max-width:640px){.track{grid-template-columns:44px minmax(0,1fr) auto}.track .wave{display:none}}
 
@@ -101,6 +109,7 @@ form,.fields{display:grid;gap:14px}label{display:grid;gap:6px;font-size:14px}
 input,select,textarea{font-size:16px;min-height:44px;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);width:100%}
 textarea{min-height:120px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .err{color:var(--err);min-height:1.4em;margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .ready{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:12px}.ready h3{font-size:22px}
 @media(max-width:760px){.contact,.two{grid-template-columns:1fr}}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
@@ -172,6 +181,7 @@ function embedUrl(link){
     return d?{src:`https://drive.google.com/file/d/${d}/preview`,kind:'Google Drive'}:null}
   if(h==='youtu.be'||h==='youtube.com'||h==='youtube-nocookie.com'){const y=id(h==='youtu.be'?x.pathname.slice(1):x.searchParams.get('v')||((m=x.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]+)/))&&m[1]));
     return y?{src:`https://www.youtube-nocookie.com/embed/${y}?rel=0&modestbranding=1&playsinline=1`,kind:'YouTube'}:null}
+  if(h==='soundcloud.com'&&x.pathname.split('/').filter(Boolean).length>=2)return {src:`https://w.soundcloud.com/player/?url=${encodeURIComponent(x.origin+x.pathname)}&color=%23141414&auto_play=true&visual=false&show_comments=false&show_reposts=false&hide_related=true`,kind:'SoundCloud'};
   if(h==='vimeo.com'||h==='player.vimeo.com'){m=x.pathname.match(/(?:\/video)?\/(\d+)(?:\/([\da-f]+))?/);if(!m)return null;
     const hash=m[2]||x.searchParams.get('h')||'';return {src:`https://player.vimeo.com/video/${m[1]}?dnt=1${/^[\da-f]+$/.test(hash)?'&h='+hash:''}`,kind:'Vimeo'}}
   return null;
@@ -185,7 +195,11 @@ try{TOKEN=sessionStorage.getItem(TKEY)||localStorage.getItem(TKEY)||''}catch(_){
 
 /* ---------- drawings that stand in for photos ---------- */
 let gid=0;
-const SV=(vb,inner,label)=>`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(label)}">${inner}</svg>`;
+/* Text formatting typed in the editor: **bold**, *italic*, __underline__. Escaped first, so only these three become markup. */
+const fmt=t=>esc(t).replace(/\*\*\*(?=\S)([\s\S]*?\S)\*\*\*/g,'<strong><em>$1</em></strong>').replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g,'<strong>$1</strong>').replace(/__(?=\S)([\s\S]*?\S)__/g,'<u>$1</u>')
+  .replace(/(^|[^*\w])\*(?=[^\s*])([^*]*?[^\s*])\*(?![*\w])/g,'$1<em>$2</em>').replace(/\n/g,'<br>');
+const plain=t=>String(t??'').replace(/\*\*|__/g,'').replace(/(^|[^*\w])\*(?=[^\s*])([^*]*?[^\s*])\*(?![*\w])/g,'$1$2');
+const SV=(vb,inner,label)=>`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(plain(label))}">${inner}</svg>`;
 function scene(d,mode){
   const p={m:d.m,wall:col(d.wall,'#222'),floor:col(d.floor,'#111'),acc:col(d.acc,'#888'),light:col(d.light,'#eee')};
   const k=++gid,sk=mode==='sketch',wall=sk?'#f1eee8':p.wall,floor=sk?'#e4dfd6':p.floor,A=sk?'none':p.acc,L=sk?'none':p.light,S=sk?'#3d3a38':'none',sw=sk?1.6:0,K=sk?S:p.acc;
@@ -223,20 +237,20 @@ function wave(t,h=36,n=90){let s=0;for(const ch of String(t))s=(s*31+ch.charCode
 const portraitInner=`<rect width="400" height="500" fill="#2a2224"/><ellipse cx="200" cy="120" rx="170" ry="120" fill="#f6e7c8" opacity=".12"/><circle cx="200" cy="200" r="70" fill="#4a3c3e"/><path d="M70 500C80 360 140 300 200 300S320 360 330 500Z" fill="#4a3c3e"/>`;
 
 /* ---------- picture boxes: a photo if uploaded, else the drawing ---------- */
-const box=(img,fb,ratio,alt)=>`<div class="box" style="aspect-ratio:${ratio}">${img&&blob(img)?`<img src="${esc(blob(img))}" alt="${esc(alt)}" loading="lazy">`:fb?fb():`<div class="empty"><span>${esc(alt||'Image coming soon')}</span></div>`}</div>`;
+const box=(img,fb,ratio,alt)=>`<div class="box" style="aspect-ratio:${ratio}">${img&&blob(img)?`<img src="${esc(blob(img))}" alt="${esc(plain(alt))}" loading="lazy">`:fb?fb():`<div class="empty"><span>${esc(plain(alt)||'Image coming soon')}</span></div>`}</div>`;
 const artBox=(a,r='5/6')=>box(a.img,a.draw?()=>SV('0 0 300 360',artInner(a.draw),a.t):null,r,a.t);
 const vidBox=(v,r='16/9')=>box(v.img,v.draw?()=>SV('0 0 320 180',vidInner(v.draw.c||[],0),v.t):null,r,v.t);
 const stillBox=(ins,im,i,r='32/21')=>box(im.img,ins.draw?()=>SV('0 0 320 210',stillInner(ins.draw.c||[],i%3),im.cap||ins.t):null,r,im.cap||ins.t);
 const showPick=s=>(s.images||[]).find(x=>x.img)||(s.images||[]).find(x=>x.mode==='stage')||(s.images||[])[0];
 const showBox=(s,im,r='40/26')=>box(im&&im.img,s.draw?()=>SV('0 0 400 260',scene(s.draw,(im&&im.mode)||'stage'),(im&&im.cap)||s.t):null,r,(im&&im.cap)||s.t);
 const galBox=(g,r='4/3')=>box(g.img,null,r,g.t);
-const full=(img,alt)=>`<img src="${esc(blob(img))}" alt="${esc(alt)}">`;
+const full=(img,alt)=>`<img src="${esc(blob(img))}" alt="${esc(plain(alt))}">`;
 
 /* ---------- public site ---------- */
 let LBS={},lbn=0;const lbKey=list=>{const k='k'+(++lbn);LBS[k]=list;return k};
 const vis=()=>C.sections.filter(s=>s.on);
-function tile(k,i,inner,t,sub,cls=''){return `<button class="tile" data-lb="${k}" data-i="${i}">${cls?`<span class="${cls}" style="display:block;position:relative">${inner}</span>`:inner}${t?`<h3>${esc(t)}</h3>`:''}${sub?`<p>${esc(sub)}</p>`:''}</button>`}
-function secHead(s,extra=''){return `<div class="head"><div><h2>${esc(s.title)}</h2>${s.intro?`<p class="lede">${esc(s.intro)}</p>`:''}</div>${extra}</div>`}
+function tile(k,i,inner,t,sub,cls='',badge=''){return `<button class="tile" data-lb="${k}" data-i="${i}"><span class="${cls}" style="display:block;position:relative">${inner}${badge}</span>${t?`<h3>${fmt(t)}</h3>`:''}${sub?`<p>${fmt(sub)}</p>`:''}</button>`}
+function secHead(s,extra=''){return `<div class="head"><div><h2>${fmt(s.title)}</h2>${s.intro?`<p class="lede">${fmt(s.intro)}</p>`:''}</div>${extra}</div>`}
 
 const initials=n=>String(n||'').split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,4).toUpperCase();
 function homeHtml(){
@@ -248,18 +262,19 @@ function homeHtml(){
 function artHtml(s){
   const items=s.items||[],cats=[...new Set(items.map(a=>a.k).filter(Boolean))],f=cats.includes(FILT[s.id])?FILT[s.id]:'All';
   const list=items.filter(a=>f==='All'||a.k===f);
-  const k=lbKey(list.map(a=>({html:()=>a.img&&blob(a.img)?full(a.img,a.t):artBox(a),t:a.t,s:join(a.med,a.size,a.y),d:a.desc})));
+  const k=lbKey(list.map(a=>({html:()=>a.img&&blob(a.img)?full(a.img,a.t):artBox(a),pics:picsOf(a,()=>artBox(a,'1/1')),t:a.t,s:join(a.med,a.size,a.y),d:a.desc})));
   const chips=cats.length>1?`<div class="chips" role="group" aria-label="Filter">${['All',...cats].map(c=>`<button data-filt="${esc(s.id)}" data-c="${esc(c)}" aria-pressed="${c===f}">${c==='All'?'All work':esc(c)}</button>`).join('')}</div>`:'';
-  return secHead(s,chips)+(list.length?`<div class="grid">${list.map((a,i)=>tile(k,i,artBox(a),a.t,join(a.med,a.y))).join('')}</div>`:'<p class="none">New work coming soon.</p>');
+  return secHead(s,chips)+(list.length?`<div class="grid">${list.map((a,i)=>tile(k,i,artBox(a),a.t,join(a.med,a.y),'',moreBadge(a))).join('')}</div>`:'<p class="none">New work coming soon.</p>');
 }
 function mediaHtml(s){
   const V=s.videos||[],A=s.audio||[],I=s.installs||[];let h=secHead(s);
   if(V.length){const k=lbKey(V.map(v=>({html:()=>v.video&&blob(v.video)?`<video controls playsinline preload="metadata" src="${esc(blob(v.video))}"${v.img&&blob(v.img)?` poster="${esc(blob(v.img))}"`:''}></video>`:embedUrl(v.link)?`<div class="embed"><iframe src="${esc(embedUrl(v.link).src)}" title="${esc(v.t)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`:vidBox(v),t:v.t,s:join(v.f,v.d,v.y),d:v.x,links:https(v.link)&&!embedUrl(v.link)&&!(v.video&&blob(v.video))?[['Watch online ↗',https(v.link)]]:[],n:!(v.video&&blob(v.video))&&!https(v.link)?'Video coming soon.':''})));
     h+=`<h3 class="sub">Video</h3><div class="vgrid">${V.map((v,i)=>tile(k,i,vidBox(v),v.t,join(v.f,v.d,v.y),'play')).join('')}</div>`}
-  if(A.length){const k=lbKey(A.map(a=>({html:()=>`<div class="box" style="aspect-ratio:3/1">${SV('0 0 360 36',wave(a.t),'Waveform of '+a.t)}</div>`,t:a.t,s:join(a.f,a.d,a.y),links:https(a.link)?[['Listen ↗',https(a.link)]]:[],n:https(a.link)?'':'Recording coming soon.'})));
-    h+=`<h3 class="sub">Sound</h3><div class="tracks">${A.map((a,i)=>`<div class="track"><button data-lb="${k}" data-i="${i}" aria-label="Listen to ${esc(a.t)}"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#121011"/></svg></button><div><b>${esc(a.t)}</b><span>${esc(join(a.f,a.y))}</span></div><div class="wave">${SV('0 0 360 36',wave(a.t),'')}</div><span class="dur">${esc(a.d)}</span></div>`).join('')}</div>`}
+  if(A.length){AUD[s.id]=A;
+    h+=`<h3 class="sub">Sound</h3><div class="tracks">${A.map((a,i)=>{const can=(a.file&&blob(a.file))||embedUrl(a.link),out=!can&&https(a.link);
+      return `<div class="trackw"><div class="track"><button ${can?`data-play="${esc(s.id)}:${i}" aria-expanded="false"`:out?`data-out="${esc(https(a.link))}"`:'disabled'} aria-label="${can?'Play':out?'Listen to':'Coming soon:'} ${esc(plain(a.t))}">${PLAY}</button><div><b>${fmt(a.t)}</b><span>${fmt(join(a.f,a.y))}${!can&&!out?' · coming soon':''}</span></div><div class="wave">${SV('0 0 360 36',wave(a.t),'')}</div><span class="dur">${esc(a.d)}</span></div><div class="tplayer" hidden></div></div>`}).join('')}</div>`}
   if(I.length){h+=`<h3 class="sub">Installation stills</h3>`+I.map(ins=>{const ims=ins.images||[];const k=lbKey(ims.map((im,i)=>({html:()=>im.img&&blob(im.img)?full(im.img,im.cap||ins.t):stillBox(ins,im,i),t:ins.t,s:join(im.cap,ins.w)})));
-    return `<div class="inst"><h3>${esc(ins.t)}</h3>${ins.w?`<p>${esc(ins.w)}</p>`:''}<div class="grid">${ims.map((im,i)=>tile(k,i,stillBox(ins,im,i),'',im.cap)).join('')}</div></div>`}).join('')}
+    return `<div class="inst"><h3>${fmt(ins.t)}</h3>${ins.w?`<p>${fmt(ins.w)}</p>`:''}<div class="grid">${ims.map((im,i)=>tile(k,i,stillBox(ins,im,i),'',im.cap)).join('')}</div></div>`}).join('')}
   if(!V.length&&!A.length&&!I.length)h+='<p class="none">New work coming soon.</p>';
   return h;
 }
@@ -270,34 +285,55 @@ function showHtml(id){
     showSec=s.id;const p=S[i],nx=S[(i+1)%S.length],pv=S[(i-1+S.length)%S.length],ims=p.images||[];
     const k=lbKey(ims.map(im=>({html:()=>im.img&&blob(im.img)?full(im.img,im.cap||p.t):showBox(p,im),t:p.t,s:join(im.cap,p.v,p.y)})));
     const cr=[['Company',p.v],['Year',p.y],['Role',p.role],['Director',p.dir],['Lighting',p.light]].filter(x=>x[1]);
-    return `<div class="wrap"><a class="back" href="#${esc(s.id)}">← All shows</a><h2 style="margin-top:6px">${esc(p.t)}</h2>
-    ${cr.length?`<dl class="credits">${cr.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:''}
-    ${paras(p.c).map(x=>`<p class="lede" style="color:var(--ink)">${esc(x)}</p>`).join('')}
-    <div class="gal">${ims.map((im,j)=>`<figure>${tile(k,j,showBox(p,im),'','')}${im.cap?`<figcaption>${esc(im.cap)}</figcaption>`:''}</figure>`).join('')}</div>
-    ${S.length>1?`<div class="shownav"><a class="btn ghost" href="#show-${esc(pv.id)}">← ${esc(pv.t)}</a><a class="btn ghost" href="#show-${esc(nx.id)}">${esc(nx.t)} →</a></div>`:''}</div>`}
+    return `<div class="wrap"><a class="back" href="#${esc(s.id)}">← All shows</a><h2 style="margin-top:6px">${fmt(p.t)}</h2>
+    ${cr.length?`<dl class="credits">${cr.map(([a,b])=>`<div><dt>${a}</dt><dd>${fmt(b)}</dd></div>`).join('')}</dl>`:''}
+    ${paras(p.c).map(x=>`<p class="lede" style="color:var(--ink)">${fmt(x)}</p>`).join('')}
+    <div class="gal">${ims.map((im,j)=>`<figure>${tile(k,j,showBox(p,im),'','')}${im.cap?`<figcaption>${fmt(im.cap)}</figcaption>`:''}</figure>`).join('')}</div>
+    ${S.length>1?`<div class="shownav"><a class="btn ghost" href="#show-${esc(pv.id)}">← ${esc(plain(pv.t))}</a><a class="btn ghost" href="#show-${esc(nx.id)}">${esc(plain(nx.t))} →</a></div>`:''}</div>`}
   return '';
 }
 function aboutHtml(s){
   const contact=vis().find(x=>x.type==='contact');
   return `<div class="about">${box(s.portrait,()=>SV('0 0 400 500',portraitInner,'Portrait placeholder'),'4/5','Portrait of '+C.site.name)}<div>
-  <h2>${esc(s.title)}</h2>${s.statement?`<p class="statement">${esc(s.statement)}</p>`:''}${paras(s.bio).map(x=>`<p>${esc(x)}</p>`).join('')}
-  ${(s.facts||[]).length?`<div class="facts">${s.facts.map(f=>`<div>${f.title?`<h3>${esc(f.title)}</h3>`:''}<ul>${lines(f.lines).map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}
+  <h2>${fmt(s.title)}</h2>${s.statement?`<p class="statement">${fmt(s.statement)}</p>`:''}${paras(s.bio).map(x=>`<p>${fmt(x)}</p>`).join('')}
+  ${(s.facts||[]).length?`<div class="facts">${s.facts.map(f=>`<div>${f.title?`<h3>${fmt(f.title)}</h3>`:''}<ul>${lines(f.lines).map(l=>`<li>${fmt(l)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}
   ${contact?`<a class="btn ghost" href="#${esc(contact.id)}">Request full CV</a>`:''}</div></div>`;
 }
+/* Where contact-form messages go (an email address, or FormSubmit's private alias for it). */
+const formTo=()=>String(C.site.formTo||C.site.email||'').trim();
 function contactHtml(s){
   const S=C.site;
-  return `<div class="contact"><div><h2>${esc(s.title)}</h2>${paras(s.intro).map(x=>`<p>${esc(x)}</p>`).join('')}
+  return `<div class="contact"><div><h2>${fmt(s.title)}</h2>${paras(s.intro).map(x=>`<p>${fmt(x)}</p>`).join('')}
   <p>${S.email?`Email: <span style="color:var(--ink)">${esc(S.email)}</span><br>`:''}${esc(S.location)}</p></div>
   <div><form class="cform" novalidate>
     <div class="two"><label>Your name<input name="n" autocomplete="name"></label><label>Your email<input name="e" type="email" autocomplete="email"></label></div>
     <label>Inquiry type<select name="t">${lines(s.types).concat(lines(s.types).length?[]:['General']).map(t=>`<option>${esc(t)}</option>`).join('')}</select></label>
-    <label>Message<textarea name="m"></textarea></label><p class="err" role="alert"></p>
-    <div><button class="btn" type="submit">Write my email</button></div></form>
-  <div class="ready" hidden><h3>Your email is ready</h3><p style="margin:0">Open it in your email app to send, or copy it and paste it into any email to <span style="color:var(--ink)">${esc(S.email)}</span>.</p>
+    <label>Message<textarea name="m"></textarea></label>
+    <label class="hp" aria-hidden="true">Leave this empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
+    <p class="err" role="alert"></p>
+    <div><button class="btn" type="submit">Send message</button></div></form>
+  <div class="ready sent" hidden role="status"><h3>Thank you, your message is on its way</h3><p style="margin:0">I'll reply to the email address you gave.</p><div><button class="btn ghost" data-editmsg type="button">Send another</button></div></div>
+  <div class="ready" hidden><h3>Your message couldn't be sent automatically</h3><p style="margin:0">Please send it by email instead: open it in your email app, or copy it and paste it into an email to <span style="color:var(--ink)">${esc(formTo())}</span>.</p>
     <div class="cta"><a class="btn mailto" href="#">Open in email app</a><button class="btn ghost" data-copy type="button">Copy message</button><button class="btn ghost" data-editmsg type="button">Edit</button></div><p class="note copied" role="status" style="margin:0"></p></div></div></div>`;
 }
-function galleryHtml(s){const I=s.items||[];const k=lbKey(I.map(g=>({html:()=>g.img&&blob(g.img)?full(g.img,g.t):galBox(g),t:g.t,s:'',d:g.cap})));
-  return secHead(s)+(I.length?`<div class="grid">${I.map((g,i)=>tile(k,i,galBox(g),g.t,'')).join('')}</div>`:'<p class="none">Coming soon.</p>')}
+function galleryHtml(s){const I=s.items||[];const k=lbKey(I.map(g=>({html:()=>g.img&&blob(g.img)?full(g.img,g.t):galBox(g),pics:picsOf(g,()=>galBox(g,'1/1')),t:g.t,s:'',d:g.cap})));
+  return secHead(s)+(I.length?`<div class="grid">${I.map((g,i)=>tile(k,i,galBox(g),g.t,'','',moreBadge(g))).join('')}</div>`:'<p class="none">Coming soon.</p>')}
+/* An item's main photo plus its "More photos", for the lightbox thumbnails. */
+function picsOf(it,fb){const extra=(it.more||[]).filter(m=>m.img&&blob(m.img));if(!extra.length)return null;
+  const main={html:()=>it.img&&blob(it.img)?full(it.img,it.t):fb(),thumb:()=>it.img&&blob(it.img)?`<img src="${esc(blob(it.img))}" alt="">`:fb()};
+  return [main,...extra.map(m=>({html:()=>`${full(m.img,m.cap||it.t)}${m.cap?`<p class="note" style="text-align:center;margin:8px 0 0">${fmt(m.cap)}</p>`:''}`,thumb:()=>`<img src="${esc(blob(m.img))}" alt="">`}))]}
+const moreBadge=it=>{const n=(it.more||[]).filter(m=>m.img&&blob(m.img)).length;return n?`<span class="badge" aria-label="${n+1} photos">+${n}</span>`:''};
+const AUD={},PLAY='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>',STOP='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>';
+/* Open a track's player under its row: an uploaded file plays in the browser's own player; Drive and SoundCloud play in their embedded player. */
+function toggleTrack(btn){
+  const w=btn.closest('.trackw'),pl=w.querySelector('.tplayer'),open=!pl.hidden;
+  document.querySelectorAll('.tplayer:not([hidden])').forEach(x=>{x.innerHTML='';x.hidden=true;const b=x.closest('.trackw').querySelector('[data-play]');b.innerHTML=PLAY;b.setAttribute('aria-expanded','false')});
+  if(open)return;
+  const [sid,i]=btn.dataset.play.split(':'),a=(AUD[sid]||[])[+i];if(!a)return;const e=embedUrl(a.link);
+  pl.innerHTML=a.file&&blob(a.file)?`<audio controls autoplay preload="auto" src="${esc(blob(a.file))}"></audio>`
+    :`<iframe src="${esc(e.src)}" title="${esc(plain(a.t))}" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" style="height:${e.kind==='SoundCloud'?166:e.kind==='Google Drive'?110:200}px"></iframe>`;
+  pl.hidden=false;btn.innerHTML=STOP;btn.setAttribute('aria-expanded','true');btn.setAttribute('aria-label','Stop '+plain(a.t));
+}
 const RENDER={art:artHtml,media:mediaHtml,scenic:scenicHtml,about:aboutHtml,contact:contactHtml,gallery:galleryHtml};
 
 function renderSite(){
@@ -320,7 +356,7 @@ function showView(h){
   const key=v==='show'?showSec:v;
   $('site').querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const sec=C.sections.find(s=>s.id===key);
-  document.title=v==='home'?C.site.name:`${v==='show'?$('showView').querySelector('h2').textContent:sec?sec.title:''} · ${C.site.name}`;
+  document.title=v==='home'?C.site.name:`${v==='show'?$('showView').querySelector('h2').textContent:sec?plain(sec.title):''} · ${C.site.name}`;
   $('banner').hidden=!(dirty&&access==='editor');
   document.body.classList.toggle('home',v==='home');heroHeader();
 }
@@ -339,22 +375,25 @@ const lb=document.createElement('dialog');lb.setAttribute('aria-labelledby','lbT
 lb.innerHTML=`<div class="lb"><div class="lbimg" id="lbImg"></div><div class="lbbar"><div><h3 id="lbT"></h3><p id="lbS"></p><p id="lbD" style="color:var(--ink);max-width:66ch"></p><p id="lbN" class="note"></p><div class="cta" id="lbL" style="margin-top:8px"></div></div>
 <div style="display:flex;gap:8px"><button class="rb" id="lbP" aria-label="Previous">←</button><button class="rb" id="lbX" aria-label="Next">→</button><button class="rb" id="lbC" aria-label="Close">×</button></div></div></div>`;
 let L=[],li=0;
-function showLB(){const it=L[li];$('lbImg').innerHTML=it.html();$('lbT').textContent=it.t||'';$('lbS').textContent=it.s||'';$('lbD').textContent=it.d||'';$('lbN').textContent=it.n||'';
+let pi=0;
+function lbPics(){const it=L[li];if(!(it.pics&&it.pics.length>1))return '';return `<div class="thumbs">${it.pics.map((x,j)=>`<button type="button" data-pi="${j}" aria-label="Photo ${j+1} of ${it.pics.length}"${j===pi?' aria-current="true"':''}>${x.thumb()}</button>`).join('')}</div>`}
+function showLB(){const it=L[li];$('lbImg').innerHTML=(it.pics&&it.pics.length>1?it.pics[Math.min(pi,it.pics.length-1)].html():it.html())+lbPics();
+  $('lbT').innerHTML=fmt(it.t||'');$('lbS').innerHTML=fmt(it.s||'');$('lbD').innerHTML=fmt(it.d||'');$('lbN').textContent=it.n||'';
   $('lbL').innerHTML=(it.links||[]).map(([a,u])=>`<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join('');$('lbP').hidden=$('lbX').hidden=L.length<2}
-function openLB(list,i){if(!list||!list[i])return;L=list;li=i;showLB();if(!lb.open){lb.showModal?lb.showModal():lb.setAttribute('open','')}}
+function openLB(list,i){if(!list||!list[i])return;L=list;li=i;pi=0;showLB();if(!lb.open){lb.showModal?lb.showModal():lb.setAttribute('open','')}}
 
 /* ---------- editor: what can be edited ---------- */
 const TYPES={art:'2D & 3D art',media:'Video & sound',scenic:'Scenic design',about:'About',contact:'Contact',gallery:'Gallery'};
-const SITE_F=[['name','Artist name'],['logo','Logo text','text','Short monogram at the top left. Leave empty to use your initials.'],['theme','Look','select',['Light','Dark']],['heroLabel','Line above your name on the cover','text','For example “Art by”. Leave empty for none.'],['tagline','Short description','area','Shown by search engines and when the site link is shared. Not shown on the page.'],['email','Email for inquiries','text','Contact-form messages are addressed here.'],['location','Location line'],['heroImg','Homepage cover photo','image','Fills the screen at the top of the homepage. A wide, landscape photo works best.'],['footer','Footer note'],['social','Social links','area','One per line, for example: Instagram | https://instagram.com/yourname']];
+const SITE_F=[['name','Artist name'],['logo','Logo text','text','Short monogram at the top left. Leave empty to use your initials.'],['theme','Look','select',['Light','Dark']],['heroLabel','Line above your name on the cover','text','For example “Art by”. Leave empty for none.'],['tagline','Short description','area','Shown by search engines and when the site link is shared. Not shown on the page.'],['email','Email shown on the contact page','text','Leave empty to show no address.'],['formTo','Contact form sends to','text','Messages from the contact form are emailed here. The first message triggers an activation email from FormSubmit: click its link once.'],['location','Location line'],['heroImg','Homepage cover photo','image','Fills the screen at the top of the homepage. A wide, landscape photo works best.'],['footer','Footer note'],['social','Social links','area','One per line, for example: Instagram | https://instagram.com/yourname']];
 const COMMON_F=[['nav','Menu label'],['title','Page heading'],['intro','Introduction','area'],['card','Homepage card text','text','Short line under this section\'s card on the homepage.']];
 const LISTS={
- art:{label:'Artworks',one:'artwork',f:[['t','Title'],['k','Category','select',['2D','3D']],['med','Medium'],['size','Dimensions'],['y','Year'],['desc','Description','area'],['img','Image','image']],blank:()=>({id:uid(),t:'',k:'2D',med:'',size:'',y:'',desc:'',img:''})},
+ art:{label:'Artworks',one:'artwork',f:[['t','Title'],['k','Category','select',['2D','3D']],['med','Medium'],['size','Dimensions'],['y','Year'],['desc','Description','area'],['img','Main photo','image','Pick several files at once: the first becomes the main photo, the rest go to More photos.'],['more','More photos','images','Extra views and details. Visitors see them when they open this piece.']],blank:()=>({id:uid(),t:'',k:'2D',med:'',size:'',y:'',desc:'',img:'',more:[]})},
  videos:{label:'Videos',one:'video',f:[['t','Title'],['f','Format'],['d','Duration'],['y','Year'],['x','Description','area'],['img','Poster image','image'],['video','Video file','video','MP4 or WebM, up to 50 MB. For longer films, use a video link below instead.'],['link','Or a video link: Google Drive, YouTube or Vimeo','url','Plays right on the site. For Google Drive, set the file\'s sharing to "Anyone with the link".']],blank:()=>({id:uid(),t:'',f:'',d:'',y:'',x:'',img:'',video:'',link:''})},
- audio:{label:'Sound works',one:'sound work',f:[['t','Title'],['f','Format'],['d','Duration'],['y','Year'],['link','Link to listen','url','SoundCloud, Bandcamp or another page. Opens in a new tab.']],blank:()=>({id:uid(),t:'',f:'',d:'',y:'',link:''})},
+ audio:{label:'Sound works',one:'sound work',f:[['t','Title'],['f','Format'],['d','Duration'],['y','Year'],['file','Audio file','audio','MP3, M4A, WAV or OGG, up to 50 MB. Plays right on the site.'],['link','Or a link: Google Drive or SoundCloud','url','Plays right on the site. For Google Drive, set the file\'s sharing to "Anyone with the link".']],blank:()=>({id:uid(),t:'',f:'',d:'',y:'',file:'',link:''})},
  installs:{label:'Installations',one:'installation',f:[['t','Title'],['w','Venue and year'],['images','Stills','images']],blank:()=>({id:uid(),t:'',w:'',images:[]})},
  shows:{label:'Shows',one:'show',f:[['t','Show title'],['v','Company or venue'],['y','Year'],['role','Your role'],['dir','Director'],['light','Lighting designer'],['c','About the design','area'],['images','Photos','images','Sketches, models and production photos, with a caption for each.']],blank:()=>({id:uid(),t:'',v:'',y:'',role:'Scenic designer',dir:'',light:'',c:'',images:[]})},
  facts:{label:'Lists',one:'list',f:[['title','Heading'],['lines','Items','area','One per line.']],blank:()=>({id:uid(),title:'',lines:''})},
- gallery:{label:'Items',one:'item',f:[['t','Title'],['cap','Caption','area'],['img','Image','image']],blank:()=>({id:uid(),t:'',cap:'',img:''})}
+ gallery:{label:'Items',one:'item',f:[['t','Title'],['cap','Caption','area'],['img','Main photo','image','Pick several files at once: the first becomes the main photo, the rest go to More photos.'],['more','More photos','images','Extra views and details.']],blank:()=>({id:uid(),t:'',cap:'',img:'',more:[]})}
 };
 const SEC_LISTS={art:[['items','art']],media:[['videos','videos'],['audio','audio'],['installs','installs']],scenic:[['shows','shows']],about:[['facts','facts']],gallery:[['items','gallery']]};
 const SEC_F={about:[['statement','Statement','area'],['bio','Bio','area','Leave a blank line between paragraphs.'],['portrait','Portrait','image']],contact:[['types','Inquiry types','area','One per line. Visitors choose one in the form.']]};
@@ -364,19 +403,32 @@ const seg=p=>p.split('.').map(x=>/^\d+$/.test(x)?+x:x);
 const get=p=>seg(p).reduce((o,k)=>o==null?o:o[k],C);
 function set(p,v){const s=seg(p),last=s.pop();const o=s.reduce((o,k)=>o[k],C);o[last]=v}
 
-const urlNote=v=>!v?'':!https(v)?'Links need to start with https://':embedUrl(v)?`✓ ${embedUrl(v).kind} video: plays on the site.`:'Not a Google Drive, YouTube or Vimeo video link, so it opens in a new tab.';
+const urlNote=v=>!v?'':!https(v)?'Links need to start with https://':embedUrl(v)?`✓ ${embedUrl(v).kind} link: plays on the site.`:'This link isn\'t one the site can play itself, so it opens in a new tab.';
+/* Fields whose text can be bold, italic or underlined on the site. */
+const FMTK=new Set(['t','title','med','size','w','v','role','dir','light','f','statement','intro','x','c','cap','desc','bio','lines','footer']);
+const FMTBAR=`<span class="fmtbar" title="Select text, then click B, I or U"><button type="button" data-fmt="**" aria-label="Bold"><b>B</b></button><button type="button" data-fmt="*" aria-label="Italic"><i>I</i></button><button type="button" data-fmt="__" aria-label="Underline"><u>U</u></button></span>`;
+function fmtWrap(el,m){
+  let a=el.selectionStart,b=el.selectionEnd;const v=el.value;
+  while(a<b&&/\s/.test(v[a]))a++;while(b>a&&/\s/.test(v[b-1]))b--;
+  const before=v.slice(a-m.length,a),after=v.slice(b,b+m.length);
+  const wrapped=before===m&&after===m&&!(m==='*'&&(v[a-2]==='*'||v[b+1]==='*'));
+  if(wrapped){el.value=v.slice(0,a-m.length)+v.slice(a,b)+v.slice(b+m.length);el.setSelectionRange(a-m.length,b-m.length)}
+  else{el.value=v.slice(0,a)+m+v.slice(a,b)+m+v.slice(b);el.setSelectionRange(a+m.length,b+m.length)}
+  el.focus();el.dispatchEvent(new Event('input',{bubbles:true}));
+}
 function fld(base,[k,label,type,extra]){
-  const p=base+'.'+k,v=get(p),help=typeof extra==='string'?`<span class="help">${esc(extra)}</span>`:'';
-  if(type==='area')return `<label>${esc(label)}<textarea data-p="${p}">${esc(v)}</textarea>${help}</label>`;
+  const p=base+'.'+k,v=get(p),help=typeof extra==='string'?`<span class="help">${esc(extra)}</span>`:'',bar=FMTK.has(k)?FMTBAR:'';
+  if(type==='area')return `<label><span>${esc(label)}${bar}</span><textarea data-p="${p}">${esc(v)}</textarea>${help}</label>`;
   if(type==='select')return `<label>${esc(label)}<select data-p="${p}">${extra.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
   if(type==='url')return `<label>${esc(label)}<input type="url" inputmode="url" placeholder="https://" data-p="${p}" value="${esc(v)}">${help}<span class="help urlnote">${urlNote(v)}</span></label>`;
-  if(type==='image'||type==='video')return `<div class="fimg"><span style="font-size:14px">${esc(label)}</span><div class="frow">${v?(type==='image'&&blob(v)?`<img src="${esc(blob(v))}" alt="">`:`<div class="noimg">${type==='image'?'Uploaded':'Video added'}</div>`):`<div class="noimg">None</div>`}
-    <div class="cta"><button class="btn ghost" data-act="up" data-p="${p}" data-kind="${type}">${v?'Replace':'Upload'}</button>${v?`<button class="btn ghost" data-act="clear" data-p="${p}">Remove</button>`:''}</div></div>${help}</div>`;
+  if(type==='image'||type==='video'||type==='audio'){const more=type==='image'&&get(base+'.more')!==undefined?base+'.more':'';
+    return `<div class="fimg"><span style="font-size:14px">${esc(label)}</span><div class="frow">${v?(type==='image'&&blob(v)?`<img src="${esc(blob(v))}" alt="">`:`<div class="noimg">${type==='image'?'Uploaded':type==='video'?'Video added':'Audio added'}</div>`):`<div class="noimg">None</div>`}
+    <div class="cta"><button class="btn ghost" data-act="up" data-p="${p}" data-kind="${type}"${more?` data-more="${more}"`:''}>${v?'Replace':'Upload'}</button>${v?`<button class="btn ghost" data-act="clear" data-p="${p}">Remove</button>`:''}</div></div>${help}</div>`}
   if(type==='images'){const arr=v||[];return `<div><div class="lhead"><span style="font-size:14px">${esc(label)}</span><button class="btn ghost" data-act="up" data-p="${p}" data-kind="images">+ Upload photos</button></div>${help}
     <div class="ims" style="margin-top:8px">${arr.map((im,j)=>`<div class="im"><div class="t">${im.img?(blob(im.img)?`<img src="${esc(blob(im.img))}" alt="">`:'<span>Uploaded</span>'):'<span>Drawing (no photo yet)</span>'}</div>
-    <input aria-label="Caption" placeholder="Caption" data-p="${p}.${j}.cap" value="${esc(im.cap)}">
+    <label style="gap:4px"><span class="help">Caption${FMTBAR}</span><input aria-label="Caption" placeholder="Caption" data-p="${p}.${j}.cap" value="${esc(im.cap)}"></label>
     <div class="ia"><button class="ib" data-act="move" data-p="${p}" data-j="${j}" data-d="-1" aria-label="Move earlier">←</button><button class="ib" data-act="move" data-p="${p}" data-j="${j}" data-d="1" aria-label="Move later">→</button>${im.img?'':`<button class="ib" data-act="up" data-p="${p}.${j}.img" data-kind="image" aria-label="Add photo">Add photo</button>`}${delBtn(p,j)}</div></div>`).join('')}</div>${arr.length?'':'<p class="help">No photos yet.</p>'}</div>`}
-  return `<label>${esc(label)}<input data-p="${p}" value="${esc(v)}">${help}</label>`;
+  return `<label><span>${esc(label)}${bar}</span><input data-p="${p}" value="${esc(v)}">${help}</label>`;
 }
 const delBtn=(p,j)=>{const a=armed===p+'.'+j;return `<button class="ib${a?' warn':''}" data-act="del" data-p="${p}" data-j="${j}" aria-label="Remove">${a?'Remove?':'×'}</button>`};
 function listEd(base,[key,spec]){
@@ -550,19 +602,26 @@ function signInHtml(){
 function signOut(){TOKEN='';access='viewer';MSG='Signed out.';MODE='password';try{localStorage.removeItem(TKEY);sessionStorage.removeItem(TKEY)}catch(_){}renderSite();route(false)}
 
 const slug=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/[\s_]+/g,'-').replace(/-+/g,'-').slice(0,40)||'file';
-const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4','video/webm':'webm'};
-function upload(p,kind){
-  if(busy)return;
-  const inp=document.createElement('input');inp.type='file';inp.accept=kind==='video'?'video/mp4,video/webm':'image/jpeg,image/png,image/webp,image/gif';inp.multiple=kind==='images';
+const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','video/mp4':'mp4','video/webm':'webm',
+  'audio/mpeg':'mp3','audio/mp3':'mp3','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/aac':'aac','audio/wav':'wav','audio/x-wav':'wav','audio/wave':'wav','audio/ogg':'ogg'};
+const KIND={video:{accept:'video/mp4,video/webm',mb:50,types:'MP4 or WebM',big:'Use a Vimeo or YouTube link for long films.',re:/^video\//},
+  audio:{accept:'audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/wav,audio/x-wav,audio/ogg,.mp3,.m4a,.wav,.ogg',mb:50,types:'MP3, M4A, WAV or OGG',big:'Use a Google Drive or SoundCloud link for long recordings.',re:/^audio\//},
+  image:{accept:'image/jpeg,image/png,image/webp,image/gif',mb:20,types:'JPEG, PNG, WebP or GIF',big:'Export a smaller copy and try again.',re:/^image\//}};
+const extOf=f=>EXT[f.type]||((f.name.match(/\.(mp3|m4a|wav|ogg|aac)$/i)||[])[1]||'').toLowerCase();
+function upload(p,kind,more){
+  if(busy)return;const K=KIND[kind==='images'?'image':kind];
+  const inp=document.createElement('input');inp.type='file';inp.accept=K.accept;inp.multiple=kind==='images'||!!more;
   inp.onchange=async()=>{const files=[...inp.files];if(!files.length)return;let done=0;
-    for(let n=0;n<files.length;n++){const f=files[n],max=(kind==='video'?50:20)*1048576,ext=EXT[f.type];
-      if(!ext){MSG=`${f.name} isn't a supported file. Use ${kind==='video'?'MP4 or WebM':'JPEG, PNG, WebP or GIF'}.`;continue}
-      if(f.size>max){MSG=`${f.name} is over ${kind==='video'?'50':'20'} MB. ${kind==='video'?'Use a Vimeo or YouTube link for long films.':'Export a smaller copy and try again.'}`;continue}
+    for(let n=0;n<files.length;n++){const f=files[n],max=K.mb*1048576,ext=extOf(f);
+      if(!ext||(f.type&&!K.re.test(f.type)&&!(kind==='audio'&&/\.(mp3|m4a|wav|ogg|aac)$/i.test(f.name)))){MSG=`${f.name} isn't a supported file. Use ${K.types}.`;continue}
+      if(f.size>max){MSG=`${f.name} is over ${K.mb} MB. ${K.big}`;continue}
       MSG=`Uploading ${files.length>1?`${n+1} of ${files.length}`:f.name}…`;renderAdmin();
-      try{const path=`${kind==='video'?'media':'images'}/${slug(f.name.replace(/\.[^.]+$/,''))}-${uid().slice(0,5)}.${ext}`;
+      try{const path=`${kind==='video'||kind==='audio'?'media':'images'}/${slug(f.name.replace(/\.[^.]+$/,''))}-${uid().slice(0,5)}.${ext}`;
         const b=await post('/git/blobs',{content:await fileB64(f),encoding:'base64'});
         PENDING.push({path,sha:b.sha});PREV[path]=URL.createObjectURL(f);
-        if(kind==='images'){const arr=get(p)||[];arr.push({img:path,cap:''});set(p,arr)}else set(p,path);done++;
+        if(kind==='images'){const arr=get(p)||[];arr.push({img:path,cap:''});set(p,arr)}
+        else if(more&&done>0){const arr=get(more)||[];arr.push({img:path,cap:''});set(more,arr)}
+        else set(p,path);done++;
       }catch(e){MSG=e.status===401?'Your sign-in has expired. Sign out, then sign in with a new token.':e.status===403||e.status===404?'This token can\'t save files. Give it Contents: Read and write permission.':`${f.name} didn't upload. Try again.`;touch(true);return}}
     if(done)MSG=`${done>1?done+' files':'File'} ready. ${done>1?'They go':'It goes'} live when you publish.`;touch(true)};
   inp.click();
@@ -601,7 +660,8 @@ function watchDeploy(sha){
 /* ---------- events ---------- */
 $('root').innerHTML='<div id="site"></div><div id="admin" hidden></div>';
 document.body.appendChild(lb);
-$('lbP').onclick=()=>{li=(li-1+L.length)%L.length;showLB()};$('lbX').onclick=()=>{li=(li+1)%L.length;showLB()};$('lbC').onclick=()=>lb.close();
+$('lbP').onclick=()=>{li=(li-1+L.length)%L.length;pi=0;showLB()};$('lbX').onclick=()=>{li=(li+1)%L.length;pi=0;showLB()};
+lb.addEventListener('click',e=>{const b=e.target.closest('[data-pi]');if(b){pi=+b.dataset.pi;showLB()}});$('lbC').onclick=()=>lb.close();
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('lbX').click();if(e.key==='ArrowLeft')$('lbP').click()});
 lb.addEventListener('close',()=>{$('lbImg').innerHTML=''});
@@ -610,7 +670,11 @@ document.addEventListener('click',e=>{
   const sh=e.target.closest('[data-show]');if(sh){const i=sh.parentNode.querySelector('input');const show=i.type==='password';i.type=show?'text':'password';sh.textContent=show?'Hide':'Show';return}
   const mb=e.target.closest('[data-mode]');if(mb&&mb.closest('#admin')){MODE=mb.dataset.mode;MSG='';renderAdmin();return}
   const mn=e.target.closest('[data-menu]');if(mn){const h=mn.closest('header'),o=!h.classList.contains('open');h.classList.toggle('open',o);mn.setAttribute('aria-expanded',o);mn.textContent=o?'Close':'Menu';return}
+  if(e.target.closest('[data-editmsg]')&&e.target.closest('.contact')){const c=e.target.closest('.contact');c.querySelectorAll('.ready').forEach(r=>r.hidden=true);const f=c.querySelector('form');f.hidden=false;if(e.target.closest('.sent'))f.reset();return}
   if(e.target.closest('nav a')){const h=e.target.closest('header');if(h)h.classList.remove('open')}
+  const fb=e.target.closest('[data-fmt]');if(fb){const el=fb.closest('label')&&fb.closest('label').querySelector('[data-p]');if(el)fmtWrap(el,fb.dataset.fmt);return}
+  const pb=e.target.closest('[data-play]');if(pb){toggleTrack(pb);return}
+  const ob=e.target.closest('[data-out]');if(ob){window.open(ob.dataset.out,'_blank','noopener');return}
   const t=e.target.closest('[data-lb],[data-filt],[data-act],[data-copy],[data-editmsg]');if(!t)return;
   if(t.dataset.lb){openLB(LBS[t.dataset.lb],+t.dataset.i);return}
   if(t.dataset.filt){FILT[t.dataset.filt]=t.dataset.c;renderSite();return}
@@ -626,7 +690,7 @@ document.addEventListener('click',e=>{
   else if(a==='add'){const arr=get(p)||[],it=LISTS[t.dataset.spec].blank();arr.push(it);set(p,arr);OPEN.add(p+'.'+it.id);touch(true)}
   else if(a==='move'){const arr=get(p),n=j+d;if(!arr||n<0||n>=arr.length)return;[arr[j],arr[n]]=[arr[n],arr[j]];touch(true)}
   else if(a==='del'){if(armed!==p+'.'+j){arm(p+'.'+j);return}get(p).splice(j,1);armed='';touch(true)}
-  else if(a==='up')upload(p,t.dataset.kind);
+  else if(a==='up')upload(p,t.dataset.kind,t.dataset.more);
   else if(a==='clear'){set(p,'');touch(true)}
   else if(a==='publish')publish(false);
   else if(a==='force')publish(true);
@@ -643,6 +707,7 @@ document.addEventListener('input',e=>{
   if(el.type==='url'){const n=el.parentNode.querySelector('.urlnote');if(n)n.textContent=urlNote(el.value)}
   touch(el.type==='checkbox');
 });
+document.addEventListener('mousedown',e=>{if(e.target.closest('[data-fmt]'))e.preventDefault()});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details[data-open]')){d.open?OPEN.add(d.dataset.open):OPEN.delete(d.dataset.open)}},true);
 document.addEventListener('submit',e=>{
   const F=e.target;
@@ -652,9 +717,17 @@ document.addEventListener('submit',e=>{
   const f=e.target;if(!f.classList.contains('cform'))return;e.preventDefault();
   const n=f.n.value.trim(),em=f.e.value.trim(),ty=f.t.value,msg=f.m.value.trim();
   if(!n||!/^\S+@\S+\.\S+$/.test(em)||!msg){f.querySelector('.err').textContent='Please add your name, a valid email and a message.';return}
-  f.querySelector('.err').textContent='';const to=C.site.email,subj=`${ty} inquiry from ${n}`,body=`${msg}\n\n${n}\n${em}`;
-  const r=f.parentNode.querySelector('.ready');r.querySelector('.mailto').href=`mailto:${encodeURIComponent(to).replace(/%40/g,'@')}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
-  r.dataset.body=`To: ${to}\nSubject: ${subj}\n\n${body}`;f.hidden=true;r.hidden=false;r.querySelector('.copied').textContent='';
+  f.querySelector('.err').textContent='';const to=formTo(),subj=`${ty} inquiry from ${n} (website)`,body=`${msg}\n\n${n}\n${em}`;
+  const sent=f.parentNode.querySelector('.sent'),r=f.parentNode.querySelector('.ready:not(.sent)'),btn=f.querySelector('[type=submit]');
+  const fallback=()=>{const addr=/@/.test(to)?to:C.site.email||'';r.querySelector('.mailto').href=`mailto:${encodeURIComponent(addr).replace(/%40/g,'@')}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    r.dataset.body=`To: ${addr}\nSubject: ${subj}\n\n${body}`;f.hidden=true;r.hidden=false;r.querySelector('.copied').textContent=''};
+  if(f._honey.value){f.hidden=true;sent.hidden=false;return}
+  if(!to){fallback();return}
+  btn.disabled=true;btn.textContent='Sending…';
+  fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    body:JSON.stringify({name:n,email:em,'Inquiry type':ty,message:msg,_subject:subj,_replyto:em,_template:'table',_honey:''})})
+    .then(r=>r.json().catch(()=>({}))).then(j=>{if(j&&(j.success===true||j.success==='true')){f.hidden=true;sent.hidden=false}else fallback()})
+    .catch(fallback).finally(()=>{btn.disabled=false;btn.textContent='Send message'});
 });
 addEventListener('hashchange',()=>route(true));
 
