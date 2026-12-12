@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Emma Rose McDonnell",
-    "tagline": "Artist and scenic designer. I make paintings, objects, films and sound, and I design the worlds that plays live in on stage.",
+    "tagline": "Emma McDonnell is an interdisciplinary artist and scenic designer pursuing a Studio Art major and Theatre minor at Davidson College. Working across sculpture, drawing, performance, and theatrical design, her practice investigates the relationship between the body, material, and space. Her work considers how physical gestures, vulnerability, and systems of care can be translated into material and spatial forms. In scenic design, she explores how material, movement, and sound shape theatrical environments and audience experience.",
     "email": "hello@emmarosemcdonnell.com",
     "location": "Based in NC, working nationally.",
     "heroImg": "images/moonfish-performance-photo-side-angle-jm70y.jpg",
@@ -26,38 +26,28 @@
       "on": true,
       "nav": "2D&3D",
       "title": "2D & 3D Art",
-      "intro": "Paintings, works on paper and sculpture made in the studio between productions.",
-      "card": "Paintings, drawings, sculpture",
+      "intro": "Paintings, works on paper and sculpture made in the ",
+      "card": "drawings, sculpture",
       "items": [
         {
           "id": "o6vhwud",
           "t": "Anchor Me",
-          "k": "2D",
-          "med": "",
-          "size": "TBD",
+          "k": "3D",
+          "med": "Steel, resistance bands",
+          "size": "23x7x20cm",
           "y": "2026",
           "desc": "",
           "img": "images/emma-mcdonnell-anchor-me2026still-from-p-akfdb.jpg"
         },
         {
           "id": "w9r6mp4",
-          "t": "Yupo Paper",
+          "t": "Resting Series I--IV",
           "k": "2D",
-          "med": "",
-          "size": "TBD",
+          "med": "Yupo paper, violet ochre powder",
+          "size": "four sheets, each 35.56 × 27.94 cm",
           "y": "2026",
           "desc": "",
           "img": "images/emma-mcdonnell-resting-series-2026-yupo--nkzsq.jpg"
-        },
-        {
-          "id": "3hh7eu6",
-          "t": "Strain",
-          "k": "3D",
-          "med": "",
-          "size": "",
-          "y": "2026",
-          "desc": "",
-          "img": "images/emma-mcdonnell-strain-2026nails-pins-res-hoafu.png"
         },
         {
           "id": "ddn0gao",
@@ -68,6 +58,16 @@
           "y": "2026",
           "desc": "",
           "img": "images/emma-mcdonnell-tethered-2026-still-from--cayku.jpg"
+        },
+        {
+          "id": "3hh7eu6",
+          "t": "Strain",
+          "k": "3D",
+          "med": "",
+          "size": "",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-strain-2026nails-pins-res-hoafu.png"
         },
         {
           "id": "5bo27vf",
