@@ -120,16 +120,6 @@
           "img": "images/mcdonnell-emma-slump-2026-compression-so-cqigd.png"
         },
         {
-          "id": "gy0i2sc",
-          "t": "Parch",
-          "k": "3D",
-          "med": "Yupo paper,violet ochre power,walnut ink, epsom salt",
-          "size": "16 × 27cm",
-          "y": "2026",
-          "desc": "",
-          "img": "images/emma-mcdonnellparch-2026yupo-paperviolet-dxpxp.jpg"
-        },
-        {
           "id": "wake8fs",
           "t": "Pooling",
           "k": "2D",
@@ -170,14 +160,34 @@
           "img": "images/mcdonnell-emma-pinched-2026resistance-ba-8kp5s.png"
         },
         {
-          "id": "a5bcxla",
-          "t": "Clench",
-          "k": "3D",
-          "med": "Yupo paper, thermoplastic, violet ochre powder",
-          "size": "21.59 x 23.94 cm",
+          "id": "71iwtau",
+          "t": "Patched and Pieced",
+          "k": "2D",
+          "med": "Yupo paper, violet ochre powder",
+          "size": "7.4 x 12.6 cm",
           "y": "2026",
           "desc": "",
-          "img": "images/mcdonnell-emma-clench-2026yupo-paper-the-z75ue.jpg"
+          "img": "images/emma-mcdonnellpatched-and-pieced-2026-yu-of0su.png"
+        },
+        {
+          "id": "mgqn311",
+          "t": " Pressure in my Chest",
+          "k": "3D",
+          "med": "Yupo paper, violet ochre powder, walnut ink",
+          "size": "7.4 x 12.6 cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-pressure-in-my-chest-2026-dzyvp.jpg"
+        },
+        {
+          "id": "fnr84vv",
+          "t": "Untitled Yupo and Aluminium Study",
+          "k": "3D",
+          "med": "Yupo paper, violet ochre powder, walnut ink, aluminium ",
+          "size": "6.2 x 12.6 cm ",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-untitled-2026-yupo-paper--8z0kc.png"
         },
         {
           "id": "2r2u7px",
@@ -190,6 +200,16 @@
           "img": "images/mcdonnell-emma-splinted-2026yupo-paper-a-o0716.png"
         },
         {
+          "id": "a5bcxla",
+          "t": "Clench",
+          "k": "3D",
+          "med": "Yupo paper, thermoplastic, violet ochre powder",
+          "size": "21.59 x 23.94 cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/mcdonnell-emma-clench-2026yupo-paper-the-z75ue.jpg"
+        },
+        {
           "id": "ln0fotc",
           "t": "Soak",
           "k": "2D",
@@ -200,8 +220,18 @@
           "img": "images/mcdonnell-emma-soak2026-yupo-paper-viole-w2883.jpg"
         },
         {
+          "id": "q41osq8",
+          "t": "Tension Release",
+          "k": "2D",
+          "med": "Yupo paper, compression sock, violet ochre powder",
+          "size": "55.9 × 40.6 cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/mcdonnell-emmatension-release-ii-2026-yu-gjhw5.jpg"
+        },
+        {
           "id": "l1iojms",
-          "t": "Untitled ",
+          "t": "Untitled Yupo Study II",
           "k": "2D",
           "med": "Yupo paper, violet ochre powder",
           "size": "35.56 x 27.94 cm",
@@ -250,24 +280,14 @@
           "img": "images/emma-mcdonnellwe-pooled2026-yupo-papervi-ndt6c.jpg"
         },
         {
-          "id": "fnr84vv",
-          "t": "Untitled",
+          "id": "gy0i2sc",
+          "t": "Parch",
           "k": "3D",
-          "med": "Yupo paper, violet ochre powder, walnut ink, aluminium ",
-          "size": "6.2 x 12.6 cm ",
+          "med": "Yupo paper,violet ochre power,walnut ink, epsom salt",
+          "size": "16 × 27cm",
           "y": "2026",
           "desc": "",
-          "img": "images/emma-mcdonnell-untitled-2026-yupo-paper--8z0kc.png"
-        },
-        {
-          "id": "5bo27vf",
-          "t": "Untitled Study I and II",
-          "k": "2D",
-          "med": "Yupo paper, violet ochre power",
-          "size": "6.35 x 6.35cm",
-          "y": "2026",
-          "desc": "",
-          "img": "images/emma-mcdonnell-untitled-study-i-and-ii-2-rssj7.jpg"
+          "img": "images/emma-mcdonnellparch-2026yupo-paperviolet-dxpxp.jpg"
         },
         {
           "id": "masx6v3",
@@ -278,6 +298,16 @@
           "y": "2026",
           "desc": "",
           "img": "images/emma-mcdonnellspool-2026yupo-paperviolet-1lask.jpg"
+        },
+        {
+          "id": "5bo27vf",
+          "t": "Untitled Yupo Study I",
+          "k": "2D",
+          "med": "Yupo paper, violet ochre power",
+          "size": "6.35 x 6.35cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-untitled-study-i-and-ii-2-rssj7.jpg"
         },
         {
           "id": "o6vhwud",
@@ -300,16 +330,6 @@
           "img": "images/emma-mcdonnell-tethered2026-still-from-p-7h0qu.jpg"
         },
         {
-          "id": "ifbuxu3",
-          "t": "Untitled ",
-          "k": "3D",
-          "med": "Tea, pins, compression sock, sweatshirt",
-          "size": "10 x 2 cm",
-          "y": "2026",
-          "desc": "",
-          "img": "images/emma-mcdonnell-untitled-2026teapins-comp-c0zju.jpg"
-        },
-        {
           "id": "fffgqtl",
           "t": "Coiled II",
           "k": "3D",
@@ -321,7 +341,7 @@
         },
         {
           "id": "dksevvn",
-          "t": "Coiled",
+          "t": "Coiled I",
           "k": "3D",
           "med": "Steel coil, resistance band",
           "size": "2 x 3 cm",
@@ -331,9 +351,9 @@
         },
         {
           "id": "4rxz3s2",
-          "t": "Untitled",
+          "t": "Untitled Resistance Band Study II",
           "k": "2D",
-          "med": "resistance band, spray paint ",
+          "med": "Resistance band, spray paint ",
           "size": "28 x 6.35cm",
           "y": "2026",
           "desc": "",
@@ -341,7 +361,7 @@
         },
         {
           "id": "ii5wdu3",
-          "t": "Untitled",
+          "t": "Untitled Material Study II",
           "k": "3D",
           "med": "Nails, rubber band, compression sock, sweatshirt, exercise mat, treadmill ",
           "size": "12 x 3cm",
@@ -350,8 +370,18 @@
           "img": "images/emma-mcdonnell-untitled-2026nails-rubber-v892h.jpg"
         },
         {
+          "id": "ifbuxu3",
+          "t": "Untitled Material Study I",
+          "k": "3D",
+          "med": "Tea, pins, compression sock, sweatshirt",
+          "size": "10 x 2 cm",
+          "y": "2026",
+          "desc": "",
+          "img": "images/emma-mcdonnell-untitled-2026teapins-comp-c0zju.jpg"
+        },
+        {
           "id": "w3rdmpd",
-          "t": "Untitled ",
+          "t": "Untitled Resistance Band Study I",
           "k": "3D",
           "med": "Resistance bands, spray paint, wood, pins",
           "size": "35 x 10cm",
@@ -361,7 +391,7 @@
         },
         {
           "id": "gba8z2j",
-          "t": "Untitled ",
+          "t": "Untitled Steel Study",
           "k": "3D",
           "med": "Steel, compression sock",
           "size": "30 x 6cm",
