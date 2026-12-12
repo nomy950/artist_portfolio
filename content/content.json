@@ -265,57 +265,6 @@
       "card": "Scenic Design, Scenic Models and Scenic Sketches",
       "shows": [
         {
-          "id": "orchard",
-          "t": "Feeding The Moonfish",
-          "v": "Davidson College Theatre Department, The Barber Theatre ",
-          "y": "2026",
-          "role": "Scenic Designer, Scenic Painter ",
-          "dir": "Abdul Rafae Kamran ",
-          "light": "Gordon Olson ",
-          "c": "\"Feeding The Moonfish\", a play by Barbara Wiechmann, performed at Davidson College's annual Spring One Act Performances. ",
-          "draw": {
-            "m": "trees",
-            "wall": "#16303a",
-            "floor": "#2c2420",
-            "acc": "#8fd3d1",
-            "light": "#e9f6f2"
-          },
-          "images": [
-            {
-              "img": "images/peerless-performance-photo-full-set--br4hw.jpg",
-              "cap": "Scenic Design Photo, Photo Credit: Kian Sarkar "
-            },
-            {
-              "img": "images/moonfish-performance-photo-good-detail-xw1vk.jpg",
-              "cap": "Production Photo, Photo Credit: Kian Sarkar ",
-              "mode": "model"
-            },
-            {
-              "img": "images/moonfish-performance-photo-pylons-used-55w2f.jpg",
-              "cap": "Production Photo, Photo Credit: Kian Sarkar ",
-              "mode": "stage"
-            },
-            {
-              "img": "images/moonfish-performance-photo-side-angle-04rsu.jpg",
-              "cap": "Production Photo, Photo Credit: Kian Sarkar ",
-              "mode": "night"
-            },
-            {
-              "img": "images/moonfish-set-photo-no-lights--bh9vm.jpg",
-              "cap": "Scenic Design Photo "
-            },
-            {
-              "img": "images/moonfish-model-photoshop-rendering--5ctxu.png",
-              "cap": "1/4 Model Photoshop Rendering ",
-              "mode": "sketch"
-            },
-            {
-              "img": "images/moonfish-rendering-vectorworks-4-13-26-ck0ov.jpg",
-              "cap": "Vectorworks Rendering "
-            }
-          ]
-        },
-        {
           "id": "salt",
           "t": "Peerless",
           "v": "Davidson College Theatre Department, The Barber Theatre ",
@@ -369,8 +318,67 @@
               "cap": "Production Photo"
             },
             {
+              "img": "images/img-2481-iqznp.jpg",
+              "cap": "Scenic Painting: Chalk Board Surface Treatment "
+            },
+            {
+              "img": "images/img-2459-lm8x5.jpg",
+              "cap": "Scenic Painting: Chalk Bush Hammered Concrete Surface Treatment "
+            },
+            {
               "img": "images/pdf-rendering-full-color-046bv.jpg",
-              "cap": "Scenic Sketch"
+              "cap": "Conceptual Sketch"
+            }
+          ]
+        },
+        {
+          "id": "orchard",
+          "t": "Feeding The Moonfish",
+          "v": "Davidson College Theatre Department, The Barber Theatre ",
+          "y": "2026",
+          "role": "Scenic Designer, Scenic Painter ",
+          "dir": "Abdul Rafae Kamran ",
+          "light": "Gordon Olson ",
+          "c": "\"Feeding The Moonfish\", a play by Barbara Wiechmann, performed at Davidson College's annual Spring One Act Performances. ",
+          "draw": {
+            "m": "trees",
+            "wall": "#16303a",
+            "floor": "#2c2420",
+            "acc": "#8fd3d1",
+            "light": "#e9f6f2"
+          },
+          "images": [
+            {
+              "img": "images/peerless-performance-photo-full-set--br4hw.jpg",
+              "cap": "Scenic Design Photo, Photo Credit: Kian Sarkar "
+            },
+            {
+              "img": "images/moonfish-performance-photo-good-detail-xw1vk.jpg",
+              "cap": "Production Photo, Photo Credit: Kian Sarkar ",
+              "mode": "model"
+            },
+            {
+              "img": "images/moonfish-performance-photo-pylons-used-55w2f.jpg",
+              "cap": "Production Photo, Photo Credit: Kian Sarkar ",
+              "mode": "stage"
+            },
+            {
+              "img": "images/moonfish-performance-photo-side-angle-04rsu.jpg",
+              "cap": "Production Photo, Photo Credit: Kian Sarkar ",
+              "mode": "night"
+            },
+            {
+              "img": "images/moonfish-set-photo-no-lights--bh9vm.jpg",
+              "cap": "Scenic Design Photo "
+            },
+            {
+              "img": "images/moonfish-model-photoshop-rendering--5ctxu.png",
+              "cap": "1/4 Model Photoshop Rendering ",
+              "mode": "sketch"
+            },
+            {
+              "img": "images/moonfish-rendering-vectorworks-4-13-26-ck0ov.jpg",
+              "cap": "Vectorworks Rendering "
             }
           ]
         }
