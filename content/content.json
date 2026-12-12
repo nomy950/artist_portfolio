@@ -411,13 +411,24 @@
       "card": "Filmed Performance, Sound Works, Installations",
       "videos": [
         {
+          "id": "knjtgxo",
+          "t": "Resting Series ",
+          "f": "Single-channel",
+          "d": "4min 59sec",
+          "y": "2026",
+          "x": "",
+          "img": "images/screenshot-2026-12-12-at-64817-am-7rjet.png",
+          "video": "",
+          "link": "https://drive.google.com/file/d/1wpXRo4uZbG9e7A6slSYrye8MUygKzo9d/view?usp=sharing"
+        },
+        {
           "id": "v1",
           "t": "Endurance Series",
           "f": "Single-channel video",
-          "d": "4:27",
+          "d": "4min 27sec",
           "y": "2026",
           "x": "",
-          "img": "images/endurance-jpg-edglh.png",
+          "img": "images/screenshot-2026-12-12-at-64949-am-mu5cl.png",
           "video": "",
           "link": "https://drive.google.com/file/d/16-5tA8RMkxw77ccxnaSjDEjhC9o1Kt7S/view?usp=drive_link",
           "draw": {
@@ -447,10 +458,21 @@
           }
         },
         {
+          "id": "8n4ydou",
+          "t": "Sole Unravling + Grip–Scars of the Circle Game",
+          "f": "Single-channel video",
+          "d": "3min 59 sec",
+          "y": "2026",
+          "x": "",
+          "img": "images/imgg-zntp5.png",
+          "video": "",
+          "link": "https://drive.google.com/file/d/1r_RPTMe9ANixs5d6l10InbVH6I48pGO3/view?usp=drive_link"
+        },
+        {
           "id": "v2",
           "t": "Unbound Series ",
-          "f": "",
-          "d": "14:10",
+          "f": "Single-channel video",
+          "d": "14min 10sec",
           "y": "2026",
           "x": "",
           "img": "images/pop-rpn33.png",
@@ -463,28 +485,6 @@
               "#f6e7c8"
             ]
           }
-        },
-        {
-          "id": "8n4ydou",
-          "t": "Sole Unravling + Grip–Scars of the Circle Game",
-          "f": "",
-          "d": "",
-          "y": "2026",
-          "x": "TBA",
-          "img": "images/imgg-zntp5.png",
-          "video": "",
-          "link": "https://drive.google.com/file/d/1r_RPTMe9ANixs5d6l10InbVH6I48pGO3/view?usp=drive_link"
-        },
-        {
-          "id": "knjtgxo",
-          "t": "Resting Series ",
-          "f": "Single-channel",
-          "d": "4min 59sec",
-          "y": "2026",
-          "x": "",
-          "img": "",
-          "video": "",
-          "link": "https://drive.google.com/file/d/1wpXRo4uZbG9e7A6slSYrye8MUygKzo9d/view?usp=sharing"
         }
       ],
       "audio": [
